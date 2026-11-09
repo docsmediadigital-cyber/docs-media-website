@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone WordPress theme (not part of the Next.js app).
+    "wordpress-theme/**",
   ]),
 ]);
 

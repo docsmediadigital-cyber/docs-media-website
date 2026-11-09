@@ -1,0 +1,130 @@
+/**
+ * Sagefield front-end scripts (no dependencies).
+ */
+( function () {
+	'use strict';
+
+	var doc = document;
+	var header = doc.querySelector( '.sf-header' );
+	var toggle = doc.querySelector( '.sf-menu-toggle' );
+	var nav = doc.getElementById( 'sf-site-nav' );
+	var toTop = doc.querySelector( '.sf-to-top' );
+
+	/* Mobile navigation */
+	function closeNav() {
+		if ( ! toggle || ! nav ) {
+			return;
+		}
+		toggle.setAttribute( 'aria-expanded', 'false' );
+		nav.classList.remove( 'is-open' );
+		doc.body.classList.remove( 'sf-nav-open' );
+	}
+
+	if ( toggle && nav ) {
+		toggle.addEventListener( 'click', function () {
+			var open = toggle.getAttribute( 'aria-expanded' ) === 'true';
+			toggle.setAttribute( 'aria-expanded', open ? 'false' : 'true' );
+			nav.classList.toggle( 'is-open', ! open );
+			doc.body.classList.toggle( 'sf-nav-open', ! open );
+		} );
+
+		nav.addEventListener( 'click', function ( e ) {
+			if ( e.target.closest( 'a' ) ) {
+				closeNav();
+			}
+		} );
+
+		doc.addEventListener( 'keydown', function ( e ) {
+			if ( e.key === 'Escape' && nav.classList.contains( 'is-open' ) ) {
+				closeNav();
+				toggle.focus();
+			}
+		} );
+
+		window.addEventListener( 'resize', function () {
+			if ( window.innerWidth > 1024 ) {
+				closeNav();
+			}
+		} );
+	}
+
+	/* Sticky header shadow + back-to-top */
+	var ticking = false;
+	function onScroll() {
+		var y = window.pageYOffset || doc.documentElement.scrollTop;
+		if ( header ) {
+			header.classList.toggle( 'is-scrolled', y > 10 );
+		}
+		if ( toTop ) {
+			toTop.classList.toggle( 'is-visible', y > 600 );
+		}
+		ticking = false;
+	}
+	window.addEventListener( 'scroll', function () {
+		if ( ! ticking ) {
+			window.requestAnimationFrame( onScroll );
+			ticking = true;
+		}
+	}, { passive: true } );
+	onScroll();
+
+	if ( toTop ) {
+		toTop.addEventListener( 'click', function () {
+			window.scrollTo( { top: 0, behavior: 'smooth' } );
+		} );
+	}
+
+	/* Offset in-page anchor scrolling for the sticky header */
+	doc.addEventListener( 'click', function ( e ) {
+		var link = e.target.closest( 'a[href*="#"]' );
+		if ( ! link || link.pathname !== window.location.pathname || link.hostname !== window.location.hostname ) {
+			return;
+		}
+		var id = decodeURIComponent( link.hash.slice( 1 ) );
+		var target = id && doc.getElementById( id );
+		if ( ! target ) {
+			return;
+		}
+		e.preventDefault();
+		var offset = header ? header.offsetHeight + 12 : 0;
+		var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+		window.scrollTo( { top: top, behavior: 'smooth' } );
+		if ( history.pushState ) {
+			history.pushState( null, '', '#' + id );
+		}
+	} );
+
+	/* Reveal on scroll */
+	var items = doc.querySelectorAll( '.sf-reveal' );
+	if ( 'IntersectionObserver' in window ) {
+		var io = new IntersectionObserver( function ( entries ) {
+			entries.forEach( function ( entry ) {
+				if ( entry.isIntersecting ) {
+					entry.target.classList.add( 'is-visible' );
+					io.unobserve( entry.target );
+				}
+			} );
+		}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 } );
+		items.forEach( function ( el ) {
+			io.observe( el );
+		} );
+	} else {
+		items.forEach( function ( el ) {
+			el.classList.add( 'is-visible' );
+		} );
+	}
+
+	/* Re-reveal content injected by Customizer selective refresh */
+	if ( window.wp && wp.customize && wp.customize.selectiveRefresh ) {
+		wp.customize.selectiveRefresh.bind( 'partial-content-rendered', function ( placement ) {
+			if ( placement.container ) {
+				placement.container[ 0 ].querySelectorAll( '.sf-reveal' ).forEach( function ( el ) {
+					el.classList.add( 'is-visible' );
+				} );
+				if ( placement.container[ 0 ].classList.contains( 'sf-reveal' ) ) {
+					placement.container[ 0 ].classList.add( 'is-visible' );
+				}
+			}
+		} );
+	}
+}() );

@@ -1,0 +1,643 @@
+<?php
+/**
+ * Customizer: colors, business info, homepage sections and footer.
+ *
+ * Everything on the default homepage is editable from
+ * Appearance → Customize, with live preview and edit shortcuts.
+ *
+ * @package Sagefield
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Default values for every theme mod.
+ *
+ * @return array
+ */
+function sagefield_defaults() {
+	static $defaults = null;
+	if ( null !== $defaults ) {
+		return $defaults;
+	}
+
+	$defaults = array(
+		// Colors.
+		'sagefield_color_sand'      => '#E8E1D2',
+		'sagefield_color_cream'     => '#F5F1E8',
+		'sagefield_color_olive'     => '#89845F',
+		'sagefield_color_forest'    => '#344436',
+		'sagefield_color_moss'      => '#6F7258',
+		'sagefield_color_earth'     => '#51483B',
+		'sagefield_google_fonts'    => true,
+
+		// Header.
+		'sagefield_topbar'          => true,
+		'sagefield_topbar_text'     => __( 'Free on-site consultation for new projects', 'sagefield' ),
+		'sagefield_header_btn_text' => __( 'Get a Free Quote', 'sagefield' ),
+		'sagefield_header_btn_url'  => '#contact',
+
+		// Business info.
+		'sagefield_phone'           => '+1 (555) 014-2290',
+		'sagefield_email'           => 'hello@example.com',
+		'sagefield_address'         => '128 Meadow Lane, Greenfield, OR 97000',
+		'sagefield_hours'           => __( 'Mon – Sat: 7:00 am – 6:00 pm', 'sagefield' ),
+		'sagefield_map'             => true,
+		'sagefield_form_email'      => '',
+		'sagefield_facebook'        => '#',
+		'sagefield_instagram'       => '#',
+		'sagefield_linkedin'        => '',
+		'sagefield_youtube'         => '',
+		'sagefield_x'               => '',
+		'sagefield_pinterest'       => '#',
+
+		// SEO.
+		'sagefield_schema'          => true,
+		'sagefield_business_type'   => 'HomeAndConstructionBusiness',
+		'sagefield_price_range'     => '$$',
+		'sagefield_meta_desc'       => true,
+		'sagefield_breadcrumbs'     => true,
+
+		// Hero.
+		'sagefield_hero_show'       => true,
+		'sagefield_hero_eyebrow'    => __( 'Landscape design & garden care', 'sagefield' ),
+		'sagefield_hero_title'      => __( 'Outdoor spaces, <em>thoughtfully</em> grown.', 'sagefield' ),
+		'sagefield_hero_text'       => __( 'We design, build and care for gardens, patios and lawns that feel calm, natural and effortlessly yours — season after season.', 'sagefield' ),
+		'sagefield_hero_btn1_text'  => __( 'Book a Consultation', 'sagefield' ),
+		'sagefield_hero_btn1_url'   => '#contact',
+		'sagefield_hero_btn2_text'  => __( 'Explore Services', 'sagefield' ),
+		'sagefield_hero_btn2_url'   => '#services',
+		'sagefield_hero_image'      => 0,
+		'sagefield_hero_badge_t'    => __( 'Eco-friendly care', 'sagefield' ),
+		'sagefield_hero_badge_s'    => __( 'Native plants & water-wise design', 'sagefield' ),
+
+		// Services.
+		'sagefield_services_show'    => true,
+		'sagefield_services_eyebrow' => __( 'What we do', 'sagefield' ),
+		'sagefield_services_title'   => __( 'Landscaping services for every season', 'sagefield' ),
+		'sagefield_services_text'    => __( 'From the first sketch to the final trim, one dedicated team looks after every detail of your outdoor space.', 'sagefield' ),
+
+		// About.
+		'sagefield_about_show'       => true,
+		'sagefield_about_eyebrow'    => __( 'About us', 'sagefield' ),
+		'sagefield_about_title'      => __( 'Rooted in craft, guided by nature', 'sagefield' ),
+		'sagefield_about_text'       => __( 'We are a small, passionate team of designers and gardeners. We listen first, plan carefully and build with materials and plants that suit your soil, climate and lifestyle — so your garden looks better every year.', 'sagefield' ),
+		'sagefield_about_image'      => 0,
+		'sagefield_about_num'        => '15+',
+		'sagefield_about_num_label'  => __( 'Years shaping local gardens', 'sagefield' ),
+		'sagefield_about_list'       => __( "Licensed & insured team\nTransparent, fixed quotes\nSustainable materials\nAftercare & maintenance", 'sagefield' ),
+		'sagefield_about_btn_text'   => __( 'Talk to Our Team', 'sagefield' ),
+		'sagefield_about_btn_url'    => '#contact',
+
+		// Process.
+		'sagefield_process_show'     => true,
+		'sagefield_process_eyebrow'  => __( 'How it works', 'sagefield' ),
+		'sagefield_process_title'    => __( 'A simple, stress-free process', 'sagefield' ),
+		'sagefield_process_text'     => __( 'Clear steps, honest timelines and one point of contact from start to finish.', 'sagefield' ),
+
+		// Projects.
+		'sagefield_projects_show'    => true,
+		'sagefield_projects_eyebrow' => __( 'Recent work', 'sagefield' ),
+		'sagefield_projects_title'   => __( 'Gardens we are proud of', 'sagefield' ),
+		'sagefield_projects_text'    => __( 'A glimpse of the spaces we have designed, planted and cared for.', 'sagefield' ),
+
+		// Testimonials.
+		'sagefield_testi_show'       => true,
+		'sagefield_testi_eyebrow'    => __( 'Kind words', 'sagefield' ),
+		'sagefield_testi_title'      => __( 'Loved by homeowners', 'sagefield' ),
+
+		// CTA.
+		'sagefield_cta_show'         => true,
+		'sagefield_cta_title'        => __( 'Ready to transform your outdoor space?', 'sagefield' ),
+		'sagefield_cta_text'         => __( 'Tell us about your garden and we will arrange a free, no-obligation visit and quote.', 'sagefield' ),
+		'sagefield_cta_btn_text'     => __( 'Request a Free Quote', 'sagefield' ),
+		'sagefield_cta_btn_url'      => '#contact',
+
+		// Contact.
+		'sagefield_contact_show'     => true,
+		'sagefield_contact_eyebrow'  => __( 'Contact us', 'sagefield' ),
+		'sagefield_contact_title'    => __( 'Let’s plan your perfect garden', 'sagefield' ),
+		'sagefield_contact_text'     => __( 'Call, email or send the form — we reply within one business day.', 'sagefield' ),
+		'sagefield_form_title'       => __( 'Request a free quote', 'sagefield' ),
+		'sagefield_form_text'        => __( 'Share a few details and we will be in touch shortly.', 'sagefield' ),
+		'sagefield_form_services'    => __( "Garden Design\nLawn Care\nHardscaping & Patios\nPlanting\nIrrigation\nSeasonal Maintenance\nOther", 'sagefield' ),
+
+		// Footer.
+		'sagefield_footer_about'     => __( 'Thoughtful landscape design, construction and garden care for homes and businesses.', 'sagefield' ),
+		'sagefield_copyright'        => __( '© {year} {site}. All rights reserved.', 'sagefield' ),
+	);
+
+	// Repeating items.
+	$services = array(
+		array( 'pencil', __( 'Garden Design', 'sagefield' ), __( 'Bespoke plans and 3D concepts shaped around how you want to live outdoors.', 'sagefield' ) ),
+		array( 'scissors', __( 'Lawn & Garden Care', 'sagefield' ), __( 'Mowing, pruning, feeding and weeding on a schedule that suits you.', 'sagefield' ) ),
+		array( 'stones', __( 'Hardscaping & Patios', 'sagefield' ), __( 'Natural stone patios, paths, walls and steps built to last decades.', 'sagefield' ) ),
+		array( 'flower', __( 'Planting & Beds', 'sagefield' ), __( 'Layered, low-maintenance planting schemes with year-round interest.', 'sagefield' ) ),
+		array( 'drop', __( 'Irrigation Systems', 'sagefield' ), __( 'Smart, water-wise irrigation that keeps every corner healthy.', 'sagefield' ) ),
+		array( 'tree', __( 'Tree & Hedge Work', 'sagefield' ), __( 'Shaping, planting and safe removal by experienced arborists.', 'sagefield' ) ),
+	);
+	foreach ( $services as $i => $s ) {
+		$n = $i + 1;
+		$defaults[ "sagefield_service{$n}_icon" ]  = $s[0];
+		$defaults[ "sagefield_service{$n}_title" ] = $s[1];
+		$defaults[ "sagefield_service{$n}_text" ]  = $s[2];
+		$defaults[ "sagefield_service{$n}_url" ]   = '#contact';
+	}
+
+	$stats = array(
+		array( '850+', __( 'Gardens completed', 'sagefield' ) ),
+		array( '4.9★', __( 'Average client rating', 'sagefield' ) ),
+		array( '15', __( 'Years of experience', 'sagefield' ) ),
+	);
+	foreach ( $stats as $i => $s ) {
+		$n = $i + 1;
+		$defaults[ "sagefield_stat{$n}_num" ]   = $s[0];
+		$defaults[ "sagefield_stat{$n}_label" ] = $s[1];
+	}
+
+	$steps = array(
+		array( __( 'Consult', 'sagefield' ), __( 'We visit, listen and understand your space, style and budget.', 'sagefield' ) ),
+		array( __( 'Design', 'sagefield' ), __( 'You receive a clear plan, planting palette and fixed quote.', 'sagefield' ) ),
+		array( __( 'Build', 'sagefield' ), __( 'Our own crew brings it to life — tidy, on time and on budget.', 'sagefield' ) ),
+		array( __( 'Nurture', 'sagefield' ), __( 'Optional aftercare keeps your garden thriving all year.', 'sagefield' ) ),
+	);
+	foreach ( $steps as $i => $s ) {
+		$n = $i + 1;
+		$defaults[ "sagefield_step{$n}_title" ] = $s[0];
+		$defaults[ "sagefield_step{$n}_text" ]  = $s[1];
+	}
+
+	$projects = array(
+		array( 'garden', __( 'Garden Design', 'sagefield' ), __( 'The Willow Court Residence', 'sagefield' ) ),
+		array( 'patio', __( 'Hardscaping', 'sagefield' ), __( 'Limestone Terrace & Fire Pit', 'sagefield' ) ),
+		array( 'lawn', __( 'Lawn Renovation', 'sagefield' ), __( 'Hillside Family Lawn', 'sagefield' ) ),
+		array( 'water', __( 'Water Feature', 'sagefield' ), __( 'Courtyard Reflection Pool', 'sagefield' ) ),
+		array( 'about', __( 'Planting', 'sagefield' ), __( 'Meadow Border Planting', 'sagefield' ) ),
+	);
+	foreach ( $projects as $i => $p ) {
+		$n = $i + 1;
+		$defaults[ "sagefield_project{$n}_art" ]   = $p[0];
+		$defaults[ "sagefield_project{$n}_cat" ]   = $p[1];
+		$defaults[ "sagefield_project{$n}_title" ] = $p[2];
+		$defaults[ "sagefield_project{$n}_image" ] = 0;
+		$defaults[ "sagefield_project{$n}_url" ]   = '';
+	}
+
+	$testis = array(
+		array( __( 'They turned our bare, sloping yard into the calmest place we know. Communication was excellent and the crew left everything spotless.', 'sagefield' ), 'Emma R.', __( 'Homeowner, Oak Hills', 'sagefield' ) ),
+		array( __( 'Honest pricing, beautiful stonework and planting that actually thrives. Two years on, it still looks brand new.', 'sagefield' ), 'Daniel K.', __( 'Homeowner, Riverside', 'sagefield' ) ),
+		array( __( 'Their maintenance team keeps our office grounds immaculate. Reliable, friendly and genuinely passionate about plants.', 'sagefield' ), 'Priya S.', __( 'Facilities Manager', 'sagefield' ) ),
+	);
+	foreach ( $testis as $i => $t ) {
+		$n = $i + 1;
+		$defaults[ "sagefield_testi{$n}_quote" ] = $t[0];
+		$defaults[ "sagefield_testi{$n}_name" ]  = $t[1];
+		$defaults[ "sagefield_testi{$n}_role" ]  = $t[2];
+	}
+
+	return $defaults;
+}
+
+/**
+ * Get a theme mod with its registered default.
+ *
+ * @param string $key Setting id.
+ * @return mixed
+ */
+function sagefield_mod( $key ) {
+	$defaults = sagefield_defaults();
+	return get_theme_mod( $key, isset( $defaults[ $key ] ) ? $defaults[ $key ] : '' );
+}
+
+/* -------------------------------------------------------------------------
+ * Sanitizers
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Checkbox.
+ *
+ * @param mixed $v Value.
+ */
+function sagefield_sanitize_checkbox( $v ) {
+	return ( isset( $v ) && ( true === $v || '1' === $v || 1 === $v || 'true' === $v ) );
+}
+
+/**
+ * Text with limited inline HTML (em, strong, br, span).
+ *
+ * @param string $v Value.
+ */
+function sagefield_sanitize_inline_html( $v ) {
+	return wp_kses(
+		$v,
+		array(
+			'em'     => array(),
+			'strong' => array(),
+			'br'     => array(),
+			'span'   => array( 'class' => array() ),
+		)
+	);
+}
+
+/**
+ * Link: allows absolute URLs, relative paths and #anchors.
+ *
+ * @param string $v Value.
+ */
+function sagefield_sanitize_link( $v ) {
+	$v = trim( (string) $v );
+	if ( '' === $v ) {
+		return '';
+	}
+	if ( 0 === strpos( $v, '#' ) ) {
+		return '#' . sanitize_title( substr( $v, 1 ) );
+	}
+	return esc_url_raw( $v );
+}
+
+/**
+ * Icon select.
+ *
+ * @param string $v Value.
+ */
+function sagefield_sanitize_icon( $v ) {
+	return array_key_exists( $v, sagefield_icon_choices() ) ? $v : 'leaf';
+}
+
+/**
+ * Schema business type.
+ *
+ * @param string $v Value.
+ */
+function sagefield_sanitize_business_type( $v ) {
+	$allowed = array( 'HomeAndConstructionBusiness', 'LocalBusiness', 'ProfessionalService', 'GeneralContractor' );
+	return in_array( $v, $allowed, true ) ? $v : 'HomeAndConstructionBusiness';
+}
+
+/* -------------------------------------------------------------------------
+ * Registration
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Register Customizer settings.
+ *
+ * @param WP_Customize_Manager $wp_customize Manager.
+ */
+function sagefield_customize_register( $wp_customize ) {
+	$d = sagefield_defaults();
+
+	$wp_customize->get_setting( 'blogname' )->transport        = 'postMessage';
+	$wp_customize->get_setting( 'blogdescription' )->transport = 'postMessage';
+
+	// Small helper to register a setting + control in one call.
+	$add = function ( $id, $section, $label, $type = 'text', $args = array() ) use ( $wp_customize, $d ) {
+		$sanitize = array(
+			'text'     => 'sanitize_text_field',
+			'textarea' => 'sanitize_textarea_field',
+			'html'     => 'sagefield_sanitize_inline_html',
+			'link'     => 'sagefield_sanitize_link',
+			'url'      => 'esc_url_raw',
+			'email'    => 'sanitize_email',
+			'checkbox' => 'sagefield_sanitize_checkbox',
+			'color'    => 'sanitize_hex_color',
+			'image'    => 'absint',
+			'icon'     => 'sagefield_sanitize_icon',
+			'select'   => 'sanitize_key',
+		);
+		$wp_customize->add_setting(
+			$id,
+			array(
+				'default'           => isset( $d[ $id ] ) ? $d[ $id ] : '',
+				'sanitize_callback' => isset( $args['sanitize'] ) ? $args['sanitize'] : $sanitize[ $type ],
+				'transport'         => isset( $args['transport'] ) ? $args['transport'] : 'refresh',
+			)
+		);
+
+		$control = array(
+			'label'       => $label,
+			'section'     => $section,
+			'description' => isset( $args['description'] ) ? $args['description'] : '',
+		);
+
+		if ( 'color' === $type ) {
+			$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, $id, $control ) );
+			return;
+		}
+		if ( 'image' === $type ) {
+			$control['mime_type'] = 'image';
+			$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, $id, $control ) );
+			return;
+		}
+		if ( 'icon' === $type ) {
+			$control['type']    = 'select';
+			$control['choices'] = sagefield_icon_choices();
+		} elseif ( 'select' === $type ) {
+			$control['type']    = 'select';
+			$control['choices'] = $args['choices'];
+		} elseif ( 'html' === $type ) {
+			$control['type'] = 'text';
+		} elseif ( 'link' === $type ) {
+			$control['type'] = 'text';
+		} else {
+			$control['type'] = $type;
+		}
+		$wp_customize->add_control( $id, $control );
+	};
+
+	/* ---------- Brand colors & fonts ---------- */
+	$wp_customize->add_section(
+		'sagefield_colors',
+		array(
+			'title'       => __( 'Sagefield: Colors & Fonts', 'sagefield' ),
+			'priority'    => 25,
+			'description' => __( 'The six brand colors are used across the whole site and are also available in the block editor.', 'sagefield' ),
+		)
+	);
+	$colors = array(
+		'sand'   => __( 'Sand (soft backgrounds)', 'sagefield' ),
+		'cream'  => __( 'Cream (page background)', 'sagefield' ),
+		'olive'  => __( 'Olive (accent)', 'sagefield' ),
+		'forest' => __( 'Forest (primary / headings)', 'sagefield' ),
+		'moss'   => __( 'Moss (secondary text)', 'sagefield' ),
+		'earth'  => __( 'Earth (body text)', 'sagefield' ),
+	);
+	foreach ( $colors as $slug => $label ) {
+		$add( "sagefield_color_{$slug}", 'sagefield_colors', $label, 'color', array( 'transport' => 'postMessage' ) );
+	}
+	$add( 'sagefield_google_fonts', 'sagefield_colors', __( 'Load Google Fonts (Fraunces + Manrope)', 'sagefield' ), 'checkbox', array( 'description' => __( 'Untick to use fast system fonts (better privacy, no external requests).', 'sagefield' ) ) );
+
+	/* ---------- Header ---------- */
+	$wp_customize->add_section( 'sagefield_header', array( 'title' => __( 'Sagefield: Header', 'sagefield' ), 'priority' => 26 ) );
+	$add( 'sagefield_topbar', 'sagefield_header', __( 'Show top bar (phone, email, hours)', 'sagefield' ), 'checkbox' );
+	$add( 'sagefield_topbar_text', 'sagefield_header', __( 'Top bar message', 'sagefield' ) );
+	$add( 'sagefield_header_btn_text', 'sagefield_header', __( 'Header button text', 'sagefield' ), 'text', array( 'description' => __( 'Leave empty to hide the button.', 'sagefield' ) ) );
+	$add( 'sagefield_header_btn_url', 'sagefield_header', __( 'Header button link', 'sagefield' ), 'link' );
+
+	/* ---------- Business info ---------- */
+	$wp_customize->add_section(
+		'sagefield_business',
+		array(
+			'title'       => __( 'Sagefield: Business Info & Social', 'sagefield' ),
+			'priority'    => 27,
+			'description' => __( 'Used in the header, footer, contact section, contact form and schema markup.', 'sagefield' ),
+		)
+	);
+	$add( 'sagefield_phone', 'sagefield_business', __( 'Phone', 'sagefield' ) );
+	$add( 'sagefield_email', 'sagefield_business', __( 'Public email', 'sagefield' ), 'email' );
+	$add( 'sagefield_address', 'sagefield_business', __( 'Address', 'sagefield' ), 'textarea' );
+	$add( 'sagefield_hours', 'sagefield_business', __( 'Opening hours', 'sagefield' ) );
+	$add( 'sagefield_map', 'sagefield_business', __( 'Show Google Map of the address in the contact section', 'sagefield' ), 'checkbox' );
+	$add( 'sagefield_form_email', 'sagefield_business', __( 'Send contact form messages to', 'sagefield' ), 'email', array( 'description' => __( 'Defaults to the site admin email.', 'sagefield' ) ) );
+	foreach ( array( 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'linkedin' => 'LinkedIn', 'youtube' => 'YouTube', 'x' => 'X (Twitter)', 'pinterest' => 'Pinterest' ) as $net => $label ) {
+		/* translators: %s: social network name. */
+		$add( "sagefield_{$net}", 'sagefield_business', sprintf( __( '%s URL', 'sagefield' ), $label ), 'url' );
+	}
+
+	/* ---------- SEO ---------- */
+	$wp_customize->add_section(
+		'sagefield_seo',
+		array(
+			'title'       => __( 'Sagefield: SEO', 'sagefield' ),
+			'priority'    => 28,
+			'description' => __( 'Lightweight built-in SEO. Meta descriptions are skipped automatically when Yoast SEO, Rank Math, SEOPress or AIOSEO is active.', 'sagefield' ),
+		)
+	);
+	$add( 'sagefield_schema', 'sagefield_seo', __( 'Output LocalBusiness schema (JSON-LD)', 'sagefield' ), 'checkbox' );
+	$add(
+		'sagefield_business_type',
+		'sagefield_seo',
+		__( 'Schema business type', 'sagefield' ),
+		'select',
+		array(
+			'sanitize' => 'sagefield_sanitize_business_type',
+			'choices'  => array(
+				'HomeAndConstructionBusiness' => 'HomeAndConstructionBusiness',
+				'GeneralContractor'           => 'GeneralContractor',
+				'ProfessionalService'         => 'ProfessionalService',
+				'LocalBusiness'               => 'LocalBusiness',
+			),
+		)
+	);
+	$add( 'sagefield_price_range', 'sagefield_seo', __( 'Price range (e.g. $$)', 'sagefield' ) );
+	$add( 'sagefield_meta_desc', 'sagefield_seo', __( 'Output meta description & Open Graph tags', 'sagefield' ), 'checkbox' );
+	$add( 'sagefield_breadcrumbs', 'sagefield_seo', __( 'Show breadcrumbs on inner pages', 'sagefield' ), 'checkbox' );
+
+	/* ---------- Homepage panel ---------- */
+	$wp_customize->add_panel(
+		'sagefield_home',
+		array(
+			'title'       => __( 'Sagefield: Homepage Sections', 'sagefield' ),
+			'priority'    => 29,
+			'description' => __( 'Edit the built-in homepage. If your front page is built with Elementor, the Elementor layout is shown instead.', 'sagefield' ),
+		)
+	);
+
+	// Hero.
+	$wp_customize->add_section( 'sagefield_hero', array( 'title' => __( 'Hero', 'sagefield' ), 'panel' => 'sagefield_home' ) );
+	$add( 'sagefield_hero_show', 'sagefield_hero', __( 'Show section', 'sagefield' ), 'checkbox' );
+	$add( 'sagefield_hero_eyebrow', 'sagefield_hero', __( 'Small label', 'sagefield' ) );
+	$add( 'sagefield_hero_title', 'sagefield_hero', __( 'Heading', 'sagefield' ), 'html', array( 'description' => __( 'Wrap words in &lt;em&gt;…&lt;/em&gt; to highlight them.', 'sagefield' ) ) );
+	$add( 'sagefield_hero_text', 'sagefield_hero', __( 'Text', 'sagefield' ), 'textarea' );
+	$add( 'sagefield_hero_btn1_text', 'sagefield_hero', __( 'Primary button text', 'sagefield' ) );
+	$add( 'sagefield_hero_btn1_url', 'sagefield_hero', __( 'Primary button link', 'sagefield' ), 'link' );
+	$add( 'sagefield_hero_btn2_text', 'sagefield_hero', __( 'Secondary button text', 'sagefield' ) );
+	$add( 'sagefield_hero_btn2_url', 'sagefield_hero', __( 'Secondary button link', 'sagefield' ), 'link' );
+	$add( 'sagefield_hero_image', 'sagefield_hero', __( 'Hero image', 'sagefield' ), 'image', array( 'description' => __( 'Portrait image, at least 900×1100px.', 'sagefield' ) ) );
+	$add( 'sagefield_hero_badge_t', 'sagefield_hero', __( 'Badge title', 'sagefield' ) );
+	$add( 'sagefield_hero_badge_s', 'sagefield_hero', __( 'Badge text', 'sagefield' ) );
+	for ( $n = 1; $n <= 3; $n++ ) {
+		/* translators: %d: number. */
+		$add( "sagefield_stat{$n}_num", 'sagefield_hero', sprintf( __( 'Stat %d number', 'sagefield' ), $n ) );
+		/* translators: %d: number. */
+		$add( "sagefield_stat{$n}_label", 'sagefield_hero', sprintf( __( 'Stat %d label', 'sagefield' ), $n ) );
+	}
+
+	// Services.
+	$wp_customize->add_section( 'sagefield_services', array( 'title' => __( 'Services', 'sagefield' ), 'panel' => 'sagefield_home' ) );
+	$add( 'sagefield_services_show', 'sagefield_services', __( 'Show section', 'sagefield' ), 'checkbox' );
+	$add( 'sagefield_services_eyebrow', 'sagefield_services', __( 'Small label', 'sagefield' ) );
+	$add( 'sagefield_services_title', 'sagefield_services', __( 'Heading', 'sagefield' ), 'html' );
+	$add( 'sagefield_services_text', 'sagefield_services', __( 'Intro text', 'sagefield' ), 'textarea' );
+	for ( $n = 1; $n <= 6; $n++ ) {
+		/* translators: %d: number. */
+		$add( "sagefield_service{$n}_icon", 'sagefield_services', sprintf( __( 'Service %d icon', 'sagefield' ), $n ), 'icon' );
+		/* translators: %d: number. */
+		$add( "sagefield_service{$n}_title", 'sagefield_services', sprintf( __( 'Service %d title (empty = hidden)', 'sagefield' ), $n ) );
+		/* translators: %d: number. */
+		$add( "sagefield_service{$n}_text", 'sagefield_services', sprintf( __( 'Service %d text', 'sagefield' ), $n ), 'textarea' );
+		/* translators: %d: number. */
+		$add( "sagefield_service{$n}_url", 'sagefield_services', sprintf( __( 'Service %d link', 'sagefield' ), $n ), 'link' );
+	}
+
+	// About.
+	$wp_customize->add_section( 'sagefield_about', array( 'title' => __( 'About', 'sagefield' ), 'panel' => 'sagefield_home' ) );
+	$add( 'sagefield_about_show', 'sagefield_about', __( 'Show section', 'sagefield' ), 'checkbox' );
+	$add( 'sagefield_about_eyebrow', 'sagefield_about', __( 'Small label', 'sagefield' ) );
+	$add( 'sagefield_about_title', 'sagefield_about', __( 'Heading', 'sagefield' ), 'html' );
+	$add( 'sagefield_about_text', 'sagefield_about', __( 'Text', 'sagefield' ), 'textarea' );
+	$add( 'sagefield_about_image', 'sagefield_about', __( 'Image', 'sagefield' ), 'image' );
+	$add( 'sagefield_about_num', 'sagefield_about', __( 'Highlight number', 'sagefield' ) );
+	$add( 'sagefield_about_num_label', 'sagefield_about', __( 'Highlight label', 'sagefield' ) );
+	$add( 'sagefield_about_list', 'sagefield_about', __( 'Checklist (one item per line)', 'sagefield' ), 'textarea' );
+	$add( 'sagefield_about_btn_text', 'sagefield_about', __( 'Button text', 'sagefield' ) );
+	$add( 'sagefield_about_btn_url', 'sagefield_about', __( 'Button link', 'sagefield' ), 'link' );
+
+	// Process.
+	$wp_customize->add_section( 'sagefield_process', array( 'title' => __( 'Process', 'sagefield' ), 'panel' => 'sagefield_home' ) );
+	$add( 'sagefield_process_show', 'sagefield_process', __( 'Show section', 'sagefield' ), 'checkbox' );
+	$add( 'sagefield_process_eyebrow', 'sagefield_process', __( 'Small label', 'sagefield' ) );
+	$add( 'sagefield_process_title', 'sagefield_process', __( 'Heading', 'sagefield' ), 'html' );
+	$add( 'sagefield_process_text', 'sagefield_process', __( 'Intro text', 'sagefield' ), 'textarea' );
+	for ( $n = 1; $n <= 4; $n++ ) {
+		/* translators: %d: number. */
+		$add( "sagefield_step{$n}_title", 'sagefield_process', sprintf( __( 'Step %d title', 'sagefield' ), $n ) );
+		/* translators: %d: number. */
+		$add( "sagefield_step{$n}_text", 'sagefield_process', sprintf( __( 'Step %d text', 'sagefield' ), $n ), 'textarea' );
+	}
+
+	// Projects.
+	$wp_customize->add_section( 'sagefield_projects', array( 'title' => __( 'Projects', 'sagefield' ), 'panel' => 'sagefield_home' ) );
+	$add( 'sagefield_projects_show', 'sagefield_projects', __( 'Show section', 'sagefield' ), 'checkbox' );
+	$add( 'sagefield_projects_eyebrow', 'sagefield_projects', __( 'Small label', 'sagefield' ) );
+	$add( 'sagefield_projects_title', 'sagefield_projects', __( 'Heading', 'sagefield' ), 'html' );
+	$add( 'sagefield_projects_text', 'sagefield_projects', __( 'Intro text', 'sagefield' ), 'textarea' );
+	for ( $n = 1; $n <= 5; $n++ ) {
+		/* translators: %d: number. */
+		$add( "sagefield_project{$n}_image", 'sagefield_projects', sprintf( __( 'Project %d image', 'sagefield' ), $n ), 'image' );
+		/* translators: %d: number. */
+		$add( "sagefield_project{$n}_cat", 'sagefield_projects', sprintf( __( 'Project %d category', 'sagefield' ), $n ) );
+		/* translators: %d: number. */
+		$add( "sagefield_project{$n}_title", 'sagefield_projects', sprintf( __( 'Project %d title (empty = hidden)', 'sagefield' ), $n ) );
+		/* translators: %d: number. */
+		$add( "sagefield_project{$n}_url", 'sagefield_projects', sprintf( __( 'Project %d link (optional)', 'sagefield' ), $n ), 'link' );
+	}
+
+	// Testimonials.
+	$wp_customize->add_section( 'sagefield_testimonials', array( 'title' => __( 'Testimonials', 'sagefield' ), 'panel' => 'sagefield_home' ) );
+	$add( 'sagefield_testi_show', 'sagefield_testimonials', __( 'Show section', 'sagefield' ), 'checkbox' );
+	$add( 'sagefield_testi_eyebrow', 'sagefield_testimonials', __( 'Small label', 'sagefield' ) );
+	$add( 'sagefield_testi_title', 'sagefield_testimonials', __( 'Heading', 'sagefield' ), 'html' );
+	for ( $n = 1; $n <= 3; $n++ ) {
+		/* translators: %d: number. */
+		$add( "sagefield_testi{$n}_quote", 'sagefield_testimonials', sprintf( __( 'Testimonial %d quote (empty = hidden)', 'sagefield' ), $n ), 'textarea' );
+		/* translators: %d: number. */
+		$add( "sagefield_testi{$n}_name", 'sagefield_testimonials', sprintf( __( 'Testimonial %d name', 'sagefield' ), $n ) );
+		/* translators: %d: number. */
+		$add( "sagefield_testi{$n}_role", 'sagefield_testimonials', sprintf( __( 'Testimonial %d role / location', 'sagefield' ), $n ) );
+	}
+
+	// CTA.
+	$wp_customize->add_section( 'sagefield_cta', array( 'title' => __( 'Call to Action', 'sagefield' ), 'panel' => 'sagefield_home' ) );
+	$add( 'sagefield_cta_show', 'sagefield_cta', __( 'Show section', 'sagefield' ), 'checkbox' );
+	$add( 'sagefield_cta_title', 'sagefield_cta', __( 'Heading', 'sagefield' ), 'html' );
+	$add( 'sagefield_cta_text', 'sagefield_cta', __( 'Text', 'sagefield' ), 'textarea' );
+	$add( 'sagefield_cta_btn_text', 'sagefield_cta', __( 'Button text', 'sagefield' ) );
+	$add( 'sagefield_cta_btn_url', 'sagefield_cta', __( 'Button link', 'sagefield' ), 'link' );
+
+	// Contact.
+	$wp_customize->add_section( 'sagefield_contact', array( 'title' => __( 'Contact', 'sagefield' ), 'panel' => 'sagefield_home' ) );
+	$add( 'sagefield_contact_show', 'sagefield_contact', __( 'Show section', 'sagefield' ), 'checkbox' );
+	$add( 'sagefield_contact_eyebrow', 'sagefield_contact', __( 'Small label', 'sagefield' ) );
+	$add( 'sagefield_contact_title', 'sagefield_contact', __( 'Heading', 'sagefield' ), 'html' );
+	$add( 'sagefield_contact_text', 'sagefield_contact', __( 'Text', 'sagefield' ), 'textarea' );
+	$add( 'sagefield_form_title', 'sagefield_contact', __( 'Form heading', 'sagefield' ) );
+	$add( 'sagefield_form_text', 'sagefield_contact', __( 'Form intro', 'sagefield' ), 'textarea' );
+	$add( 'sagefield_form_services', 'sagefield_contact', __( 'Form “service” options (one per line, empty = hide field)', 'sagefield' ), 'textarea' );
+
+	/* ---------- Footer ---------- */
+	$wp_customize->add_section( 'sagefield_footer', array( 'title' => __( 'Sagefield: Footer', 'sagefield' ), 'priority' => 30 ) );
+	$add( 'sagefield_footer_about', 'sagefield_footer', __( 'About text', 'sagefield' ), 'textarea' );
+	$add( 'sagefield_copyright', 'sagefield_footer', __( 'Copyright text', 'sagefield' ), 'html', array( 'description' => __( 'Use {year} and {site} as placeholders.', 'sagefield' ) ) );
+
+	/* ---------- Selective refresh (edit pencils + instant preview) ---------- */
+	if ( isset( $wp_customize->selective_refresh ) ) {
+		$wp_customize->selective_refresh->add_partial( 'blogname', array( 'selector' => '.sf-brand__name', 'render_callback' => function () { bloginfo( 'name' ); } ) );
+		$wp_customize->selective_refresh->add_partial( 'blogdescription', array( 'selector' => '.sf-brand__tagline', 'render_callback' => function () { bloginfo( 'description' ); } ) );
+
+		$sections = array( 'hero', 'services', 'about', 'process', 'projects', 'testimonials', 'cta', 'contact' );
+		$prefixes = array(
+			'hero'         => array( 'sagefield_hero_', 'sagefield_stat' ),
+			'services'     => array( 'sagefield_services_', 'sagefield_service' ),
+			'about'        => array( 'sagefield_about_' ),
+			'process'      => array( 'sagefield_process_', 'sagefield_step' ),
+			'projects'     => array( 'sagefield_projects_', 'sagefield_project' ),
+			'testimonials' => array( 'sagefield_testi' ),
+			'cta'          => array( 'sagefield_cta_' ),
+			'contact'      => array( 'sagefield_contact_', 'sagefield_form_title', 'sagefield_form_text', 'sagefield_form_services' ),
+		);
+		foreach ( $sections as $section ) {
+			$settings = array();
+			foreach ( array_keys( $d ) as $key ) {
+				foreach ( $prefixes[ $section ] as $prefix ) {
+					if ( 0 === strpos( $key, $prefix ) && substr( $key, -5 ) !== '_show' ) {
+						$settings[] = $key;
+					}
+				}
+			}
+			$wp_customize->selective_refresh->add_partial(
+				'sagefield_section_' . $section,
+				array(
+					'selector'            => '[data-sf-section="' . $section . '"]',
+					'settings'            => array_values( array_unique( $settings ) ),
+					'container_inclusive' => true,
+					'render_callback'     => function () use ( $section ) {
+						get_template_part( 'template-parts/sections/' . $section );
+					},
+				)
+			);
+		}
+	}
+}
+add_action( 'customize_register', 'sagefield_customize_register' );
+
+/**
+ * Live color preview script.
+ */
+function sagefield_customize_preview_js() {
+	wp_enqueue_script( 'sagefield-customizer', SAGEFIELD_URI . '/assets/js/customizer.js', array( 'customize-preview' ), SAGEFIELD_VERSION, true );
+}
+add_action( 'customize_preview_init', 'sagefield_customize_preview_js' );
+
+/**
+ * Convert hex to "r, g, b".
+ *
+ * @param string $hex Hex color.
+ */
+function sagefield_hex_to_rgb( $hex ) {
+	$hex = ltrim( (string) $hex, '#' );
+	if ( 3 === strlen( $hex ) ) {
+		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	}
+	if ( 6 !== strlen( $hex ) ) {
+		return '0, 0, 0';
+	}
+	return hexdec( substr( $hex, 0, 2 ) ) . ', ' . hexdec( substr( $hex, 2, 2 ) ) . ', ' . hexdec( substr( $hex, 4, 2 ) );
+}
+
+/**
+ * CSS variables generated from the Customizer.
+ *
+ * @return string
+ */
+function sagefield_customizer_css() {
+	$vars = array();
+	foreach ( array( 'sand', 'cream', 'olive', 'forest', 'moss', 'earth' ) as $slug ) {
+		$val = sanitize_hex_color( sagefield_mod( "sagefield_color_{$slug}" ) );
+		if ( $val ) {
+			$vars[] = "--sf-{$slug}: {$val};";
+		}
+	}
+	$css = ':root{' . implode( '', $vars ) . '}';
+
+	// Block editor palette helper classes.
+	foreach ( array( 'sand', 'cream', 'olive', 'forest', 'moss', 'earth' ) as $slug ) {
+		$css .= ".has-{$slug}-color{color:var(--sf-{$slug})!important}.has-{$slug}-background-color{background-color:var(--sf-{$slug})!important}";
+	}
+
+	if ( ! sagefield_mod( 'sagefield_google_fonts' ) ) {
+		$css .= ':root{--sf-font-heading:Georgia,"Times New Roman",serif;}';
+	}
+	return $css;
+}
