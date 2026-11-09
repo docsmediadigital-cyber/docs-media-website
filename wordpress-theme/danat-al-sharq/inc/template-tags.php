@@ -167,6 +167,22 @@ function sagefield_branding() {
 }
 
 /**
+ * Footer logo: the full logo in light colors (or the custom logo).
+ */
+function sagefield_footer_logo() {
+	if ( has_custom_logo() ) {
+		the_custom_logo();
+		return;
+	}
+	printf(
+		'<a class="sf-footer__logo" href="%1$s" rel="home"><img src="%2$s" width="520" height="556" alt="%3$s" decoding="async"></a>',
+		esc_url( home_url( '/' ) ),
+		esc_url( SAGEFIELD_URI . '/assets/images/logo-light.png' ),
+		esc_attr( get_bloginfo( 'name' ) )
+	);
+}
+
+/**
  * Fallback for the primary menu when none is assigned: links to homepage sections.
  */
 function sagefield_menu_fallback( $args = array() ) {

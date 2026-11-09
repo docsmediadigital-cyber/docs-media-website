@@ -35,44 +35,44 @@ function sagefield_defaults() {
 
 		// Header.
 		'sagefield_topbar'          => true,
-		'sagefield_topbar_text'     => __( 'Free on-site consultation for new projects', 'sagefield' ),
-		'sagefield_header_btn_text' => __( 'Get a Free Quote', 'sagefield' ),
+		'sagefield_topbar_text'     => __( 'Free site visit & quotation for new projects', 'sagefield' ),
+		'sagefield_header_btn_text' => __( 'Request a Quote', 'sagefield' ),
 		'sagefield_header_btn_url'  => '#contact',
 
 		// Business info.
-		'sagefield_phone'           => '+1 (555) 014-2290',
-		'sagefield_email'           => 'hello@example.com',
-		'sagefield_address'         => '128 Meadow Lane, Greenfield, OR 97000',
-		'sagefield_hours'           => __( 'Mon – Sat: 7:00 am – 6:00 pm', 'sagefield' ),
+		'sagefield_phone'           => '+000 00 000 0000',
+		'sagefield_email'           => 'info@example.com',
+		'sagefield_address'         => 'Office address, City, Country',
+		'sagefield_hours'           => __( 'Sat – Thu: 8:00 am – 6:00 pm', 'sagefield' ),
 		'sagefield_map'             => true,
 		'sagefield_form_email'      => '',
 		'sagefield_facebook'        => '#',
 		'sagefield_instagram'       => '#',
-		'sagefield_linkedin'        => '',
+		'sagefield_linkedin'        => '#',
 		'sagefield_youtube'         => '',
 		'sagefield_x'               => '',
-		'sagefield_pinterest'       => '#',
+		'sagefield_pinterest'       => '',
 
 		// SEO.
 		'sagefield_schema'          => true,
-		'sagefield_business_type'   => 'HomeAndConstructionBusiness',
+		'sagefield_business_type'   => 'GeneralContractor',
 		'sagefield_price_range'     => '$$',
 		'sagefield_meta_desc'       => true,
 		'sagefield_breadcrumbs'     => true,
 
 		// Hero.
 		'sagefield_hero_show'       => true,
-		'sagefield_hero_eyebrow'    => __( 'Landscape design & garden care', 'sagefield' ),
-		'sagefield_hero_title'      => __( 'Outdoor spaces, <em>thoughtfully</em> grown.', 'sagefield' ),
-		'sagefield_hero_text'       => __( 'We design, build and care for gardens, patios and lawns that feel calm, natural and effortlessly yours — season after season.', 'sagefield' ),
-		'sagefield_hero_btn1_text'  => __( 'Book a Consultation', 'sagefield' ),
+		'sagefield_hero_eyebrow'    => __( 'Contracting & Landscaping', 'sagefield' ),
+		'sagefield_hero_title'      => __( 'We build spaces that <em>grow</em> with you.', 'sagefield' ),
+		'sagefield_hero_text'       => __( 'From construction and hardscape to planting, irrigation and maintenance, one experienced team delivers your project from first drawing to final handover.', 'sagefield' ),
+		'sagefield_hero_btn1_text'  => __( 'Request a Site Visit', 'sagefield' ),
 		'sagefield_hero_btn1_url'   => '#contact',
-		'sagefield_hero_btn2_text'  => __( 'Explore Services', 'sagefield' ),
+		'sagefield_hero_btn2_text'  => __( 'Our Services', 'sagefield' ),
 		'sagefield_hero_btn2_url'   => '#services',
 		'sagefield_hero_image'      => 0,
-		'sagefield_hero_badge_t'    => __( 'Eco-friendly care', 'sagefield' ),
-		'sagefield_hero_badge_s'    => __( 'Native plants & water-wise design', 'sagefield' ),
-		'sagefield_hero_seal'       => __( 'Design · Build · Maintain · Grow · ', 'sagefield' ),
+		'sagefield_hero_badge_t'    => __( 'Build + Landscape', 'sagefield' ),
+		'sagefield_hero_badge_s'    => __( 'One contract, one team, one schedule', 'sagefield' ),
+		'sagefield_hero_seal'       => __( 'Design · Build · Landscape · Maintain · ', 'sagefield' ),
 
 		// Services ticker.
 		'sagefield_marquee_show'    => true,
@@ -80,73 +80,73 @@ function sagefield_defaults() {
 		// Services.
 		'sagefield_services_show'    => true,
 		'sagefield_services_eyebrow' => __( 'What we do', 'sagefield' ),
-		'sagefield_services_title'   => __( 'Landscaping services for every season', 'sagefield' ),
-		'sagefield_services_text'    => __( 'From the first sketch to the final trim, one dedicated team looks after every detail of your outdoor space.', 'sagefield' ),
+		'sagefield_services_title'   => __( 'Contracting and landscaping, under one roof', 'sagefield' ),
+		'sagefield_services_text'    => __( 'Civil works, hardscape and softscape are planned together, so your project runs to one schedule and one budget.', 'sagefield' ),
 
 		// About.
 		'sagefield_about_show'       => true,
 		'sagefield_about_eyebrow'    => __( 'About us', 'sagefield' ),
-		'sagefield_about_title'      => __( 'Rooted in craft, guided by nature', 'sagefield' ),
-		'sagefield_about_text'       => __( 'We are a small, passionate team of designers and gardeners. We listen first, plan carefully and build with materials and plants that suit your soil, climate and lifestyle — so your garden looks better every year.', 'sagefield' ),
+		'sagefield_about_title'      => __( 'Built on solid ground, finished with green', 'sagefield' ),
+		'sagefield_about_text'       => __( 'Danat Al Sharq brings contractors, landscape designers and irrigation specialists together. We plan carefully, build with durable materials and choose plants suited to the local climate, so your property looks good on handover day and for years after.', 'sagefield' ),
 		'sagefield_about_image'      => 0,
 		'sagefield_about_num'        => '15+',
-		'sagefield_about_num_label'  => __( 'Years shaping local gardens', 'sagefield' ),
-		'sagefield_about_list'       => __( "Licensed & insured team\nTransparent, fixed quotes\nSustainable materials\nAftercare & maintenance", 'sagefield' ),
+		'sagefield_about_num_label'  => __( 'Years of contracting & landscaping', 'sagefield' ),
+		'sagefield_about_list'       => __( "Licensed & insured contractor\nClear, itemised quotations\nIn-house engineers & crews\nMaintenance after handover", 'sagefield' ),
 		'sagefield_about_btn_text'   => __( 'Talk to Our Team', 'sagefield' ),
 		'sagefield_about_btn_url'    => '#contact',
 
 		// Process.
 		'sagefield_process_show'     => true,
 		'sagefield_process_eyebrow'  => __( 'How it works', 'sagefield' ),
-		'sagefield_process_title'    => __( 'A simple, stress-free process', 'sagefield' ),
-		'sagefield_process_text'     => __( 'Clear steps, honest timelines and one point of contact from start to finish.', 'sagefield' ),
+		'sagefield_process_title'    => __( 'How we deliver your project', 'sagefield' ),
+		'sagefield_process_text'     => __( 'Clear stages, agreed timelines and one project manager from survey to handover.', 'sagefield' ),
 
 		// Projects.
 		'sagefield_projects_show'    => true,
 		'sagefield_projects_eyebrow' => __( 'Recent work', 'sagefield' ),
-		'sagefield_projects_title'   => __( 'Gardens we are proud of', 'sagefield' ),
-		'sagefield_projects_text'    => __( 'A glimpse of the spaces we have designed, planted and cared for.', 'sagefield' ),
+		'sagefield_projects_title'   => __( 'Projects we are proud of', 'sagefield' ),
+		'sagefield_projects_text'    => __( 'A selection of villas, gardens and commercial sites we have built and landscaped.', 'sagefield' ),
 
 		// Testimonials.
 		'sagefield_testi_show'       => true,
 		'sagefield_testi_eyebrow'    => __( 'Kind words', 'sagefield' ),
-		'sagefield_testi_title'      => __( 'Loved by homeowners', 'sagefield' ),
+		'sagefield_testi_title'      => __( 'Trusted by our clients', 'sagefield' ),
 
 		// FAQ.
 		'sagefield_faq_show'         => true,
 		'sagefield_faq_eyebrow'      => __( 'Good to know', 'sagefield' ),
 		'sagefield_faq_title'        => __( 'Questions, answered', 'sagefield' ),
-		'sagefield_faq_text'         => __( 'Still unsure about something? Call us or send a message and a designer will get back to you.', 'sagefield' ),
+		'sagefield_faq_text'         => __( 'Still have a question? Call us or send a message and our team will get back to you.', 'sagefield' ),
 
 		// CTA.
 		'sagefield_cta_show'         => true,
-		'sagefield_cta_title'        => __( 'Ready to transform your outdoor space?', 'sagefield' ),
-		'sagefield_cta_text'         => __( 'Tell us about your garden and we will arrange a free, no-obligation visit and quote.', 'sagefield' ),
-		'sagefield_cta_btn_text'     => __( 'Request a Free Quote', 'sagefield' ),
+		'sagefield_cta_title'        => __( 'Planning a new build or landscape project?', 'sagefield' ),
+		'sagefield_cta_text'         => __( 'Tell us about your site and we will arrange a free visit and a detailed quotation.', 'sagefield' ),
+		'sagefield_cta_btn_text'     => __( 'Request a Quotation', 'sagefield' ),
 		'sagefield_cta_btn_url'      => '#contact',
 
 		// Contact.
 		'sagefield_contact_show'     => true,
 		'sagefield_contact_eyebrow'  => __( 'Contact us', 'sagefield' ),
-		'sagefield_contact_title'    => __( 'Let’s plan your perfect garden', 'sagefield' ),
+		'sagefield_contact_title'    => __( 'Let’s talk about your project', 'sagefield' ),
 		'sagefield_contact_text'     => __( 'Call, email or send the form — we reply within one business day.', 'sagefield' ),
-		'sagefield_form_title'       => __( 'Request a free quote', 'sagefield' ),
+		'sagefield_form_title'       => __( 'Request a quotation', 'sagefield' ),
 		'sagefield_form_text'        => __( 'Share a few details and we will be in touch shortly.', 'sagefield' ),
-		'sagefield_form_services'    => __( "Garden Design\nLawn Care\nHardscaping & Patios\nPlanting\nIrrigation\nSeasonal Maintenance\nOther", 'sagefield' ),
+		'sagefield_form_services'    => __( "Landscape Design\nHardscape & Paving\nIrrigation Systems\nSoftscape & Planting\nGeneral Contracting\nMaintenance Contract\nOther", 'sagefield' ),
 
 		// Footer.
-		'sagefield_footer_about'     => __( 'Thoughtful landscape design, construction and garden care for homes and businesses.', 'sagefield' ),
+		'sagefield_footer_about'     => __( 'Contracting and landscaping for villas, residential communities and commercial properties.', 'sagefield' ),
 		'sagefield_copyright'        => __( '© {year} {site}. All rights reserved.', 'sagefield' ),
 	);
 
 	// Repeating items.
 	$services = array(
-		array( 'pencil', __( 'Garden Design', 'sagefield' ), __( 'Bespoke plans and 3D concepts shaped around how you want to live outdoors.', 'sagefield' ) ),
-		array( 'scissors', __( 'Lawn & Garden Care', 'sagefield' ), __( 'Mowing, pruning, feeding and weeding on a schedule that suits you.', 'sagefield' ) ),
-		array( 'stones', __( 'Hardscaping & Patios', 'sagefield' ), __( 'Natural stone patios, paths, walls and steps built to last decades.', 'sagefield' ) ),
-		array( 'flower', __( 'Planting & Beds', 'sagefield' ), __( 'Layered, low-maintenance planting schemes with year-round interest.', 'sagefield' ) ),
-		array( 'drop', __( 'Irrigation Systems', 'sagefield' ), __( 'Smart, water-wise irrigation that keeps every corner healthy.', 'sagefield' ) ),
-		array( 'tree', __( 'Tree & Hedge Work', 'sagefield' ), __( 'Shaping, planting and safe removal by experienced arborists.', 'sagefield' ) ),
+		array( 'pencil', __( 'Landscape Design', 'sagefield' ), __( 'Concept plans, 3D visuals and planting schemes for villas, gardens and commercial sites.', 'sagefield' ) ),
+		array( 'home', __( 'General Contracting', 'sagefield' ), __( 'Civil works, boundary walls, renovations and outdoor structures built to specification.', 'sagefield' ) ),
+		array( 'stones', __( 'Hardscape & Paving', 'sagefield' ), __( 'Interlock and stone paving, driveways, pathways, kerbs and retaining walls.', 'sagefield' ) ),
+		array( 'flower', __( 'Softscape & Planting', 'sagefield' ), __( 'Trees, shrubs, lawns and planters chosen to thrive in the local climate.', 'sagefield' ) ),
+		array( 'drop', __( 'Irrigation Systems', 'sagefield' ), __( 'Drip and sprinkler networks with automatic controllers that save water.', 'sagefield' ) ),
+		array( 'scissors', __( 'Maintenance Contracts', 'sagefield' ), __( 'Scheduled care for lawns, plants, irrigation and hardscape all year round.', 'sagefield' ) ),
 	);
 	foreach ( $services as $i => $s ) {
 		$n = $i + 1;
@@ -157,9 +157,9 @@ function sagefield_defaults() {
 	}
 
 	$stats = array(
-		array( '850+', __( 'Gardens completed', 'sagefield' ) ),
-		array( '4.9★', __( 'Average client rating', 'sagefield' ) ),
-		array( '15', __( 'Years of experience', 'sagefield' ) ),
+		array( '250+', __( 'Projects completed', 'sagefield' ) ),
+		array( '100%', __( 'In-house teams', 'sagefield' ) ),
+		array( '10+', __( 'Years of experience', 'sagefield' ) ),
 	);
 	foreach ( $stats as $i => $s ) {
 		$n = $i + 1;
@@ -168,10 +168,10 @@ function sagefield_defaults() {
 	}
 
 	$steps = array(
-		array( __( 'Consult', 'sagefield' ), __( 'We visit, listen and understand your space, style and budget.', 'sagefield' ) ),
-		array( __( 'Design', 'sagefield' ), __( 'You receive a clear plan, planting palette and fixed quote.', 'sagefield' ) ),
-		array( __( 'Build', 'sagefield' ), __( 'Our own crew brings it to life — tidy, on time and on budget.', 'sagefield' ) ),
-		array( __( 'Nurture', 'sagefield' ), __( 'Optional aftercare keeps your garden thriving all year.', 'sagefield' ) ),
+		array( __( 'Site Visit', 'sagefield' ), __( 'We survey the site and understand your requirements and budget.', 'sagefield' ) ),
+		array( __( 'Design & Quote', 'sagefield' ), __( 'You receive drawings, a material schedule and an itemised quotation.', 'sagefield' ) ),
+		array( __( 'Build', 'sagefield' ), __( 'Our crews carry out civil, hardscape and landscape works on schedule.', 'sagefield' ) ),
+		array( __( 'Handover & Care', 'sagefield' ), __( 'We hand over a finished site and can maintain it under contract.', 'sagefield' ) ),
 	);
 	foreach ( $steps as $i => $s ) {
 		$n = $i + 1;
@@ -180,11 +180,11 @@ function sagefield_defaults() {
 	}
 
 	$projects = array(
-		array( 'garden', __( 'Garden Design', 'sagefield' ), __( 'The Willow Court Residence', 'sagefield' ) ),
-		array( 'patio', __( 'Hardscaping', 'sagefield' ), __( 'Limestone Terrace & Fire Pit', 'sagefield' ) ),
-		array( 'lawn', __( 'Lawn Renovation', 'sagefield' ), __( 'Hillside Family Lawn', 'sagefield' ) ),
-		array( 'water', __( 'Water Feature', 'sagefield' ), __( 'Courtyard Reflection Pool', 'sagefield' ) ),
-		array( 'about', __( 'Planting', 'sagefield' ), __( 'Meadow Border Planting', 'sagefield' ) ),
+		array( 'garden', __( 'Villa Landscape', 'sagefield' ), __( 'Private Villa Garden & Majlis Lawn', 'sagefield' ) ),
+		array( 'patio', __( 'Hardscape', 'sagefield' ), __( 'Interlock Driveway & Entrance Plaza', 'sagefield' ) ),
+		array( 'lawn', __( 'Irrigation', 'sagefield' ), __( 'Community Park Irrigation Network', 'sagefield' ) ),
+		array( 'water', __( 'Water Feature', 'sagefield' ), __( 'Courtyard Fountain & Seating', 'sagefield' ) ),
+		array( 'about', __( 'Contracting', 'sagefield' ), __( 'Boundary Walls & Pergola Structure', 'sagefield' ) ),
 	);
 	foreach ( $projects as $i => $p ) {
 		$n = $i + 1;
@@ -196,9 +196,9 @@ function sagefield_defaults() {
 	}
 
 	$testis = array(
-		array( __( 'They turned our bare, sloping yard into the calmest place we know. Communication was excellent and the crew left everything spotless.', 'sagefield' ), 'Emma R.', __( 'Homeowner, Oak Hills', 'sagefield' ) ),
-		array( __( 'Honest pricing, beautiful stonework and planting that actually thrives. Two years on, it still looks brand new.', 'sagefield' ), 'Daniel K.', __( 'Homeowner, Riverside', 'sagefield' ) ),
-		array( __( 'Their maintenance team keeps our office grounds immaculate. Reliable, friendly and genuinely passionate about plants.', 'sagefield' ), 'Priya S.', __( 'Facilities Manager', 'sagefield' ) ),
+		array( __( 'They handled the boundary walls, paving and the whole garden as one job. The site was always tidy and they finished on the agreed date.', 'sagefield' ), __( 'Client name', 'sagefield' ), __( 'Villa owner', 'sagefield' ) ),
+		array( __( 'Clear quotation, good communication and solid workmanship. The irrigation system has worked perfectly since handover.', 'sagefield' ), __( 'Client name', 'sagefield' ), __( 'Property manager', 'sagefield' ) ),
+		array( __( 'Their maintenance team keeps our grounds in excellent condition. Reliable people who respond quickly.', 'sagefield' ), __( 'Client name', 'sagefield' ), __( 'Facilities manager', 'sagefield' ) ),
 	);
 	foreach ( $testis as $i => $t ) {
 		$n = $i + 1;
@@ -208,11 +208,11 @@ function sagefield_defaults() {
 	}
 
 	$faqs = array(
-		array( __( 'How much does a garden design cost?', 'sagefield' ), __( 'Every garden is different, so we quote after a free site visit. You receive a clear, fixed price for design and build with no hidden extras.', 'sagefield' ) ),
-		array( __( 'How long does a typical project take?', 'sagefield' ), __( 'Most residential projects take two to six weeks on site, depending on size and hardscaping. We agree the schedule with you before work starts.', 'sagefield' ) ),
-		array( __( 'Do you offer ongoing maintenance?', 'sagefield' ), __( 'Yes. We offer weekly, fortnightly and seasonal care plans covering lawns, pruning, planting and irrigation checks.', 'sagefield' ) ),
-		array( __( 'Are you licensed and insured?', 'sagefield' ), __( 'We are fully licensed and insured, and every crew member is trained in safe working practices.', 'sagefield' ) ),
-		array( __( 'Which areas do you cover?', 'sagefield' ), __( 'We work across the city and surrounding towns within roughly 40 miles. Get in touch and we will confirm your area.', 'sagefield' ) ),
+		array( __( 'Do you handle both construction and landscaping?', 'sagefield' ), __( 'Yes. Civil works, hardscape, softscape and irrigation are all delivered by our own teams under one contract.', 'sagefield' ) ),
+		array( __( 'How do you price a project?', 'sagefield' ), __( 'After a free site visit we send an itemised quotation listing materials, quantities and the schedule, so you know exactly what is included.', 'sagefield' ) ),
+		array( __( 'How long does a typical project take?', 'sagefield' ), __( 'A villa landscape usually takes three to eight weeks depending on size and civil works. We confirm the programme before work starts.', 'sagefield' ) ),
+		array( __( 'Do you offer maintenance after handover?', 'sagefield' ), __( 'Yes. We offer weekly, monthly and annual maintenance contracts covering plants, lawns, irrigation and hardscape.', 'sagefield' ) ),
+		array( __( 'Do you work on commercial projects?', 'sagefield' ), __( 'We work on villas, residential communities, offices, hotels and public spaces. Contact us with your drawings or requirements.', 'sagefield' ) ),
 	);
 	foreach ( $faqs as $i => $f ) {
 		$n = $i + 1;

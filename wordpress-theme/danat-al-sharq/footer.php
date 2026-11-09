@@ -20,7 +20,7 @@ if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_
 		<div class="sf-container">
 			<div class="sf-footer__grid">
 				<div class="sf-footer__col">
-					<?php sagefield_branding(); ?>
+					<?php sagefield_footer_logo(); ?>
 					<p class="sf-footer__about"><?php echo esc_html( sagefield_mod( 'sagefield_footer_about' ) ); ?></p>
 					<?php sagefield_social_links(); ?>
 				</div>

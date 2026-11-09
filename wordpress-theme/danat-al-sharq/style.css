@@ -1,9 +1,9 @@
 /*
-Theme Name: Sagefield
-Theme URI: https://example.com/sagefield
-Author: Sagefield Studio
+Theme Name: Danat Al Sharq
+Theme URI: https://example.com/danat-al-sharq
+Author: Danat Al Sharq
 Author URI: https://example.com
-Description: Sagefield is a premium, fully responsive Contact & Landscaping WordPress theme with full Elementor and Elementor Pro (Theme Builder) support. It ships with an editable one-page landing layout (hero, services, about, process, projects, testimonials, call-to-action and contact), a built-in secure contact form, custom Elementor widgets, live Customizer controls for colors, text and sections, LocalBusiness schema markup and a lightweight, SEO-friendly, accessibility-ready code base.
+Description: Danat Al Sharq is a premium, fully responsive Contracting & Landscaping WordPress theme with full Elementor and Elementor Pro (Theme Builder) support. It ships with an editable one-page landing layout (hero, services, about, process, projects, testimonials, call-to-action and contact), a built-in secure contact form, custom Elementor widgets, live Customizer controls for colors, text and sections, LocalBusiness schema markup and a lightweight, SEO-friendly, accessibility-ready code base.
 Version: 1.0.0
 Requires at least: 6.0
 Tested up to: 6.8
@@ -236,7 +236,7 @@ label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; 
 
 .sf-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--sf-forest); }
 .sf-brand:hover { color: var(--sf-forest); }
-.sf-brand__mark { width: 42px; height: 42px; flex: none; }
+.sf-brand__mark { width: auto; height: 46px; flex: none; }
 .sf-brand__text { display: flex; flex-direction: column; line-height: 1.1; }
 .sf-brand__name { font-family: var(--sf-font-heading); font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em; }
 .sf-brand__tagline { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sf-moss); margin-top: 3px; }
@@ -718,7 +718,14 @@ a.sf-info__value:hover { color: var(--sf-olive); }
 
 /* Footer wordmark */
 .sf-footer__wordmark {
-	font-family: var(--sf-font-heading); font-weight: 500; line-height: .8; letter-spacing: -.04em; text-align: center;
+	font-family: var(--sf-font-heading); font-weight: 500; line-height: 1; letter-spacing: -.04em; text-align: center;
 	font-size: clamp(4rem, 17vw, 15rem); color: transparent; -webkit-text-stroke: 1px rgba(232, 225, 210, .22);
 	white-space: nowrap; overflow: hidden; padding: 0 var(--sf-gutter) 24px; user-select: none;
 }
+
+/* Footer logo */
+.sf-footer__logo { display: inline-block; }
+.sf-footer__logo img { width: 150px; height: auto; }
+/* Brand wordmark echoes the logo's bold uppercase lettering. */
+.sf-brand__name { font-family: var(--sf-font-body); font-weight: 800; font-size: 1.12rem; letter-spacing: .02em; text-transform: uppercase; }
+.sf-brand__tagline { letter-spacing: .06em; text-transform: none; font-size: .8rem; margin-top: 4px; }

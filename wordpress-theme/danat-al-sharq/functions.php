@@ -184,6 +184,17 @@ function sagefield_js_detection() {
 add_action( 'wp_head', 'sagefield_js_detection', 0 );
 
 /**
+ * Bundled favicon until a Site Icon is set in Customize → Site Identity.
+ */
+function sagefield_favicon() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	printf( '<link rel="icon" type="image/png" href="%s">' . "\n", esc_url( SAGEFIELD_URI . '/assets/images/favicon.png' ) );
+}
+add_action( 'wp_head', 'sagefield_favicon', 3 );
+
+/**
  * Body classes.
  */
 function sagefield_body_classes( $classes ) {

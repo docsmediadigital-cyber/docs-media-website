@@ -92,10 +92,10 @@ function sagefield_the_icon( $name, $class = '' ) {
 }
 
 /**
- * Brand mark used when no custom logo is uploaded.
+ * Brand mark (house & leaves) used when no custom logo is uploaded.
  */
 function sagefield_brand_mark() {
-	return '<svg class="sf-brand__mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" fill="var(--sf-forest)"/><path d="M14 33c0-11 6-18 20-19-1 13-8 19-20 19Z" fill="var(--sf-olive)"/><path d="M14 33 26 21" stroke="var(--sf-cream)" stroke-width="1.8" stroke-linecap="round"/></svg>';
+	return '<img class="sf-brand__mark" src="' . esc_url( SAGEFIELD_URI . '/assets/images/logo-mark.png' ) . '" width="189" height="160" alt="" decoding="async">';
 }
 
 /**

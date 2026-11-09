@@ -1,5 +1,5 @@
-=== Sagefield ===
-Contributors: sagefield
+=== Danat Al Sharq ===
+Contributors: danatalsharq
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -7,12 +7,12 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A premium, responsive Contact & Landscaping theme with full Elementor support.
+A premium, responsive Contracting & Landscaping theme for Danat Al Sharq, with full Elementor support.
 
 == Description ==
 
-Sagefield is a calm, earthy theme for landscapers, garden designers and outdoor
-contractors. It works straight after activation (no plugins required) and is
+Danat Al Sharq is a calm, earthy theme for the Danat Al Sharq contracting and
+landscaping company. The company logo is bundled (header mark, light footer logo and favicon). It works straight after activation (no plugins required) and is
 fully compatible with Elementor and Elementor Pro.
 
 Palette: Sand #E8E1D2 · Cream #F5F1E8 · Olive #89845F · Forest #344436 · Moss #6F7258 · Earth #51483B
@@ -34,7 +34,8 @@ Features
 
 == Installation ==
 
-1. Appearance → Themes → Add New → Upload Theme → choose sagefield.zip → Install → Activate.
+1. Appearance → Themes → Add New → Upload Theme → choose danat-al-sharq.zip → Install → Activate.
+   Then Settings → General: Site Title "Danat Al Sharq", Tagline "Contracting & Landscaping".
 2. Settings → Reading: choose "A static page" and set your Home page (or keep "Latest posts" —
    the landing homepage shows either way).
 3. Appearance → Customize:
@@ -75,7 +76,7 @@ Customize → Sagefield: Colors & Fonts. Elementor's global colors update automa
 
 == Copyright ==
 
-Sagefield WordPress Theme, (C) 2026.
-Sagefield is distributed under the terms of the GNU GPL v2 or later.
-All icons and illustrations are original SVG artwork bundled with the theme (GPL).
+Danat Al Sharq WordPress Theme, (C) 2026.
+The theme code is distributed under the terms of the GNU GPL v2 or later.
+Icons and illustrations are original SVG artwork (GPL). The Danat Al Sharq logo files in assets/images belong to Danat Al Sharq.
 Fonts: Fraunces and Manrope, SIL Open Font License, loaded from Google Fonts (optional).
