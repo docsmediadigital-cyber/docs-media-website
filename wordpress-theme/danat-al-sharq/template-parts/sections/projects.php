@@ -37,5 +37,6 @@ $defaults = sagefield_defaults();
 				</<?php echo esc_attr( $tag ); ?>>
 			<?php endfor; ?>
 		</div>
+		<p class="sf-swipe-hint" aria-hidden="true"><?php esc_html_e( 'Swipe to see more', 'sagefield' ); ?> <?php sagefield_the_icon( 'arrow-right' ); ?></p>
 	</div>
 </section>

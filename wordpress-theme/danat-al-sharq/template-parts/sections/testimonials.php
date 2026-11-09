@@ -31,5 +31,6 @@ if ( ! sagefield_section_enabled( 'sagefield_testi_show', $args ?? array() ) ) {
 				</div>
 			<?php endfor; ?>
 		</div>
+		<p class="sf-swipe-hint" aria-hidden="true"><?php esc_html_e( 'Swipe to see more', 'sagefield' ); ?> <?php sagefield_the_icon( 'arrow-right' ); ?></p>
 	</div>
 </section>
