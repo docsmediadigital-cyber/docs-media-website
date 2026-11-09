@@ -34,7 +34,7 @@ function sagefield_defaults() {
 		'sagefield_google_fonts'    => true,
 
 		// Header.
-		'sagefield_topbar'          => true,
+		'sagefield_topbar'          => false,
 		'sagefield_topbar_text'     => __( 'Free site visit & quotation for new projects', 'sagefield' ),
 		'sagefield_header_btn_text' => __( 'Request a Quote', 'sagefield' ),
 		'sagefield_header_btn_url'  => '#contact',
