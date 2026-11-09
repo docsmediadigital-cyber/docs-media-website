@@ -57,13 +57,14 @@ function sagefield_defaults() {
 		'sagefield_schema'          => true,
 		'sagefield_business_type'   => 'GeneralContractor',
 		'sagefield_price_range'     => '$$',
+		'sagefield_service_area'    => '',
 		'sagefield_meta_desc'       => true,
 		'sagefield_breadcrumbs'     => true,
 
 		// Hero.
 		'sagefield_hero_show'       => true,
 		'sagefield_hero_eyebrow'    => __( 'Contracting & Landscaping', 'sagefield' ),
-		'sagefield_hero_title'      => __( 'We build spaces that <em>grow</em> with you.', 'sagefield' ),
+		'sagefield_hero_title'      => __( 'Contracting &amp; landscaping, <em>built to last</em>.', 'sagefield' ),
 		'sagefield_hero_text'       => __( 'From construction and hardscape to planting, irrigation and maintenance, one experienced team delivers your project from first drawing to final handover.', 'sagefield' ),
 		'sagefield_hero_btn1_text'  => __( 'Request a Site Visit', 'sagefield' ),
 		'sagefield_hero_btn1_url'   => '#contact',
@@ -82,6 +83,26 @@ function sagefield_defaults() {
 		'sagefield_services_eyebrow' => __( 'What we do', 'sagefield' ),
 		'sagefield_services_title'   => __( 'Contracting and landscaping, under one roof', 'sagefield' ),
 		'sagefield_services_text'    => __( 'Civil works, hardscape and softscape are planned together, so your project runs to one schedule and one budget.', 'sagefield' ),
+
+		// Landscaping (expertise section).
+		'sagefield_landscaping_show'     => true,
+		'sagefield_landscaping_eyebrow'  => __( 'Landscaping', 'sagefield' ),
+		'sagefield_landscaping_title'    => __( 'Landscaping services in {area}', 'sagefield' ),
+		'sagefield_landscaping_text'     => __( 'We design and build gardens that suit the local climate and the way you use your outdoor space. Our landscape team handles softscape, hardscape, irrigation and lighting, then keeps everything healthy with scheduled maintenance.', 'sagefield' ),
+		'sagefield_landscaping_list'     => __( "Landscape design & 3D concepts\nNatural & artificial grass\nTrees, palms & planting\nInterlock & stone paving\nDrip & sprinkler irrigation\nGarden lighting & water features", 'sagefield' ),
+		'sagefield_landscaping_image'    => 0,
+		'sagefield_landscaping_btn_text' => __( 'Explore Landscaping Services', 'sagefield' ),
+		'sagefield_landscaping_btn_url'  => '',
+
+		// Contracting (expertise section).
+		'sagefield_contracting_show'     => true,
+		'sagefield_contracting_eyebrow'  => __( 'Contracting', 'sagefield' ),
+		'sagefield_contracting_title'    => __( 'Building & contracting works in {area}', 'sagefield' ),
+		'sagefield_contracting_text'     => __( 'Our contracting division delivers civil and building works for villas, residential compounds and commercial sites. Because the same company handles your landscape, external works and planting fit together without delays between trades.', 'sagefield' ),
+		'sagefield_contracting_list'     => __( "Civil works & foundations\nBoundary walls & gates\nVilla renovation & extensions\nPergolas, shades & outdoor majlis\nExternal works & road paving\nBuilding maintenance contracts", 'sagefield' ),
+		'sagefield_contracting_image'    => 0,
+		'sagefield_contracting_btn_text' => __( 'Explore Contracting Services', 'sagefield' ),
+		'sagefield_contracting_btn_url'  => '',
 
 		// About.
 		'sagefield_about_show'       => true,
@@ -444,6 +465,7 @@ function sagefield_customize_register( $wp_customize ) {
 		)
 	);
 	$add( 'sagefield_price_range', 'sagefield_seo', __( 'Price range (e.g. $$)', 'sagefield' ) );
+	$add( 'sagefield_service_area', 'sagefield_seo', __( 'Service area (city / country)', 'sagefield' ), 'text', array( 'description' => __( 'For local SEO, e.g. "Doha, Qatar". Replaces {area} in homepage headings and [sagefield_area] in pages, and is added to the schema as areaServed.', 'sagefield' ) ) );
 	$add( 'sagefield_meta_desc', 'sagefield_seo', __( 'Output meta description & Open Graph tags', 'sagefield' ), 'checkbox' );
 	$add( 'sagefield_breadcrumbs', 'sagefield_seo', __( 'Show breadcrumbs on inner pages', 'sagefield' ), 'checkbox' );
 
@@ -497,6 +519,23 @@ function sagefield_customize_register( $wp_customize ) {
 		$add( "sagefield_service{$n}_text", 'sagefield_services', sprintf( __( 'Service %d text', 'sagefield' ), $n ), 'textarea' );
 		/* translators: %d: number. */
 		$add( "sagefield_service{$n}_url", 'sagefield_services', sprintf( __( 'Service %d link', 'sagefield' ), $n ), 'link' );
+	}
+
+	// Landscaping & Contracting expertise sections.
+	foreach ( array(
+		'landscaping' => __( 'Landscaping Section', 'sagefield' ),
+		'contracting' => __( 'Contracting Section', 'sagefield' ),
+	) as $key => $title ) {
+		$sec = 'sagefield_' . $key;
+		$wp_customize->add_section( $sec, array( 'title' => $title, 'panel' => 'sagefield_home', 'description' => __( 'Use {area} in the heading to insert your service area (Sagefield: SEO).', 'sagefield' ) ) );
+		$add( "{$sec}_show", $sec, __( 'Show section', 'sagefield' ), 'checkbox' );
+		$add( "{$sec}_eyebrow", $sec, __( 'Small label', 'sagefield' ) );
+		$add( "{$sec}_title", $sec, __( 'Heading', 'sagefield' ), 'html' );
+		$add( "{$sec}_text", $sec, __( 'Text', 'sagefield' ), 'textarea' );
+		$add( "{$sec}_list", $sec, __( 'Service list (one per line)', 'sagefield' ), 'textarea' );
+		$add( "{$sec}_image", $sec, __( 'Image', 'sagefield' ), 'image' );
+		$add( "{$sec}_btn_text", $sec, __( 'Button text', 'sagefield' ) );
+		$add( "{$sec}_btn_url", $sec, __( 'Button link', 'sagefield' ), 'link', array( 'description' => __( 'Leave empty to link to the matching service page automatically.', 'sagefield' ) ) );
 	}
 
 	// About.
@@ -597,7 +636,7 @@ function sagefield_customize_register( $wp_customize ) {
 		$wp_customize->selective_refresh->add_partial( 'blogname', array( 'selector' => '.sf-brand__name', 'render_callback' => function () { bloginfo( 'name' ); } ) );
 		$wp_customize->selective_refresh->add_partial( 'blogdescription', array( 'selector' => '.sf-brand__tagline', 'render_callback' => function () { bloginfo( 'description' ); } ) );
 
-		$sections = array( 'hero', 'services', 'about', 'process', 'projects', 'testimonials', 'faq', 'cta', 'contact' );
+		$sections = array( 'hero', 'services', 'landscaping', 'contracting', 'about', 'process', 'projects', 'testimonials', 'faq', 'cta', 'contact' );
 		$prefixes = array(
 			'hero'         => array( 'sagefield_hero_', 'sagefield_stat' ),
 			'services'     => array( 'sagefield_services_', 'sagefield_service' ),
@@ -605,6 +644,8 @@ function sagefield_customize_register( $wp_customize ) {
 			'process'      => array( 'sagefield_process_', 'sagefield_step' ),
 			'projects'     => array( 'sagefield_projects_', 'sagefield_project' ),
 			'testimonials' => array( 'sagefield_testi' ),
+			'landscaping'  => array( 'sagefield_landscaping_' ),
+			'contracting'  => array( 'sagefield_contracting_' ),
 			'faq'          => array( 'sagefield_faq' ),
 			'cta'          => array( 'sagefield_cta_' ),
 			'contact'      => array( 'sagefield_contact_', 'sagefield_form_title', 'sagefield_form_text', 'sagefield_form_services' ),

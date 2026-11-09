@@ -46,6 +46,24 @@ Features
 4. Appearance → Menus: create a menu and assign it to "Primary Menu". Use custom links such as
    /#services, /#about, /#projects, /#contact to scroll to homepage sections.
 
+== SEO service pages ==
+
+After activation a notice offers to create three SEO-ready pages:
+* Landscaping Services (/landscaping-services/)
+* Contracting Services (/contracting-services/)
+* Contact Us (/contact-us/, uses the Contact Page template)
+
+Each service page has a keyword-focused introduction, H2/H3 headings for every service,
+"why choose us", a process section, FAQs (output as FAQPage schema) and a meta description
+(the page excerpt). A "Main Menu" is created if no primary menu is assigned.
+
+Set your city in Customize → Sagefield: SEO → Service area (e.g. "Doha, Qatar"). It is inserted
+wherever [sagefield_area] appears in pages, replaces {area} in homepage headings, is added to page
+titles of the service pages and to the LocalBusiness schema (areaServed).
+
+The homepage also has "Landscaping" and "Contracting" sections (Customize → Homepage Sections)
+whose buttons link to these pages automatically.
+
 == Using Elementor ==
 
 * Install and activate Elementor (a notice with a one-click install link appears on activation).

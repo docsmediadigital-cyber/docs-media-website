@@ -230,3 +230,4 @@ require SAGEFIELD_DIR . '/inc/customizer.php';
 require SAGEFIELD_DIR . '/inc/contact-form.php';
 require SAGEFIELD_DIR . '/inc/seo.php';
 require SAGEFIELD_DIR . '/inc/elementor.php';
+require SAGEFIELD_DIR . '/inc/starter-content.php';

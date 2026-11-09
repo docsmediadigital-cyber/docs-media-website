@@ -45,7 +45,8 @@ function sagefield_meta_description() {
 		$desc = get_the_author_meta( 'description', (int) get_query_var( 'author' ) );
 	}
 
-	$desc = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $desc ) ) );
+	$desc = sagefield_area_text( do_shortcode( (string) $desc ) );
+	$desc = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $desc ) ) );
 	if ( '' === $desc ) {
 		$desc = get_bloginfo( 'description' );
 	}
@@ -94,6 +95,23 @@ function sagefield_head_meta() {
 add_action( 'wp_head', 'sagefield_head_meta', 2 );
 
 /**
+ * Add the service area to the <title> of the service pages, e.g.
+ * "Landscaping Services in Doha, Qatar – Danat Al Sharq".
+ *
+ * @param array $parts Title parts.
+ * @return array
+ */
+function sagefield_title_parts( $parts ) {
+	$area = sagefield_service_area();
+	if ( $area && ! sagefield_seo_plugin_active() && is_page( array( 'landscaping-services', 'contracting-services' ) ) ) {
+		/* translators: 1: page title, 2: service area. */
+		$parts['title'] = sprintf( __( '%1$s in %2$s', 'sagefield' ), $parts['title'], $area );
+	}
+	return $parts;
+}
+add_filter( 'document_title_parts', 'sagefield_title_parts' );
+
+/**
  * LocalBusiness structured data on the front page.
  */
 function sagefield_schema() {
@@ -130,6 +148,9 @@ function sagefield_schema() {
 	}
 	if ( $price ) {
 		$data['priceRange'] = $price;
+	}
+	if ( sagefield_service_area() ) {
+		$data['areaServed'] = sagefield_service_area();
 	}
 	if ( $hours ) {
 		$data['openingHours'] = $hours;
@@ -213,3 +234,43 @@ function sagefield_faq_schema() {
 	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
 add_action( 'wp_head', 'sagefield_faq_schema', 21 );
+
+/**
+ * FAQPage structured data for pages that contain <details><summary> FAQs
+ * (e.g. the Landscaping and Contracting service pages).
+ */
+function sagefield_page_faq_schema() {
+	if ( ! is_page() || is_front_page() || ! sagefield_mod( 'sagefield_schema' ) || sagefield_seo_plugin_active() ) {
+		return;
+	}
+	$post = get_queried_object();
+	if ( ! $post instanceof WP_Post || false === strpos( $post->post_content, '<details' ) ) {
+		return;
+	}
+	$content = do_shortcode( $post->post_content );
+	if ( ! preg_match_all( '#<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>#is', $content, $m, PREG_SET_ORDER ) ) {
+		return;
+	}
+	$items = array();
+	foreach ( $m as $faq ) {
+		$q = trim( wp_strip_all_tags( $faq[1] ) );
+		$a = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $faq[2] ) ) );
+		if ( $q && $a ) {
+			$items[] = array(
+				'@type'          => 'Question',
+				'name'           => $q,
+				'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $a ),
+			);
+		}
+	}
+	if ( ! $items ) {
+		return;
+	}
+	$data = array(
+		'@context'   => 'https://schema.org',
+		'@type'      => 'FAQPage',
+		'mainEntity' => $items,
+	);
+	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+add_action( 'wp_head', 'sagefield_page_faq_schema', 21 );

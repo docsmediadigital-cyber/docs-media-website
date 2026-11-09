@@ -38,7 +38,7 @@ function sagefield_is_elementor_page( $post_id = 0 ) {
  */
 function sagefield_section_head( $prefix, $center = false, $text = true ) {
 	$eyebrow = sagefield_mod( $prefix . '_eyebrow' );
-	$title   = sagefield_mod( $prefix . '_title' );
+	$title   = sagefield_area_text( sagefield_mod( $prefix . '_title' ) );
 	$intro   = $text ? sagefield_mod( $prefix . '_text' ) : '';
 	if ( ! $eyebrow && ! $title && ! $intro ) {
 		return;
@@ -188,11 +188,12 @@ function sagefield_footer_logo() {
 function sagefield_menu_fallback( $args = array() ) {
 	$is_footer = is_array( $args ) && isset( $args['theme_location'] ) && 'footer' === $args['theme_location'];
 	$items = array(
-		'#services' => __( 'Services', 'sagefield' ),
-		'#about'    => __( 'About', 'sagefield' ),
+		( sagefield_page_url( 'landscaping-services' ) ? sagefield_page_url( 'landscaping-services' ) : '#landscaping' ) => __( 'Landscaping', 'sagefield' ),
+		( sagefield_page_url( 'contracting-services' ) ? sagefield_page_url( 'contracting-services' ) : '#contracting' ) => __( 'Contracting', 'sagefield' ),
 		'#projects' => __( 'Projects', 'sagefield' ),
-		'#process'  => __( 'Process', 'sagefield' ),
-		'#contact'  => __( 'Contact', 'sagefield' ),
+		'#about'    => __( 'About', 'sagefield' ),
+		'#faq'      => __( 'FAQ', 'sagefield' ),
+		( sagefield_page_url( 'contact-us' ) ? sagefield_page_url( 'contact-us' ) : '#contact' ) => __( 'Contact', 'sagefield' ),
 	);
 	echo $is_footer ? '<ul class="sf-footer-menu">' : '<ul id="sf-primary-menu" class="sf-menu">';
 	printf( '<li class="menu-item"><a href="%s">%s</a></li>', esc_url( home_url( '/' ) ), esc_html__( 'Home', 'sagefield' ) );
@@ -293,7 +294,7 @@ function sagefield_page_header( $title, $subtitle = '' ) {
 			<?php sagefield_breadcrumbs(); ?>
 			<h1><?php echo wp_kses_post( $title ); ?></h1>
 			<?php if ( $subtitle ) : ?>
-				<div class="sf-page-header__sub"><?php echo wp_kses_post( wpautop( $subtitle ) ); ?></div>
+				<div class="sf-page-header__sub"><?php echo wp_kses_post( wpautop( do_shortcode( $subtitle ) ) ); ?></div>
 			<?php endif; ?>
 		</div>
 	</header>
@@ -310,6 +311,8 @@ function sagefield_section_choices() {
 		'hero'         => __( 'Hero', 'sagefield' ),
 		'marquee'      => __( 'Services Ticker', 'sagefield' ),
 		'services'     => __( 'Services', 'sagefield' ),
+		'landscaping'  => __( 'Landscaping', 'sagefield' ),
+		'contracting'  => __( 'Contracting', 'sagefield' ),
 		'about'        => __( 'About', 'sagefield' ),
 		'process'      => __( 'Process', 'sagefield' ),
 		'projects'     => __( 'Projects', 'sagefield' ),
@@ -428,4 +431,53 @@ function sagefield_render_contact_info( $show = array() ) {
 			esc_url( 'https://maps.google.com/maps?q=' . rawurlencode( preg_replace( '/\s+/', ' ', $address ) ) . '&output=embed' )
 		);
 	}
+}
+
+/**
+ * Service area from the Customizer (empty string when not set).
+ *
+ * @return string
+ */
+function sagefield_service_area() {
+	return trim( (string) sagefield_mod( 'sagefield_service_area' ) );
+}
+
+/**
+ * Replace {area} in a string with the service area. Without an area,
+ * " in {area}" and similar phrases are removed so headings still read well.
+ *
+ * @param string $text Text.
+ * @return string
+ */
+function sagefield_area_text( $text ) {
+	$area = sagefield_service_area();
+	if ( '' === $area ) {
+		$text = preg_replace( '/\s+(in|across|for|near)\s+\{area\}/i', '', (string) $text );
+		return str_replace( '{area}', '', $text );
+	}
+	return str_replace( '{area}', esc_html( $area ), (string) $text );
+}
+
+/**
+ * [sagefield_area] shortcode: the service area, or a fallback phrase.
+ *
+ * @param array $atts Attributes (fallback).
+ * @return string
+ */
+function sagefield_area_shortcode( $atts ) {
+	$atts = shortcode_atts( array( 'fallback' => __( 'your area', 'sagefield' ) ), $atts, 'sagefield_area' );
+	$area = sagefield_service_area();
+	return esc_html( '' !== $area ? $area : $atts['fallback'] );
+}
+add_shortcode( 'sagefield_area', 'sagefield_area_shortcode' );
+
+/**
+ * URL of a page created by the starter content importer (by slug), or ''.
+ *
+ * @param string $slug Page slug.
+ * @return string
+ */
+function sagefield_page_url( $slug ) {
+	$page = get_page_by_path( $slug );
+	return ( $page && 'publish' === $page->post_status ) ? get_permalink( $page ) : '';
 }

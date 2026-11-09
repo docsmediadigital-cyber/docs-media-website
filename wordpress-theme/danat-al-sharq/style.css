@@ -729,3 +729,31 @@ a.sf-info__value:hover { color: var(--sf-olive); }
 /* Brand wordmark echoes the logo's bold uppercase lettering. */
 .sf-brand__name { font-family: var(--sf-font-body); font-weight: 800; font-size: 1.12rem; letter-spacing: .02em; text-transform: uppercase; }
 .sf-brand__tagline { letter-spacing: .06em; text-transform: none; font-size: .8rem; margin-top: 4px; }
+
+/* Landscaping & Contracting expertise sections */
+.sf-expertise--reverse .sf-split__media { order: 2; }
+.sf-expertise__img { aspect-ratio: 4 / 5; }
+.sf-expertise__text { color: var(--sf-moss); font-size: 1.08rem; }
+.sf-expertise .sf-checklist { margin-top: 24px; }
+.sf-expertise .sf-checklist li { font-weight: 600; }
+@media (max-width: 900px) { .sf-expertise--reverse .sf-split__media { order: 0; } }
+
+/* Service pages content */
+.sf-entry h2 { margin-top: 1.8em; }
+.sf-entry h3 { margin-top: 1.4em; font-size: 1.35rem; }
+.sf-entry ul, .sf-entry ol { margin: 0 0 1.4em; }
+.sf-entry li { margin-bottom: .4em; }
+.sf-entry .sf-lead { font-size: 1.2rem; color: var(--sf-forest); }
+.sf-entry .sf-callout { margin: 2.4em 0; padding: clamp(24px, 4vw, 40px); border-radius: var(--sf-radius); background: var(--sf-forest); color: var(--sf-sand); }
+.sf-entry .sf-callout h2 { color: var(--sf-cream); margin-top: 0; }
+.sf-entry .sf-callout p { opacity: .9; }
+.sf-entry .sf-callout .sf-btn { margin-right: 10px; margin-top: 6px; }
+.sf-entry .sf-callout .sf-btn--light { color: var(--sf-forest); }
+.sf-entry details { border-bottom: 1px solid var(--sf-border); padding: 18px 0; }
+.sf-entry details summary { cursor: pointer; font-family: var(--sf-font-heading); font-size: 1.2rem; color: var(--sf-forest); }
+.sf-entry details p { margin: 12px 0 0; color: var(--sf-moss); }
+.sf-entry .sf-service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 1.6em 0 2em; }
+.sf-entry .sf-service-grid > div { padding: 24px; background: var(--sf-white); border: 1px solid var(--sf-border); border-radius: var(--sf-radius-sm); }
+.sf-entry .sf-service-grid h3 { margin-top: 0; font-size: 1.2rem; }
+.sf-entry .sf-service-grid p { margin: 0; color: var(--sf-moss); font-size: .98rem; }
+@media (max-width: 640px) { .sf-entry .sf-service-grid { grid-template-columns: 1fr; } }
