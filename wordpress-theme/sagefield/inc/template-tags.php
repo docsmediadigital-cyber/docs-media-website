@@ -292,11 +292,13 @@ function sagefield_page_header( $title, $subtitle = '' ) {
 function sagefield_section_choices() {
 	return array(
 		'hero'         => __( 'Hero', 'sagefield' ),
+		'marquee'      => __( 'Services Ticker', 'sagefield' ),
 		'services'     => __( 'Services', 'sagefield' ),
 		'about'        => __( 'About', 'sagefield' ),
 		'process'      => __( 'Process', 'sagefield' ),
 		'projects'     => __( 'Projects', 'sagefield' ),
 		'testimonials' => __( 'Testimonials', 'sagefield' ),
+		'faq'          => __( 'FAQ', 'sagefield' ),
 		'cta'          => __( 'Call to Action', 'sagefield' ),
 		'contact'      => __( 'Contact', 'sagefield' ),
 	);
@@ -326,6 +328,7 @@ function sagefield_render_testimonial( $quote, $name, $role, $rating = 5, $photo
 	$rating = max( 0, min( 5, (int) $rating ) );
 	?>
 	<figure class="sf-quote">
+		<?php sagefield_the_icon( 'quote', 'sf-quote__mark' ); ?>
 		<?php if ( $rating ) : ?>
 			<div class="sf-quote__stars" role="img" aria-label="<?php /* translators: %d: star rating. */ echo esc_attr( sprintf( __( 'Rated %d out of 5', 'sagefield' ), $rating ) ); ?>">
 				<?php

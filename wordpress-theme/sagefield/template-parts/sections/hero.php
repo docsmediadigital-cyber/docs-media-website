@@ -46,6 +46,13 @@ $badge   = sagefield_mod( 'sagefield_hero_badge_t' );
 		</div>
 		<div class="sf-hero__media sf-reveal" data-delay="2">
 			<?php echo sagefield_leaf_art( 'sf-hero__leaf' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php $seal = sagefield_mod( 'sagefield_hero_seal' ); ?>
+			<?php if ( $seal ) : ?>
+				<div class="sf-seal" aria-hidden="true">
+					<svg viewBox="0 0 120 120" class="sf-seal__ring"><defs><path id="sf-seal-path" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#sf-seal-path" textLength="274" lengthAdjust="spacing"><?php echo esc_html( $seal ); ?></textPath></text></svg>
+					<span class="sf-seal__icon"><?php sagefield_the_icon( 'leaf' ); ?></span>
+				</div>
+			<?php endif; ?>
 			<div class="sf-hero__frame">
 				<?php sagefield_image( sagefield_mod( 'sagefield_hero_image' ), 'hero', 'sagefield-tall', true ); ?>
 			</div>

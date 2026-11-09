@@ -114,26 +114,44 @@ function sagefield_leaf_art( $class ) {
  * @return string
  */
 function sagefield_placeholder_art( $variant = 'hero' ) {
+	// sky top, sky bottom, far hills, mid hills, near ground, tree tone.
 	$scenes = array(
-		'hero'    => array( '#89845F', '#6F7258', '#344436', '#E8E1D2' ),
-		'about'   => array( '#6F7258', '#89845F', '#344436', '#F5F1E8' ),
-		'garden'  => array( '#89845F', '#344436', '#51483B', '#E8E1D2' ),
-		'patio'   => array( '#E8E1D2', '#89845F', '#51483B', '#F5F1E8' ),
-		'lawn'    => array( '#6F7258', '#344436', '#89845F', '#F5F1E8' ),
-		'water'   => array( '#89845F', '#6F7258', '#51483B', '#E8E1D2' ),
+		'hero'   => array( '#F5F1E8', '#D9D0BB', '#A9A47F', '#6F7258', '#344436', '#2B382D' ),
+		'about'  => array( '#E8E1D2', '#C9C1A6', '#89845F', '#6F7258', '#344436', '#51483B' ),
+		'garden' => array( '#F5F1E8', '#CFC6AC', '#89845F', '#5D6248', '#344436', '#2B382D' ),
+		'patio'  => array( '#EFE9DC', '#D8CDB5', '#B3A88A', '#89845F', '#51483B', '#344436' ),
+		'lawn'   => array( '#F5F1E8', '#D4D2B9', '#9A9872', '#6F7258', '#3D4E3F', '#2B382D' ),
+		'water'  => array( '#E8E1D2', '#BFC3AE', '#89845F', '#6F7258', '#344436', '#51483B' ),
 	);
 	$c   = isset( $scenes[ $variant ] ) ? $scenes[ $variant ] : $scenes['hero'];
 	$uid = 'sfg' . wp_rand( 1000, 99999 );
 
-	return '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' . esc_attr__( 'Landscape illustration', 'sagefield' ) . '">'
-		. '<defs><linearGradient id="' . $uid . '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' . $c[3] . '"/><stop offset="1" stop-color="' . $c[0] . '"/></linearGradient></defs>'
-		. '<rect width="400" height="500" fill="url(#' . $uid . ')"/>'
-		. '<circle cx="290" cy="120" r="46" fill="#F5F1E8" opacity=".75"/>'
-		. '<path d="M0 300C70 250 140 240 210 270s140 20 190-10v240H0Z" fill="' . $c[1] . '"/>'
-		. '<path d="M0 360c80-40 170-50 250-20s110 10 150 0v160H0Z" fill="' . $c[2] . '"/>'
-		. '<g fill="' . $c[2] . '"><path d="M70 300v-40"/><ellipse cx="70" cy="245" rx="34" ry="48"/><rect x="66" y="260" width="8" height="60"/>'
-		. '<ellipse cx="330" cy="275" rx="26" ry="38"/><rect x="327" y="290" width="6" height="45"/></g>'
-		. '<path d="M150 500c10-60 40-110 100-150" stroke="#E8E1D2" stroke-width="22" stroke-linecap="round" fill="none" opacity=".55"/>'
-		. '<g fill="#F5F1E8" opacity=".55"><circle cx="40" cy="430" r="5"/><circle cx="60" cy="445" r="4"/><circle cx="340" cy="420" r="5"/><circle cx="365" cy="440" r="4"/><circle cx="110" cy="470" r="4"/></g>'
-		. '</svg>';
+	$tree = function ( $x, $y, $r, $color ) {
+		return '<g><rect x="' . ( $x - 2.5 ) . '" y="' . $y . '" width="5" height="' . ( $r * 1.5 ) . '" rx="2" fill="' . $color . '"/>'
+			. '<ellipse cx="' . $x . '" cy="' . ( $y - $r * 0.4 ) . '" rx="' . $r . '" ry="' . ( $r * 1.35 ) . '" fill="' . $color . '"/>'
+			. '<ellipse cx="' . ( $x - $r * 0.35 ) . '" cy="' . ( $y - $r * 0.75 ) . '" rx="' . ( $r * 0.45 ) . '" ry="' . ( $r * 0.6 ) . '" fill="#F5F1E8" opacity=".08"/></g>';
+	};
+
+	$svg  = '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' . esc_attr__( 'Landscape illustration', 'sagefield' ) . '">';
+	$svg .= '<defs>'
+		. '<linearGradient id="' . $uid . 's" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' . $c[0] . '"/><stop offset="1" stop-color="' . $c[1] . '"/></linearGradient>'
+		. '<radialGradient id="' . $uid . 'g"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".7"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>'
+		. '<linearGradient id="' . $uid . 'm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' . $c[0] . '" stop-opacity="0"/><stop offset="1" stop-color="' . $c[0] . '" stop-opacity=".55"/></linearGradient>'
+		. '</defs>';
+	$svg .= '<rect width="400" height="500" fill="url(#' . $uid . 's)"/>';
+	$svg .= '<circle cx="285" cy="140" r="110" fill="url(#' . $uid . 'g)"/><circle cx="285" cy="140" r="38" fill="#FBF8F1"/>';
+	$svg .= '<path d="M0 255c50-30 95-42 150-30s90 30 140 12 80-30 110-24v287H0Z" fill="' . $c[2] . '" opacity=".75"/>';
+	$svg .= '<rect y="215" width="400" height="80" fill="url(#' . $uid . 'm)"/>';
+	$svg .= $tree( 330, 250, 14, $c[3] ) . $tree( 352, 256, 10, $c[3] ) . $tree( 60, 262, 11, $c[3] );
+	$svg .= '<path d="M0 320c70-38 140-46 205-22s120 18 195-14v216H0Z" fill="' . $c[3] . '"/>';
+	$svg .= $tree( 86, 318, 30, $c[5] ) . $tree( 128, 330, 20, $c[5] ) . $tree( 318, 318, 24, $c[5] );
+	$svg .= '<path d="M0 392c90-34 180-40 260-18s100 12 140 2v124H0Z" fill="' . $c[4] . '"/>';
+	$svg .= '<path d="M175 500c6-40 26-78 70-112 18-14 40-22 62-24" stroke="#E8E1D2" stroke-width="18" stroke-linecap="round" fill="none" opacity=".45"/>';
+	$svg .= '<g stroke="#E8E1D2" stroke-width="1.6" stroke-linecap="round" opacity=".45" fill="none">'
+		. '<path d="M30 470c2-14 0-24-4-32M36 470c0-12 4-22 10-28M42 470c-1-10-5-18-10-22"/>'
+		. '<path d="M350 455c2-14 0-24-4-32M356 455c0-12 4-22 10-28M362 455c-1-10-5-18-10-22"/>'
+		. '<path d="M110 488c2-12 0-20-3-26M115 488c0-10 3-18 8-23"/></g>';
+	$svg .= '<g fill="#F5F1E8" opacity=".6"><circle cx="60" cy="440" r="3"/><circle cx="78" cy="452" r="2.5"/><circle cx="330" cy="430" r="3"/><circle cx="300" cy="470" r="2.5"/><circle cx="150" cy="462" r="2"/></g>';
+	$svg .= '</svg>';
+	return $svg;
 }

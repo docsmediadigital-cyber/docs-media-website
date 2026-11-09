@@ -27,6 +27,9 @@ $defaults = sagefield_defaults();
 				?>
 				<<?php echo esc_attr( $tag ); ?> class="sf-project sf-reveal"<?php echo $href; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php sagefield_image( sagefield_mod( "sagefield_project{$n}_image" ), $art, 'large' ); ?>
+					<?php if ( $url ) : ?>
+						<span class="sf-project__arrow" aria-hidden="true"><?php sagefield_the_icon( 'arrow-right' ); ?></span>
+					<?php endif; ?>
 					<div class="sf-project__body">
 						<span class="sf-project__cat"><?php echo esc_html( sagefield_mod( "sagefield_project{$n}_cat" ) ); ?></span>
 						<h3 class="sf-project__title"><?php echo esc_html( $title ); ?></h3>

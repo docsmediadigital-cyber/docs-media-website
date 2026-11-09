@@ -72,6 +72,10 @@ function sagefield_defaults() {
 		'sagefield_hero_image'      => 0,
 		'sagefield_hero_badge_t'    => __( 'Eco-friendly care', 'sagefield' ),
 		'sagefield_hero_badge_s'    => __( 'Native plants & water-wise design', 'sagefield' ),
+		'sagefield_hero_seal'       => __( 'Design · Build · Maintain · Grow · ', 'sagefield' ),
+
+		// Services ticker.
+		'sagefield_marquee_show'    => true,
 
 		// Services.
 		'sagefield_services_show'    => true,
@@ -107,6 +111,12 @@ function sagefield_defaults() {
 		'sagefield_testi_show'       => true,
 		'sagefield_testi_eyebrow'    => __( 'Kind words', 'sagefield' ),
 		'sagefield_testi_title'      => __( 'Loved by homeowners', 'sagefield' ),
+
+		// FAQ.
+		'sagefield_faq_show'         => true,
+		'sagefield_faq_eyebrow'      => __( 'Good to know', 'sagefield' ),
+		'sagefield_faq_title'        => __( 'Questions, answered', 'sagefield' ),
+		'sagefield_faq_text'         => __( 'Still unsure about something? Call us or send a message and a designer will get back to you.', 'sagefield' ),
 
 		// CTA.
 		'sagefield_cta_show'         => true,
@@ -195,6 +205,19 @@ function sagefield_defaults() {
 		$defaults[ "sagefield_testi{$n}_quote" ] = $t[0];
 		$defaults[ "sagefield_testi{$n}_name" ]  = $t[1];
 		$defaults[ "sagefield_testi{$n}_role" ]  = $t[2];
+	}
+
+	$faqs = array(
+		array( __( 'How much does a garden design cost?', 'sagefield' ), __( 'Every garden is different, so we quote after a free site visit. You receive a clear, fixed price for design and build with no hidden extras.', 'sagefield' ) ),
+		array( __( 'How long does a typical project take?', 'sagefield' ), __( 'Most residential projects take two to six weeks on site, depending on size and hardscaping. We agree the schedule with you before work starts.', 'sagefield' ) ),
+		array( __( 'Do you offer ongoing maintenance?', 'sagefield' ), __( 'Yes. We offer weekly, fortnightly and seasonal care plans covering lawns, pruning, planting and irrigation checks.', 'sagefield' ) ),
+		array( __( 'Are you licensed and insured?', 'sagefield' ), __( 'We are fully licensed and insured, and every crew member is trained in safe working practices.', 'sagefield' ) ),
+		array( __( 'Which areas do you cover?', 'sagefield' ), __( 'We work across the city and surrounding towns within roughly 40 miles. Get in touch and we will confirm your area.', 'sagefield' ) ),
+	);
+	foreach ( $faqs as $i => $f ) {
+		$n = $i + 1;
+		$defaults[ "sagefield_faq{$n}_q" ] = $f[0];
+		$defaults[ "sagefield_faq{$n}_a" ] = $f[1];
 	}
 
 	return $defaults;
@@ -447,12 +470,17 @@ function sagefield_customize_register( $wp_customize ) {
 	$add( 'sagefield_hero_image', 'sagefield_hero', __( 'Hero image', 'sagefield' ), 'image', array( 'description' => __( 'Portrait image, at least 900×1100px.', 'sagefield' ) ) );
 	$add( 'sagefield_hero_badge_t', 'sagefield_hero', __( 'Badge title', 'sagefield' ) );
 	$add( 'sagefield_hero_badge_s', 'sagefield_hero', __( 'Badge text', 'sagefield' ) );
+	$add( 'sagefield_hero_seal', 'sagefield_hero', __( 'Rotating seal text (empty = hidden)', 'sagefield' ) );
 	for ( $n = 1; $n <= 3; $n++ ) {
 		/* translators: %d: number. */
 		$add( "sagefield_stat{$n}_num", 'sagefield_hero', sprintf( __( 'Stat %d number', 'sagefield' ), $n ) );
 		/* translators: %d: number. */
 		$add( "sagefield_stat{$n}_label", 'sagefield_hero', sprintf( __( 'Stat %d label', 'sagefield' ), $n ) );
 	}
+
+	// Ticker.
+	$wp_customize->add_section( 'sagefield_marquee', array( 'title' => __( 'Services Ticker', 'sagefield' ), 'panel' => 'sagefield_home', 'description' => __( 'A scrolling band listing your service titles, shown below the hero.', 'sagefield' ) ) );
+	$add( 'sagefield_marquee_show', 'sagefield_marquee', __( 'Show ticker', 'sagefield' ), 'checkbox' );
 
 	// Services.
 	$wp_customize->add_section( 'sagefield_services', array( 'title' => __( 'Services', 'sagefield' ), 'panel' => 'sagefield_home' ) );
@@ -528,6 +556,19 @@ function sagefield_customize_register( $wp_customize ) {
 		$add( "sagefield_testi{$n}_role", 'sagefield_testimonials', sprintf( __( 'Testimonial %d role / location', 'sagefield' ), $n ) );
 	}
 
+	// FAQ.
+	$wp_customize->add_section( 'sagefield_faq', array( 'title' => __( 'FAQ', 'sagefield' ), 'panel' => 'sagefield_home' ) );
+	$add( 'sagefield_faq_show', 'sagefield_faq', __( 'Show section (also outputs FAQ schema)', 'sagefield' ), 'checkbox' );
+	$add( 'sagefield_faq_eyebrow', 'sagefield_faq', __( 'Small label', 'sagefield' ) );
+	$add( 'sagefield_faq_title', 'sagefield_faq', __( 'Heading', 'sagefield' ), 'html' );
+	$add( 'sagefield_faq_text', 'sagefield_faq', __( 'Intro text', 'sagefield' ), 'textarea' );
+	for ( $n = 1; $n <= 5; $n++ ) {
+		/* translators: %d: number. */
+		$add( "sagefield_faq{$n}_q", 'sagefield_faq', sprintf( __( 'Question %d (empty = hidden)', 'sagefield' ), $n ) );
+		/* translators: %d: number. */
+		$add( "sagefield_faq{$n}_a", 'sagefield_faq', sprintf( __( 'Answer %d', 'sagefield' ), $n ), 'textarea' );
+	}
+
 	// CTA.
 	$wp_customize->add_section( 'sagefield_cta', array( 'title' => __( 'Call to Action', 'sagefield' ), 'panel' => 'sagefield_home' ) );
 	$add( 'sagefield_cta_show', 'sagefield_cta', __( 'Show section', 'sagefield' ), 'checkbox' );
@@ -556,7 +597,7 @@ function sagefield_customize_register( $wp_customize ) {
 		$wp_customize->selective_refresh->add_partial( 'blogname', array( 'selector' => '.sf-brand__name', 'render_callback' => function () { bloginfo( 'name' ); } ) );
 		$wp_customize->selective_refresh->add_partial( 'blogdescription', array( 'selector' => '.sf-brand__tagline', 'render_callback' => function () { bloginfo( 'description' ); } ) );
 
-		$sections = array( 'hero', 'services', 'about', 'process', 'projects', 'testimonials', 'cta', 'contact' );
+		$sections = array( 'hero', 'services', 'about', 'process', 'projects', 'testimonials', 'faq', 'cta', 'contact' );
 		$prefixes = array(
 			'hero'         => array( 'sagefield_hero_', 'sagefield_stat' ),
 			'services'     => array( 'sagefield_services_', 'sagefield_service' ),
@@ -564,6 +605,7 @@ function sagefield_customize_register( $wp_customize ) {
 			'process'      => array( 'sagefield_process_', 'sagefield_step' ),
 			'projects'     => array( 'sagefield_projects_', 'sagefield_project' ),
 			'testimonials' => array( 'sagefield_testi' ),
+			'faq'          => array( 'sagefield_faq' ),
 			'cta'          => array( 'sagefield_cta_' ),
 			'contact'      => array( 'sagefield_contact_', 'sagefield_form_title', 'sagefield_form_text', 'sagefield_form_services' ),
 		);

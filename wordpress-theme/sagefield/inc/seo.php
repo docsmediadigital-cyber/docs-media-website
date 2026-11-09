@@ -179,3 +179,37 @@ function sagefield_schema() {
 	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
 add_action( 'wp_head', 'sagefield_schema', 20 );
+
+/**
+ * FAQPage structured data for the homepage FAQ section.
+ */
+function sagefield_faq_schema() {
+	if ( ! is_front_page() || ! sagefield_mod( 'sagefield_schema' ) || ! sagefield_mod( 'sagefield_faq_show' ) ) {
+		return;
+	}
+	if ( 'page' === get_option( 'show_on_front' ) && sagefield_is_elementor_page() ) {
+		return; // Section not rendered on an Elementor-built front page.
+	}
+	$items = array();
+	for ( $n = 1; $n <= 5; $n++ ) {
+		$q = sagefield_mod( "sagefield_faq{$n}_q" );
+		$a = sagefield_mod( "sagefield_faq{$n}_a" );
+		if ( $q && $a ) {
+			$items[] = array(
+				'@type'          => 'Question',
+				'name'           => $q,
+				'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $a ),
+			);
+		}
+	}
+	if ( ! $items ) {
+		return;
+	}
+	$data = array(
+		'@context'   => 'https://schema.org',
+		'@type'      => 'FAQPage',
+		'mainEntity' => $items,
+	);
+	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+add_action( 'wp_head', 'sagefield_faq_schema', 21 );

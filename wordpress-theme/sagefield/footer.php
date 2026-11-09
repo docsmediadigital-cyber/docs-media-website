@@ -86,6 +86,8 @@ if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_
 			</div>
 		</div>
 
+		<div class="sf-footer__wordmark" aria-hidden="true"><?php bloginfo( 'name' ); ?></div>
+
 		<div class="sf-footer__bottom">
 			<div class="sf-container">
 				<p style="margin:0"><?php echo sagefield_sanitize_inline_html( $copy ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
