@@ -136,6 +136,14 @@ function dk_col( $width, $children, $s = array() ) {
 }
 
 /**
+ * Elementor "Order: Start" on tablet and mobile, so image columns show
+ * above the text when columns stack.
+ */
+function dk_media_first() {
+	return array( '_flex_order_tablet' => 'start', '_flex_order_mobile' => 'start' );
+}
+
+/**
  * Card column.
  */
 function dk_card( $width, $children, $bg = '#FFFFFF', $pad = 34, $tablet = 48.5 ) {
@@ -489,7 +497,7 @@ function dk_footer_data() {
  * ---------------------------------------------------------------------- */
 
 function dk_split( $id, $img, $eyebrow, $title, $text, $items, $btn, $url, $reverse, $bg, $tag = 'h2' ) {
-	$media = dk_col( 47, array( dk_img( dk_media( $img ), 'dk-tall' ) ) );
+	$media = dk_col( 47, array( dk_img( dk_media( $img ), 'dk-tall' ) ), dk_media_first() );
 	$body  = dk_col(
 		47,
 		array(
@@ -612,7 +620,7 @@ function dk_home_data() {
 						),
 						array( 'flex_justify_content' => 'center' )
 					),
-					dk_col( 42, array( dk_img( dk_media( 'hero.jpg' ), 'dk-arch' ) ) ),
+					dk_col( 42, array( dk_img( dk_media( 'hero.jpg' ), 'dk-arch' ) ), dk_media_first() ),
 				),
 				array( 'flex_align_items' => 'center', 'flex_gap' => dk_gap( 0, 40 ) )
 			),
@@ -908,7 +916,7 @@ function dk_service_page( $c ) {
 		array(
 			dk_row(
 				array(
-					dk_col( 47, array( dk_img( dk_media( $c['image'] ), 'dk-tall' ) ) ),
+					dk_col( 47, array( dk_img( dk_media( $c['image'] ), 'dk-tall' ) ), dk_media_first() ),
 					dk_col( 47, array( dk_eyebrow( 'Why choose us' ), dk_h( $c['why_title'] ), dk_list( $c['why'], DK_FOREST, DK_OLIVE, 14, 'traditional', 16, '500' ) ), array( 'flex_justify_content' => 'center' ) ),
 				),
 				array( 'flex_align_items' => 'center', 'flex_gap' => dk_gap( 0, 32 ) )
@@ -1217,4 +1225,58 @@ function danat_kit_build_all() {
 		\Elementor\Plugin::$instance->files_manager->clear_cache();
 	}
 	update_option( 'danat_kit_built', DANAT_KIT_VERSION );
+}
+
+/**
+ * 1.0.2: on existing pages, show image columns first on tablet/mobile.
+ * Only adds the Order setting to containers holding a dk-arch / dk-tall image;
+ * every other setting and any edits made in Elementor are kept.
+ */
+function danat_kit_media_first_migration() {
+	$ids = array();
+	foreach ( array( 'landscaping-services', 'contracting-services', 'contact-us', 'home' ) as $slug ) {
+		$p = get_page_by_path( $slug );
+		if ( $p ) {
+			$ids[] = $p->ID;
+		}
+	}
+	if ( 'page' === get_option( 'show_on_front' ) ) {
+		$ids[] = (int) get_option( 'page_on_front' );
+	}
+	$walk = function ( &$els ) use ( &$walk ) {
+		$changed = false;
+		foreach ( $els as &$el ) {
+			if ( isset( $el['elType'] ) && 'container' === $el['elType'] && ! empty( $el['elements'] ) ) {
+				foreach ( $el['elements'] as $child ) {
+					$cls = isset( $child['settings']['_css_classes'] ) ? $child['settings']['_css_classes'] : '';
+					if ( isset( $child['widgetType'] ) && 'image' === $child['widgetType'] && preg_match( '/\bdk-(arch|tall)\b/', $cls ) ) {
+						if ( empty( $el['settings']['_flex_order_mobile'] ) ) {
+							$el['settings']['_flex_order_tablet'] = 'start';
+							$el['settings']['_flex_order_mobile'] = 'start';
+							$changed = true;
+						}
+						break;
+					}
+				}
+			}
+			if ( ! empty( $el['elements'] ) && $walk( $el['elements'] ) ) {
+				$changed = true;
+			}
+		}
+		return $changed;
+	};
+	foreach ( array_unique( array_filter( $ids ) ) as $id ) {
+		$raw  = get_post_meta( $id, '_elementor_data', true );
+		$data = is_string( $raw ) ? json_decode( $raw, true ) : $raw;
+		if ( ! is_array( $data ) || ! $walk( $data ) ) {
+			continue;
+		}
+		update_post_meta( $id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+		delete_post_meta( $id, '_elementor_css' );
+		delete_post_meta( $id, '_elementor_element_cache' );
+		dk_clear_autosaves( $id );
+	}
+	if ( class_exists( '\\Elementor\\Plugin' ) && isset( \Elementor\Plugin::$instance->files_manager ) ) {
+		\Elementor\Plugin::$instance->files_manager->clear_cache();
+	}
 }
