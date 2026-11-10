@@ -1066,9 +1066,62 @@ function dk_save( $id, $data, $type = 'wp-page' ) {
 	update_post_meta( $id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
 	delete_post_meta( $id, '_elementor_css' );
 	delete_post_meta( $id, '_elementor_element_cache' );
+	dk_clear_autosaves( $id );
 	if ( 'wp-page' === $type ) {
 		update_post_meta( $id, '_wp_page_template', 'elementor_header_footer' );
 		update_post_meta( $id, '_elementor_page_settings', array( 'hide_title' => 'yes' ) );
+	}
+}
+
+/**
+ * Delete stale autosaves (the Elementor editor opens a newer autosave instead
+ * of the saved layout) and mark the post as just modified.
+ *
+ * @param int $id Post ID.
+ */
+function dk_clear_autosaves( $id ) {
+	$revs = get_posts(
+		array(
+			'post_type'      => 'revision',
+			'post_parent'    => $id,
+			'post_status'    => 'inherit',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+		)
+	);
+	foreach ( $revs as $rev ) {
+		if ( wp_is_post_autosave( $rev ) ) {
+			wp_delete_post_revision( $rev );
+		}
+	}
+	global $wpdb;
+	$now = current_time( 'mysql' );
+	$wpdb->update( $wpdb->posts, array( 'post_modified' => $now, 'post_modified_gmt' => get_gmt_from_date( $now ) ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	clean_post_cache( $id );
+}
+
+/**
+ * Repair (1.0.1): remove stale autosaves of the built pages and templates.
+ */
+function danat_kit_repair_autosaves() {
+	$ids = array();
+	foreach ( array( 'landscaping-services', 'contracting-services', 'contact-us', 'home' ) as $slug ) {
+		$p = get_page_by_path( $slug );
+		if ( $p ) {
+			$ids[] = $p->ID;
+		}
+	}
+	if ( 'page' === get_option( 'show_on_front' ) ) {
+		$ids[] = (int) get_option( 'page_on_front' );
+	}
+	foreach ( array( DANAT_KIT_HEADER, DANAT_KIT_FOOTER ) as $t ) {
+		$ids[] = danat_kit_template_id( $t );
+	}
+	foreach ( array_unique( array_filter( $ids ) ) as $id ) {
+		dk_clear_autosaves( $id );
+	}
+	if ( class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->files_manager ) ) {
+		\Elementor\Plugin::$instance->files_manager->clear_cache();
 	}
 }
 
