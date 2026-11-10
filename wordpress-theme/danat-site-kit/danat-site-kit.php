@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Danat Al Sharq Site Kit
  * Description: Shows the Elementor templates "Danat Al Sharq Header" and "Danat Al Sharq Footer" (Templates > Saved Templates) on every page, so the header and footer are edited once in Elementor and all pages update. Adds the quote form shortcode [danat_contact_form] (use it in an Elementor Shortcode widget) and the [danat_year] shortcode. On first activation it sets Elementor's Global Colors and Fonts to the Danat Al Sharq palette and builds the header, footer and the Home, Landscaping, Contracting and Contact pages from Elementor containers and standard widgets, keeping a backup of each page's previous layout. If a template is missing, logged-in admins see a message explaining why.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Danat Al Sharq
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DANAT_KIT_VERSION', '1.1.0' );
+define( 'DANAT_KIT_VERSION', '1.1.1' );
 define( 'DANAT_KIT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DANAT_KIT_URL', plugin_dir_url( __FILE__ ) );
 define( 'DANAT_KIT_HEADER', 'Danat Al Sharq Header' );
@@ -287,6 +287,19 @@ add_action(
 		danat_kit_redesign();
 	},
 	50
+);
+
+// 1.1.1: About us section + header link.
+add_action(
+	'wp_loaded',
+	function () {
+		if ( ! did_action( 'elementor/loaded' ) || get_option( 'danat_kit_about' ) || get_option( 'danat_kit_design' ) !== '1.1.0' ) {
+			return;
+		}
+		update_option( 'danat_kit_about', 1, false );
+		danat_kit_add_about();
+	},
+	55
 );
 
 add_shortcode(

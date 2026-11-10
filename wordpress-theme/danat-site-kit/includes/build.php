@@ -336,6 +336,7 @@ function dk_media( $file ) {
 function dk_menu_items() {
 	return array(
 		array( 'Home', home_url( '/' ) ),
+		array( 'About', home_url( '/#about' ) ),
 		array( 'Contracting', home_url( '/contracting-services/' ) ),
 		array( 'Landscaping', home_url( '/landscaping-services/' ) ),
 		array( 'Projects', home_url( '/#projects' ) ),
@@ -699,6 +700,75 @@ function dk_cta_band( $title, $text ) {
  * Home
  * ---------------------------------------------------------------------- */
 
+/**
+ * About us section: story + values grid + mission / vision strip.
+ */
+function dk_about_box() {
+	$values = array();
+	foreach ( array(
+		array( 'fas fa-handshake', 'Accountability', 'One project manager and one contract for building and landscaping, so there is never a gap between trades.' ),
+		array( 'fas fa-ruler-combined', 'Craft', 'Work to drawings, tidy sites and details finished properly, from boundary walls to planting beds.' ),
+		array( 'fas fa-seedling', 'Climate-smart', 'Plants, materials and irrigation chosen for UAE heat, sun and water use.' ),
+		array( 'fas fa-hard-hat', 'Safety', 'Site safety plans, protective equipment and supervised crews on every project.' ),
+	) as $v ) {
+		$values[] = dk_col(
+			48,
+			array(
+				dk_w(
+					'icon-box',
+					array_merge(
+						array( 'selected_icon' => dk_icon( $v[0] ), 'view' => 'default', 'title_text' => $v[1], 'description_text' => $v[2], 'position' => 'left', 'title_size' => 'h3', 'text_align' => 'left', 'primary_color' => DK_OLIVE, 'icon_size' => dk_px( 26 ), 'icon_space' => dk_px( 16 ), 'title_color' => DK_EARTH, 'description_color' => DK_MOSS ),
+						dk_type( 'title_typography', DK_HEAD, 24, '600', array( 'lh' => 1.1, 'transform' => 'uppercase', 'ls' => 0.5 ) ),
+						dk_type( 'description_typography', DK_BODY, 16, '400', array( 'lh' => 1.55 ) )
+					)
+				),
+			),
+			array( 'width_tablet' => dk_px( 48, '%' ), 'width_mobile' => dk_px( 100, '%' ), 'padding' => dk_dim( 24, 0 ), 'border_border' => 'solid', 'border_width' => dk_dim( 2, 0, 0, 0 ), 'border_color' => DK_EARTH )
+		);
+	}
+	$statement = function ( $label, $text ) {
+		return dk_col(
+			48,
+			array(
+				dk_eyebrow( $label, 'left', DK_SAND ),
+				dk_text( '<p>' . $text . '</p>', 'left', DK_CREAM, 19 ),
+			),
+			array( 'width_tablet' => dk_px( 48, '%' ), 'width_mobile' => dk_px( 100, '%' ) )
+		);
+	};
+	return dk_box(
+		array(
+			dk_row(
+				array(
+					dk_col(
+						42,
+						array(
+							dk_eyebrow( '— About us' ),
+							dk_h( 'A UAE company that builds and grows' ),
+							dk_text( '<p>Danat Al Sharq Contracting &amp; Landscaping brings civil contractors, landscape designers, irrigation technicians and gardeners into one company. We work on private villas, residential compounds and commercial sites across the UAE.</p><p>Our name means <em>“Pearl of the East”</em>. We take that as a standard: work that is carefully made, holds its value and still looks right years after handover.</p>', 'left', DK_MOSS, 18 ),
+							dk_btns( array( dk_btn( 'Talk to Our Team', home_url( '/contact-us/' ), 'solid' ) ) ),
+						)
+					),
+					dk_col(
+						54,
+						array(
+							dk_eyebrow( '— What we stand for' ),
+							dk_row( $values, array( 'flex_direction_tablet' => 'row', 'flex_gap' => dk_gap( 0, 0 ) ) ),
+						)
+					),
+				),
+				array( 'flex_gap' => dk_gap( 0, 36 ) )
+			),
+			dk_box(
+				array( dk_row( array( $statement( 'Our mission', 'To deliver building and landscape works under one accountable team, on programme and to the agreed quality.' ), $statement( 'Our vision', 'To be the contractor UAE property owners trust for outdoor spaces that last, from the first wall to the last plant.' ) ), array( 'flex_direction_tablet' => 'row', 'flex_gap' => dk_gap( 0, 24 ) ) ) ),
+				array( 'background_background' => 'classic', 'background_color' => DK_EARTH, 'padding' => dk_dim( 36, 40 ), 'padding_mobile' => dk_dim( 28, 20 ), 'margin' => dk_dim( 48, 0, 0, 0 ) ),
+				true
+			),
+		),
+		array( 'background_background' => 'classic', 'background_color' => DK_SAND, '_element_id' => 'about' )
+	);
+}
+
 function dk_home_data() {
 	$d = array();
 
@@ -748,6 +818,9 @@ function dk_home_data() {
 		array( dk_row( $counters, array( 'flex_direction_tablet' => 'row', 'flex_gap' => dk_gap( 0, 28 ) ) ) ),
 		array( 'background_background' => 'classic', 'background_color' => DK_EARTH, 'padding' => dk_dim( 56, 24 ), 'padding_mobile' => dk_dim( 40, 16 ) )
 	);
+
+	// About us.
+	$d[] = dk_about_box();
 
 	// 3. Two divisions.
 	$division = function ( $img, $num, $title, $text, $items, $url ) {
@@ -1417,6 +1490,72 @@ function danat_kit_redesign() {
 	if ( $home ) {
 		update_post_meta( $home, '_danat_backup_v1_elementor_data', wp_slash( (string) get_post_meta( $home, '_elementor_data', true ) ) );
 		dk_save( $home, dk_home_data() );
+	}
+	if ( class_exists( '\\Elementor\\Plugin' ) && isset( \Elementor\Plugin::$instance->files_manager ) ) {
+		\Elementor\Plugin::$instance->files_manager->clear_cache();
+	}
+}
+
+/**
+ * 1.1.1: add the About us section to the live homepage (after the
+ * credentials band) and an "About" link to the header menu, without
+ * changing anything else.
+ */
+function danat_kit_add_about() {
+	$home = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
+	if ( $home ) {
+		$data = json_decode( (string) get_post_meta( $home, '_elementor_data', true ), true );
+		if ( is_array( $data ) ) {
+			$has = false;
+			foreach ( $data as $el ) {
+				if ( isset( $el['settings']['_element_id'] ) && 'about' === $el['settings']['_element_id'] ) {
+					$has = true;
+				}
+			}
+			if ( ! $has ) {
+				$pos = min( 2, count( $data ) );
+				array_splice( $data, $pos, 0, array( dk_about_box() ) );
+				update_post_meta( $home, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+				delete_post_meta( $home, '_elementor_css' );
+				delete_post_meta( $home, '_elementor_element_cache' );
+				dk_clear_autosaves( $home );
+			}
+		}
+	}
+
+	$header = danat_kit_template_id( DANAT_KIT_HEADER );
+	if ( $header ) {
+		$data = json_decode( (string) get_post_meta( $header, '_elementor_data', true ), true );
+		if ( is_array( $data ) ) {
+			$changed = false;
+			$walk    = function ( &$els ) use ( &$walk, &$changed ) {
+				foreach ( $els as &$el ) {
+					if ( isset( $el['widgetType'] ) && 'icon-list' === $el['widgetType'] && isset( $el['settings']['_css_classes'] ) && false !== strpos( $el['settings']['_css_classes'], 'dk-menu' ) ) {
+						$texts = wp_list_pluck( $el['settings']['icon_list'], 'text' );
+						if ( ! in_array( 'About', $texts, true ) ) {
+							array_splice( $el['settings']['icon_list'], 1, 0, array( array( '_id' => dk_id(), 'text' => 'About', 'selected_icon' => array( 'value' => '', 'library' => '' ), 'link' => dk_link( home_url( '/#about' ) ) ) ) );
+							$changed = true;
+						}
+					}
+					if ( isset( $el['widgetType'] ) && 'toggle' === $el['widgetType'] && ! empty( $el['settings']['tabs'][0]['tab_content'] ) && false === strpos( $el['settings']['tabs'][0]['tab_content'], '#about' ) ) {
+						$link = '<a href="' . esc_url( home_url( '/#about' ) ) . '">About</a>';
+						$html = $el['settings']['tabs'][0]['tab_content'];
+						$pos  = strpos( $html, '</a>' );
+						$el['settings']['tabs'][0]['tab_content'] = false === $pos ? $link . $html : substr( $html, 0, $pos + 4 ) . $link . substr( $html, $pos + 4 );
+						$changed = true;
+					}
+					if ( ! empty( $el['elements'] ) ) {
+						$walk( $el['elements'] );
+					}
+				}
+			};
+			$walk( $data );
+			if ( $changed ) {
+				update_post_meta( $header, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+				delete_post_meta( $header, '_elementor_css' );
+				dk_clear_autosaves( $header );
+			}
+		}
 	}
 	if ( class_exists( '\\Elementor\\Plugin' ) && isset( \Elementor\Plugin::$instance->files_manager ) ) {
 		\Elementor\Plugin::$instance->files_manager->clear_cache();
