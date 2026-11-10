@@ -141,14 +141,14 @@ function danat_kit_form_css() {
 .dk-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .dk-form p{margin:0}
 .dk-form .dk-full{grid-column:1/-1}
-.dk-form label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:#344436}
-.dk-form input[type=text],.dk-form input[type=email],.dk-form input[type=tel],.dk-form select,.dk-form textarea{width:100%;padding:13px 15px;font:inherit;font-size:16px;color:#51483B;background:#fff;border:1px solid rgba(81,72,59,.18);border-radius:10px}
-.dk-form input:focus,.dk-form select:focus,.dk-form textarea:focus{outline:none;border-color:#89845F;box-shadow:0 0 0 4px rgba(137,132,95,.18)}
+.dk-form label{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:15px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;color:#51483B}
+.dk-form input[type=text],.dk-form input[type=email],.dk-form input[type=tel],.dk-form select,.dk-form textarea{width:100%;padding:13px 15px;font:inherit;font-size:16px;color:#51483B;background:#fff;border:1px solid rgba(81,72,59,.3);border-radius:0}
+.dk-form input:focus,.dk-form select:focus,.dk-form textarea:focus{outline:none;border-color:#89845F;box-shadow:0 0 0 3px rgba(137,132,95,.25)}
 .dk-form .dk-consent label{display:flex;gap:10px;font-weight:400;color:#6F7258}
-.dk-form .dk-submit{width:100%;padding:16px 28px;border:0;border-radius:999px;background:#344436;color:#F5F1E8;font-weight:700;font-size:15px;cursor:pointer;transition:background .3s}
+.dk-form .dk-submit{width:100%;padding:17px 28px;border:0;border-radius:0;background:#51483B;color:#F5F1E8;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:18px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .3s}
 .dk-form .dk-submit:hover{background:#89845F}
 .dk-hp{position:absolute!important;left:-9999px}
-.dk-notice{grid-column:1/-1;padding:12px 16px;border-radius:10px;font-weight:600}
+.dk-notice{grid-column:1/-1;padding:12px 16px;font-weight:600}
 .dk-notice--ok{background:#e3ead9;color:#344436}
 .dk-notice--err{background:#f4e2d8;color:#7a3a1e}
 @media(max-width:560px){.dk-form{grid-template-columns:1fr}}

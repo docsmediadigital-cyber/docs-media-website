@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Danat Al Sharq Site Kit
  * Description: Shows the Elementor templates "Danat Al Sharq Header" and "Danat Al Sharq Footer" (Templates > Saved Templates) on every page, so the header and footer are edited once in Elementor and all pages update. Adds the quote form shortcode [danat_contact_form] (use it in an Elementor Shortcode widget) and the [danat_year] shortcode. On first activation it sets Elementor's Global Colors and Fonts to the Danat Al Sharq palette and builds the header, footer and the Home, Landscaping, Contracting and Contact pages from Elementor containers and standard widgets, keeping a backup of each page's previous layout. If a template is missing, logged-in admins see a message explaining why.
- * Version: 1.0.2
+ * Version: 1.1.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Danat Al Sharq
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DANAT_KIT_VERSION', '1.0.2' );
+define( 'DANAT_KIT_VERSION', '1.1.0' );
 define( 'DANAT_KIT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DANAT_KIT_URL', plugin_dir_url( __FILE__ ) );
 define( 'DANAT_KIT_HEADER', 'Danat Al Sharq Header' );
@@ -175,33 +175,31 @@ add_action(
  */
 function danat_kit_css() {
 	return '
-body{background:#F5F1E8}
+body{background:#E8E1D2}
 .danat-site-header{position:sticky;top:0;z-index:999}
 .admin-bar .danat-site-header{top:32px}
 @media(max-width:782px){.admin-bar .danat-site-header{top:0}}
-.danat-site-header .e-con,.danat-site-header .elementor-section{transition:box-shadow .3s}
-.danat-site-header.is-scrolled>.elementor>.e-con:first-child{box-shadow:0 8px 30px -22px rgba(52,68,54,.5)}
-.dk-menu .elementor-icon-list-item a{transition:color .25s}
+.danat-site-header.is-scrolled>.elementor>.e-con:first-child{box-shadow:0 10px 24px -18px rgba(81,72,59,.6)}
 .dk-mobile-menu .elementor-tab-title{cursor:pointer}
-.dk-mobile-menu .elementor-tab-content a{display:block;padding:10px 0;border-bottom:1px solid rgba(81,72,59,.12);color:#344436;text-decoration:none;font-weight:600}
-.dk-mobile-menu .elementor-tab-content{position:absolute;left:0;right:0;background:#F5F1E8;padding:8px 20px 20px;box-shadow:0 20px 40px -24px rgba(52,68,54,.5);z-index:50}
-.dk-eyebrow .elementor-heading-title::before{content:"";display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-right:12px}
-.dk-title .elementor-heading-title em{font-style:italic;color:#89845F}
+.dk-mobile-menu .elementor-tab-content{position:absolute;left:0;right:0;background:#fff;padding:6px 20px 18px;border-bottom:3px solid #51483B;z-index:50}
+.dk-mobile-menu .elementor-tab-content a{display:block;padding:12px 0;border-bottom:1px solid rgba(81,72,59,.15);color:#51483B;text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:20px;text-transform:uppercase;letter-spacing:1px}
+.dk-hero-title .elementor-heading-title em{font-style:normal;color:#89845F}
 .dk-title .elementor-heading-title{text-wrap:balance}
-.dk-arch img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:240px 240px 18px 18px!important;box-shadow:0 24px 60px -28px rgba(52,68,54,.35)}
-.dk-tall img{width:100%;aspect-ratio:5/6;object-fit:cover;box-shadow:0 24px 60px -28px rgba(52,68,54,.35)}
-.dk-project img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
-.dk-card{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s cubic-bezier(.22,1,.36,1)}
-.dk-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px -28px rgba(52,68,54,.35)}
-.dk-wordmark{overflow:hidden}
-.dk-wordmark .elementor-heading-title{line-height:1;letter-spacing:-.04em;white-space:nowrap;color:transparent!important;-webkit-text-stroke:1px rgba(232,225,210,.22)}
-.elementor-widget-button .elementor-button{transition:transform .3s,background .3s,color .3s}
-.elementor-widget-button .elementor-button:hover{transform:translateY(-2px)}
+.dk-frame{position:relative}
+.dk-frame img{width:100%;border:2px solid #51483B;box-shadow:14px 14px 0 #89845F}
+.dk-frame-dark img{width:100%;border:2px solid #E8E1D2;box-shadow:14px 14px 0 #89845F}
+.dk-division-img img{width:100%;aspect-ratio:3/2;object-fit:cover;border-bottom:1px solid rgba(81,72,59,.25)}
+.dk-project-big img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.dk-project-small img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.dk-division{transition:transform .3s,box-shadow .3s}
+.dk-division:hover{transform:translateY(-4px);box-shadow:10px 10px 0 #51483B}
+.dk-index-row .elementor-heading-title a{color:inherit}
+.dk-index-row:hover .elementor-heading-title{color:#89845F!important}
+.elementor-widget-button .elementor-button{transition:background .25s,color .25s,border-color .25s}
 .dk-faq .elementor-accordion-item{border-left:0!important;border-right:0!important}
 .dk-faq .elementor-tab-title{border-top:0!important}
 @media(max-width:767px){
- .dk-arch img{aspect-ratio:1/1;border-radius:160px 160px 18px 18px!important}
- .dk-tall img{aspect-ratio:16/11}
+ .dk-frame img,.dk-frame-dark img{box-shadow:8px 8px 0 #89845F}
  .dk-btns .elementor-widget-button{width:100%}
  .dk-btns .elementor-widget-button .elementor-button{width:100%;justify-content:center}
 }
@@ -275,6 +273,20 @@ add_action(
 		danat_kit_media_first_migration();
 	},
 	45
+);
+
+// 1.1.0: Danat Al Sharq's own design (distinct from other sites).
+add_action(
+	'wp_loaded',
+	function () {
+		if ( ! did_action( 'elementor/loaded' ) || get_option( 'danat_kit_design' ) === '1.1.0' || get_option( 'danat_kit_pending_build' ) ) {
+			return;
+		}
+		update_option( 'danat_kit_design', '1.1.0', false );
+		update_option( 'danat_kit_media_first', 1, false );
+		danat_kit_redesign();
+	},
+	50
 );
 
 add_shortcode(
