@@ -6,47 +6,60 @@
 
 	var doc = document;
 	var header = doc.querySelector( '.sf-header' );
-	var toggle = doc.querySelector( '.sf-menu-toggle' );
-	var nav = doc.getElementById( 'sf-site-nav' );
 	var toTop = doc.querySelector( '.sf-to-top' );
 
-	/* Mobile navigation */
-	function closeNav() {
-		if ( ! toggle || ! nav ) {
+	/* Mobile navigation: works for the theme header and every Navigation Menu widget. */
+	function navFor( toggle ) {
+		return doc.getElementById( toggle.getAttribute( 'aria-controls' ) );
+	}
+
+	function setOpen( toggle, open ) {
+		var nav = navFor( toggle );
+		if ( ! nav ) {
 			return;
 		}
-		toggle.setAttribute( 'aria-expanded', 'false' );
-		nav.classList.remove( 'is-open' );
-		doc.body.classList.remove( 'sf-nav-open' );
+		if ( open ) {
+			// Place the panel right under the header, whatever its height.
+			var bar = toggle.closest( '.sf-header' ) || toggle.closest( 'header' ) || toggle.parentNode;
+			nav.style.top = Math.max( 0, bar.getBoundingClientRect().bottom ) + 'px';
+		}
+		toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		nav.classList.toggle( 'is-open', open );
+		doc.body.classList.toggle( 'sf-nav-open', open );
 	}
 
-	if ( toggle && nav ) {
-		toggle.addEventListener( 'click', function () {
-			var open = toggle.getAttribute( 'aria-expanded' ) === 'true';
-			toggle.setAttribute( 'aria-expanded', open ? 'false' : 'true' );
-			nav.classList.toggle( 'is-open', ! open );
-			doc.body.classList.toggle( 'sf-nav-open', ! open );
-		} );
-
-		nav.addEventListener( 'click', function ( e ) {
-			if ( e.target.closest( 'a' ) ) {
-				closeNav();
-			}
-		} );
-
-		doc.addEventListener( 'keydown', function ( e ) {
-			if ( e.key === 'Escape' && nav.classList.contains( 'is-open' ) ) {
-				closeNav();
-				toggle.focus();
-			}
-		} );
-
-		window.addEventListener( 'resize', function () {
-			if ( window.innerWidth > 1199 ) {
-				closeNav();
-			}
+	function closeAll() {
+		doc.querySelectorAll( '.sf-menu-toggle[aria-expanded="true"]' ).forEach( function ( t ) {
+			setOpen( t, false );
 		} );
 	}
+
+	doc.addEventListener( 'click', function ( e ) {
+		var toggle = e.target.closest( '.sf-menu-toggle' );
+		if ( toggle ) {
+			setOpen( toggle, toggle.getAttribute( 'aria-expanded' ) !== 'true' );
+			return;
+		}
+		if ( e.target.closest( '.sf-nav.is-open a' ) ) {
+			closeAll();
+		}
+	} );
+
+	doc.addEventListener( 'keydown', function ( e ) {
+		if ( e.key === 'Escape' ) {
+			var open = doc.querySelector( '.sf-menu-toggle[aria-expanded="true"]' );
+			if ( open ) {
+				setOpen( open, false );
+				open.focus();
+			}
+		}
+	} );
+
+	window.addEventListener( 'resize', function () {
+		if ( window.innerWidth > 1199 ) {
+			closeAll();
+		}
+	} );
 
 	/* Sticky header shadow + back-to-top */
 	var ticking = false;

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SAGEFIELD_VERSION', '1.0.3' );
+define( 'SAGEFIELD_VERSION', '1.1.0' );
 define( 'SAGEFIELD_DIR', get_template_directory() );
 define( 'SAGEFIELD_URI', get_template_directory_uri() );
 
@@ -242,3 +242,5 @@ require SAGEFIELD_DIR . '/inc/contact-form.php';
 require SAGEFIELD_DIR . '/inc/seo.php';
 require SAGEFIELD_DIR . '/inc/elementor.php';
 require SAGEFIELD_DIR . '/inc/starter-content.php';
+require SAGEFIELD_DIR . '/inc/site-parts.php';
+require SAGEFIELD_DIR . '/inc/elementor-build.php';

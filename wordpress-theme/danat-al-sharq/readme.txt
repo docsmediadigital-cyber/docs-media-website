@@ -64,6 +64,22 @@ titles of the service pages and to the LocalBusiness schema (areaServed).
 The homepage also has "Landscaping" and "Contracting" sections (Customize → Homepage Sections)
 whose buttons link to these pages automatically.
 
+== Everything is editable in Elementor ==
+
+With Elementor active, the theme builds the whole site from Elementor's own widgets:
+* Header and footer: Appearance → Header & Footer → "Edit with Elementor" (works with free
+  Elementor). The newest published part of each type is used on every page. Unpublish or
+  delete it to fall back to the theme's built-in header/footer. The admin bar also shows
+  "Edit Header" / "Edit Footer" links.
+* Home and Contact Us: Heading, Text Editor, Image, Button, Icon Box, Icon List, Image Box,
+  Testimonial, Star Rating, Accordion and Google Maps widgets. Previous layouts are kept in
+  the post meta "_sf_backup_elementor_data".
+* Images are imported into the Media Library so they can be swapped with the image picker.
+* Extra widgets in the "Sagefield" category: Navigation Menu (free alternative to Elementor
+  Pro's Nav Menu, with mobile menu), Quote / Contact Form, Service Card, Testimonial Card,
+  Business Contact Info and Sagefield Section.
+* Any new page or post edited with Elementor shows full width under the header and footer.
+
 == Using Elementor ==
 
 * Install and activate Elementor (a notice with a one-click install link appears on activation).

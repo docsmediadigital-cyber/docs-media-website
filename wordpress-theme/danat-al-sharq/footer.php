@@ -5,7 +5,8 @@
  * @package Sagefield
  */
 
-if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'footer' ) ) :
+$sagefield_pro_footer = function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_location( 'footer' );
+if ( ! $sagefield_pro_footer && ! sagefield_render_site_part( 'footer' ) ) :
 	$phone   = sagefield_mod( 'sagefield_phone' );
 	$email   = sagefield_mod( 'sagefield_email' );
 	$address = sagefield_mod( 'sagefield_address' );

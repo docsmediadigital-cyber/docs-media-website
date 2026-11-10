@@ -20,7 +20,9 @@
 
 <?php
 // Elementor Pro Theme Builder header takes over when one is assigned.
-if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'header' ) ) :
+// 1) Elementor Pro Theme Builder header, 2) Elementor "Site Part" header (Appearance → Header & Footer), 3) theme header.
+$sagefield_pro_header = function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_location( 'header' );
+if ( ! $sagefield_pro_header && ! sagefield_render_site_part( 'header' ) ) :
 	$phone   = sagefield_mod( 'sagefield_phone' );
 	$email   = sagefield_mod( 'sagefield_email' );
 	$hours   = sagefield_mod( 'sagefield_hours' );

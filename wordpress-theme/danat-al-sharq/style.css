@@ -4,7 +4,7 @@ Theme URI: https://example.com/danat-al-sharq
 Author: Danat Al Sharq
 Author URI: https://example.com
 Description: Danat Al Sharq is a premium, fully responsive Contracting & Landscaping WordPress theme with full Elementor and Elementor Pro (Theme Builder) support. It ships with an editable one-page landing layout (hero, services, about, process, projects, testimonials, call-to-action and contact), a built-in secure contact form, custom Elementor widgets, live Customizer controls for colors, text and sections, LocalBusiness schema markup and a lightweight, SEO-friendly, accessibility-ready code base.
-Version: 1.0.3
+Version: 1.1.0
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -903,3 +903,51 @@ a.sf-info__value:hover { color: var(--sf-olive); }
 /* Elementor editor: show theme sections immediately (no scroll animation). */
 .elementor-editor-active .sf-reveal,
 .elementor-editor-preview .sf-reveal { opacity: 1 !important; transform: none !important; }
+
+/* ==========================================================================
+   21. Native Elementor layouts (header, footer, pages built from Elementor
+       widgets). These are defaults only: Elementor's Style tab overrides them.
+   ========================================================================== */
+.sf-header--elementor { padding: 0; }
+.sf-header--elementor .elementor-section { transition: box-shadow .3s var(--sf-ease); }
+.sf-header--elementor.is-scrolled .sf-el-header { box-shadow: 0 8px 30px -22px rgba(52, 68, 54, .5); }
+.sf-el-logo img { display: block; }
+.sf-el-nav { display: flex; align-items: center; justify-content: flex-end; gap: 22px; }
+.sf-el-nav .sf-nav { gap: 18px; }
+
+.sf-footer--elementor .sf-footer-menu { gap: 10px; }
+.sf-footer--elementor .sf-footer-menu a { color: rgba(232, 225, 210, .82); text-decoration: none; }
+.sf-footer--elementor .sf-footer-menu a:hover { color: #fff; }
+.sf-footer--elementor a { text-decoration: none; }
+.sf-el-wordmark { overflow: hidden; }
+.sf-el-wordmark .elementor-heading-title {
+	font-family: var(--sf-font-heading); font-weight: 500; line-height: 1; letter-spacing: -.04em; white-space: nowrap;
+	font-size: clamp(3rem, 15vw, 15rem); color: transparent; -webkit-text-stroke: 1px rgba(232, 225, 210, .22); user-select: none;
+}
+
+.sf-el-eyebrow .elementor-heading-title::before { content: ""; display: inline-block; width: 28px; height: 1px; background: currentColor; vertical-align: middle; margin-right: 12px; }
+.sf-el-title .elementor-heading-title em, .sf-el-hero-title .elementor-heading-title em { font-style: italic; color: var(--sf-olive); }
+.sf-el-title .elementor-heading-title { text-wrap: balance; }
+
+.sf-el-arch img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 240px 240px 18px 18px !important; box-shadow: var(--sf-shadow); }
+.sf-el-tall img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; box-shadow: var(--sf-shadow); }
+.sf-el-project img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+
+.sf-el-card > .elementor-element-populated,
+.sf-el-card > .elementor-widget-wrap { transition: transform .4s var(--sf-ease), box-shadow .4s var(--sf-ease); }
+.sf-el-card:hover > .elementor-element-populated,
+.sf-el-card:hover > .elementor-widget-wrap { transform: translateY(-6px); box-shadow: var(--sf-shadow); }
+.sf-el-card .elementor-icon-box-title a, .sf-el-card .elementor-image-box-title a { color: inherit; text-decoration: none; }
+
+.sf-el-cta { overflow: hidden; }
+.sf-el-map iframe { border-radius: 14px; }
+.elementor-widget-button .elementor-button { transition: transform .3s var(--sf-ease), background .3s var(--sf-ease), color .3s var(--sf-ease); }
+.elementor-widget-button .elementor-button:hover { transform: translateY(-2px); }
+.elementor-accordion .elementor-tab-title { border-top: 0 !important; }
+.elementor-accordion .elementor-accordion-item { border-left: 0 !important; border-right: 0 !important; }
+@media (max-width: 767px) {
+	.sf-el-arch img { aspect-ratio: 1 / 1; border-radius: 160px 160px 18px 18px !important; }
+	.sf-el-tall img { aspect-ratio: 16 / 11; }
+	.elementor-widget-button[class*="elementor-widget__width-auto"], .elementor-widget-button.elementor-widget__width-auto { width: 100%; margin-right: 0 !important; }
+	.elementor-widget-button.elementor-widget__width-auto .elementor-button { width: 100%; justify-content: center; }
+}

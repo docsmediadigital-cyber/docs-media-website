@@ -51,12 +51,14 @@ function sagefield_elementor_widgets( $widgets_manager ) {
 	require_once $dir . 'class-contact-form.php';
 	require_once $dir . 'class-business-info.php';
 	require_once $dir . 'class-theme-section.php';
+	require_once $dir . 'class-nav-menu.php';
 
 	$widgets_manager->register( new \Sagefield\Elementor\Service_Card() );
 	$widgets_manager->register( new \Sagefield\Elementor\Testimonial() );
 	$widgets_manager->register( new \Sagefield\Elementor\Contact_Form() );
 	$widgets_manager->register( new \Sagefield\Elementor\Business_Info() );
 	$widgets_manager->register( new \Sagefield\Elementor\Theme_Section() );
+	$widgets_manager->register( new \Sagefield\Elementor\Nav_Menu() );
 }
 add_action( 'elementor/widgets/register', 'sagefield_elementor_widgets' );
 
