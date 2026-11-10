@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SAGEFIELD_VERSION', '1.0.0' );
+define( 'SAGEFIELD_VERSION', '1.0.3' );
 define( 'SAGEFIELD_DIR', get_template_directory() );
 define( 'SAGEFIELD_URI', get_template_directory_uri() );
 
@@ -145,6 +145,17 @@ function sagefield_resource_hints( $urls, $relation_type ) {
 add_filter( 'wp_resource_hints', 'sagefield_resource_hints', 10, 2 );
 
 /**
+ * Cache-busting version for a theme file: changes whenever the file changes.
+ *
+ * @param string $file Path relative to the theme folder.
+ * @return string
+ */
+function sagefield_asset_version( $file ) {
+	$path = SAGEFIELD_DIR . '/' . $file;
+	return file_exists( $path ) ? SAGEFIELD_VERSION . '.' . filemtime( $path ) : SAGEFIELD_VERSION;
+}
+
+/**
  * Scripts and styles.
  */
 function sagefield_scripts() {
@@ -153,10 +164,10 @@ function sagefield_scripts() {
 		wp_enqueue_style( 'sagefield-fonts', $fonts, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 	}
 
-	wp_enqueue_style( 'sagefield-style', get_stylesheet_uri(), array(), SAGEFIELD_VERSION );
+	wp_enqueue_style( 'sagefield-style', get_stylesheet_uri(), array(), sagefield_asset_version( 'style.css' ) );
 	wp_add_inline_style( 'sagefield-style', sagefield_customizer_css() );
 
-	wp_enqueue_script( 'sagefield-main', SAGEFIELD_URI . '/assets/js/main.js', array(), SAGEFIELD_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	wp_enqueue_script( 'sagefield-main', SAGEFIELD_URI . '/assets/js/main.js', array(), sagefield_asset_version( 'assets/js/main.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
