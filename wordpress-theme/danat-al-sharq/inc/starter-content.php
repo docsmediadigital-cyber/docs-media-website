@@ -298,18 +298,18 @@ function sagefield_create_primary_menu() {
 		$add_custom = function ( $title, $url ) use ( $menu_id ) {
 			wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => $title, 'menu-item-url' => $url, 'menu-item-status' => 'publish', 'menu-item-type' => 'custom' ) );
 		};
-		$add_page = function ( $slug ) use ( $menu_id ) {
+		$add_page = function ( $slug, $label ) use ( $menu_id ) {
 			$page = get_page_by_path( $slug );
 			if ( $page ) {
-				wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-object-id' => $page->ID, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+				wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => $label, 'menu-item-object-id' => $page->ID, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
 			}
 		};
 		$add_custom( __( 'Home', 'sagefield' ), home_url( '/' ) );
-		$add_page( 'landscaping-services' );
-		$add_page( 'contracting-services' );
+		$add_page( 'landscaping-services', __( 'Landscaping', 'sagefield' ) );
+		$add_page( 'contracting-services', __( 'Contracting', 'sagefield' ) );
 		$add_custom( __( 'Projects', 'sagefield' ), home_url( '/#projects' ) );
 		$add_custom( __( 'FAQ', 'sagefield' ), home_url( '/#faq' ) );
-		$add_page( 'contact-us' );
+		$add_page( 'contact-us', __( 'Contact', 'sagefield' ) );
 	}
 
 	$locations            = get_theme_mod( 'nav_menu_locations', array() );
