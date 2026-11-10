@@ -150,7 +150,7 @@ function sagefield_schema() {
 		$data['priceRange'] = $price;
 	}
 	if ( sagefield_service_area() ) {
-		$data['areaServed'] = sagefield_service_area();
+		$data['areaServed'] = preg_replace( '/^the\s+/i', '', sagefield_service_area() );
 	}
 	if ( $hours ) {
 		$data['openingHours'] = $hours;

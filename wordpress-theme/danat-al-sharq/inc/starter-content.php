@@ -102,7 +102,7 @@ function sagefield_starter_pages() {
 <details><summary>Do you offer landscape maintenance after handover?</summary><p>Yes. We offer weekly, monthly and annual maintenance contracts for gardens, lawns, irrigation systems and hardscape.</p></details>
 
 <div class="sf-callout">
-<h2>Plan your landscaping project</h2>
+<h2 class="sf-callout__title">Plan your landscaping project</h2>
 <p>Tell us about your site in [sagefield_area] and we will arrange a free visit and a detailed quotation.</p>
 <p><a class="sf-btn sf-btn--light" href="{$quote}">Request a Quotation</a></p>
 </div>
@@ -178,7 +178,7 @@ HTML;
 <details><summary>Which areas do you cover?</summary><p>We work across [sagefield_area] and nearby areas. Contact us with your project location to confirm.</p></details>
 
 <div class="sf-callout">
-<h2>Discuss your contracting project</h2>
+<h2 class="sf-callout__title">Discuss your contracting project</h2>
 <p>Send us your drawings or requirements and we will prepare a detailed quotation for your project in [sagefield_area].</p>
 <p><a class="sf-btn sf-btn--light" href="{$quote}">Request a Quotation</a></p>
 </div>
@@ -275,29 +275,7 @@ function sagefield_handle_starter() {
 		exit;
 	}
 
-	$ids = array();
-	foreach ( sagefield_missing_starter_pages() as $slug => $page ) {
-		$id = wp_insert_post(
-			array(
-				'post_type'    => 'page',
-				'post_status'  => 'publish',
-				'post_title'   => $page['title'],
-				'post_name'    => $slug,
-				'post_excerpt' => $page['excerpt'],
-				'post_content' => $page['content'],
-			)
-		);
-		if ( $id && ! is_wp_error( $id ) ) {
-			if ( $page['template'] ) {
-				update_post_meta( $id, '_wp_page_template', $page['template'] );
-			}
-			$ids[ $slug ] = $id;
-		}
-	}
-
-	if ( current_user_can( 'edit_theme_options' ) && ! has_nav_menu( 'primary' ) ) {
-		sagefield_create_primary_menu();
-	}
+	sagefield_run_starter();
 
 	update_option( 'sagefield_starter_dismissed', 1 );
 	wp_safe_redirect( admin_url( 'edit.php?post_type=page&sf_starter=done' ) );
@@ -338,3 +316,226 @@ function sagefield_create_primary_menu() {
 	$locations['primary'] = $menu_id;
 	set_theme_mod( 'nav_menu_locations', $locations );
 }
+
+/* -------------------------------------------------------------------------
+ * Elementor-ready page builder
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Is Elementor loaded?
+ *
+ * @return bool
+ */
+function sagefield_elementor_active() {
+	return did_action( 'elementor/loaded' ) && defined( 'ELEMENTOR_VERSION' );
+}
+
+/**
+ * Random Elementor element ID.
+ *
+ * @return string
+ */
+function sagefield_el_id() {
+	return substr( md5( uniqid( '', true ) . wp_rand() ), 0, 7 );
+}
+
+/**
+ * Elementor widget element.
+ *
+ * @param string $type     Widget type.
+ * @param array  $settings Settings.
+ * @return array
+ */
+function sagefield_el_widget( $type, $settings ) {
+	return array(
+		'id'         => sagefield_el_id(),
+		'elType'     => 'widget',
+		'widgetType' => $type,
+		'settings'   => $settings,
+		'elements'   => array(),
+	);
+}
+
+/**
+ * Elementor section with one full-width column.
+ *
+ * @param array $widgets  Widgets.
+ * @param array $settings Section settings.
+ * @return array
+ */
+function sagefield_el_section( $widgets, $settings = array() ) {
+	$zero = array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true );
+	return array(
+		'id'       => sagefield_el_id(),
+		'elType'   => 'section',
+		'settings' => $settings,
+		'elements' => array(
+			array(
+				'id'       => sagefield_el_id(),
+				'elType'   => 'column',
+				'settings' => array( '_column_size' => 100, 'padding' => $zero ),
+				'elements' => $widgets,
+				'isInner'  => false,
+			),
+		),
+		'isInner'  => false,
+	);
+}
+
+/**
+ * Homepage as Elementor data: one "Sagefield Section" widget per theme section.
+ *
+ * @return array
+ */
+function sagefield_home_elementor_data() {
+	$data = array();
+	foreach ( array_keys( sagefield_section_choices() ) as $key ) {
+		$data[] = sagefield_el_section(
+			array( sagefield_el_widget( 'sagefield-theme-section', array( 'section' => $key ) ) ),
+			array( 'layout' => 'full_width', 'gap' => 'no', 'css_classes' => 'sf-el-section' )
+		);
+	}
+	return $data;
+}
+
+/**
+ * Service page as Elementor data: page header, then one heading +
+ * text editor per H2 part of the HTML content.
+ *
+ * @param string $title   Title.
+ * @param string $excerpt Intro.
+ * @param string $html    Page HTML.
+ * @return array
+ */
+function sagefield_page_elementor_data( $title, $excerpt, $html ) {
+	$pad   = function ( $top, $bottom ) {
+		return array( 'unit' => 'px', 'top' => (string) $top, 'right' => '16', 'bottom' => (string) $bottom, 'left' => '16', 'isLinked' => false );
+	};
+	$boxed = function ( $top, $bottom, $extra = array() ) use ( $pad ) {
+		return array_merge(
+			array(
+				'layout'        => 'boxed',
+				'content_width' => array( 'unit' => 'px', 'size' => 880, 'sizes' => array() ),
+				'gap'           => 'no',
+				'padding'       => $pad( $top, $bottom ),
+			),
+			$extra
+		);
+	};
+
+	$data   = array();
+	$data[] = sagefield_el_section(
+		array(
+			sagefield_el_widget( 'heading', array( 'title' => $title, 'header_size' => 'h1' ) ),
+			sagefield_el_widget( 'text-editor', array( 'editor' => '<p>' . $excerpt . '</p>' ) ),
+		),
+		$boxed( 72, 56, array( 'background_background' => 'classic', 'background_color' => sagefield_mod( 'sagefield_color_sand' ), 'content_width' => array( 'unit' => 'px', 'size' => 1240, 'sizes' => array() ) ) )
+	);
+
+	$parts = preg_split( '#^<h2>(.*?)</h2>\s*$#m', trim( $html ), -1, PREG_SPLIT_DELIM_CAPTURE );
+	$intro = array_shift( $parts );
+	if ( trim( $intro ) ) {
+		$data[] = sagefield_el_section( array( sagefield_el_widget( 'text-editor', array( 'editor' => trim( $intro ), '_css_classes' => 'sf-entry' ) ) ), $boxed( 56, 0 ) );
+	}
+	for ( $i = 0; $i < count( $parts ); $i += 2 ) {
+		$heading = $parts[ $i ];
+		$body    = isset( $parts[ $i + 1 ] ) ? trim( $parts[ $i + 1 ] ) : '';
+		$widgets = array( sagefield_el_widget( 'heading', array( 'title' => do_shortcode( $heading ), 'header_size' => 'h2' ) ) );
+		if ( $body ) {
+			$widgets[] = sagefield_el_widget( 'text-editor', array( 'editor' => $body, '_css_classes' => 'sf-entry' ) );
+		}
+		$data[] = sagefield_el_section( $widgets, $boxed( 40, $i + 2 >= count( $parts ) ? 80 : 0 ) );
+	}
+	return $data;
+}
+
+/**
+ * Store Elementor data on a page.
+ *
+ * @param int   $id   Page ID.
+ * @param array $data Elementor elements.
+ */
+function sagefield_save_elementor( $id, $data ) {
+	update_post_meta( $id, '_elementor_edit_mode', 'builder' );
+	update_post_meta( $id, '_elementor_template_type', 'wp-page' );
+	update_post_meta( $id, '_elementor_version', ELEMENTOR_VERSION );
+	update_post_meta( $id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+}
+
+/**
+ * Create the Home page and the service pages (Elementor-ready when Elementor
+ * is active), set Home as the front page on a fresh site, and add the menu.
+ */
+function sagefield_run_starter() {
+	$elementor = sagefield_elementor_active();
+
+	foreach ( sagefield_missing_starter_pages() as $slug => $page ) {
+		$id = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => $page['title'],
+				'post_name'    => $slug,
+				'post_excerpt' => $page['excerpt'],
+				'post_content' => $page['content'],
+			)
+		);
+		if ( ! $id || is_wp_error( $id ) ) {
+			continue;
+		}
+		if ( $page['template'] ) {
+			update_post_meta( $id, '_wp_page_template', $page['template'] );
+		} elseif ( $elementor ) {
+			sagefield_save_elementor( $id, sagefield_page_elementor_data( $page['title'], $page['excerpt'], $page['content'] ) );
+		}
+	}
+
+	// Home page: the theme sections, as Elementor widgets when Elementor is active.
+	if ( ! get_page_by_path( 'home' ) && 'posts' === get_option( 'show_on_front' ) && ! get_option( 'page_on_front' ) ) {
+		$home = wp_insert_post(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+				'post_title'  => __( 'Home', 'sagefield' ),
+				'post_name'   => 'home',
+			)
+		);
+		if ( $home && ! is_wp_error( $home ) ) {
+			if ( $elementor ) {
+				sagefield_save_elementor( $home, sagefield_home_elementor_data() );
+			}
+			update_option( 'show_on_front', 'page' );
+			update_option( 'page_on_front', $home );
+		}
+	}
+
+	if ( ! has_nav_menu( 'primary' ) ) {
+		sagefield_create_primary_menu();
+	}
+	update_option( 'sagefield_starter_done', 1 );
+	update_option( 'sagefield_starter_dismissed', 1 );
+}
+
+/**
+ * On a fresh site (no published pages yet), build the starter content
+ * automatically the first time the theme loads after activation.
+ */
+add_action(
+	'after_switch_theme',
+	function () {
+		if ( get_option( 'sagefield_starter_done' ) ) {
+			return;
+		}
+		$pages = get_posts(
+			array(
+				'post_type'      => 'page',
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+			)
+		);
+		if ( ! $pages ) {
+			sagefield_run_starter();
+		}
+	}
+);

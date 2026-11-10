@@ -57,7 +57,7 @@ function sagefield_defaults() {
 		'sagefield_schema'          => true,
 		'sagefield_business_type'   => 'GeneralContractor',
 		'sagefield_price_range'     => '$$',
-		'sagefield_service_area'    => '',
+		'sagefield_service_area'    => 'the UAE',
 		'sagefield_meta_desc'       => true,
 		'sagefield_breadcrumbs'     => true,
 
