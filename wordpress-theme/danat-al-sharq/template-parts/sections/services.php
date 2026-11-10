@@ -15,7 +15,7 @@ if ( ! sagefield_section_enabled( 'sagefield_services_show', $args ?? array() ) 
 		<div class="sf-grid sf-grid--3">
 			<?php
 			$i = 0;
-			for ( $n = 1; $n <= 6; $n++ ) :
+			for ( $n = 1; $n <= sagefield_count( 'service', 6 ); $n++ ) :
 				$title = sagefield_mod( "sagefield_service{$n}_title" );
 				if ( ! $title ) {
 					continue;

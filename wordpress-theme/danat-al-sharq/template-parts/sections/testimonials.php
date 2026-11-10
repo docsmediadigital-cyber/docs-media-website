@@ -20,7 +20,7 @@ if ( ! sagefield_section_enabled( 'sagefield_testi_show', $args ?? array() ) ) {
 		<div class="sf-grid sf-grid--3">
 			<?php
 			$i = 0;
-			for ( $n = 1; $n <= 3; $n++ ) :
+			for ( $n = 1; $n <= sagefield_count( 'testi', 3 ); $n++ ) :
 				$quote = sagefield_mod( "sagefield_testi{$n}_quote" );
 				if ( ! $quote ) {
 					continue;

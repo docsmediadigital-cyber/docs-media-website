@@ -31,6 +31,15 @@ class Business_Info extends Widget_Base {
 		return 'eicon-map-pin';
 	}
 
+	/**
+	 * Output contains nonces / site settings: never cache it.
+	 *
+	 * @return bool
+	 */
+	public function is_dynamic_content(): bool {
+		return true;
+	}
+
 	public function get_categories() {
 		return array( 'sagefield' );
 	}

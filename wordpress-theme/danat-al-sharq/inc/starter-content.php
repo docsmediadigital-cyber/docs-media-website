@@ -450,6 +450,35 @@ function sagefield_page_elementor_data( $title, $excerpt, $html ) {
 }
 
 /**
+ * Contact page as Elementor data: page header, contact section, call to action.
+ *
+ * @param string $title   Title.
+ * @param string $excerpt Intro.
+ * @return array
+ */
+function sagefield_contact_elementor_data( $title, $excerpt ) {
+	$full = array( 'layout' => 'full_width', 'gap' => 'no', 'css_classes' => 'sf-el-section' );
+	return array(
+		sagefield_el_section(
+			array(
+				sagefield_el_widget( 'heading', array( 'title' => $title, 'header_size' => 'h1' ) ),
+				sagefield_el_widget( 'text-editor', array( 'editor' => '<p>' . $excerpt . '</p>' ) ),
+			),
+			array(
+				'layout'                => 'boxed',
+				'content_width'         => array( 'unit' => 'px', 'size' => 1240, 'sizes' => array() ),
+				'gap'                   => 'no',
+				'padding'               => array( 'unit' => 'px', 'top' => '72', 'right' => '16', 'bottom' => '56', 'left' => '16', 'isLinked' => false ),
+				'background_background' => 'classic',
+				'background_color'      => sagefield_mod( 'sagefield_color_sand' ),
+			)
+		),
+		sagefield_el_section( array( sagefield_el_widget( 'sagefield-theme-section', array( 'section' => 'contact' ) ) ), $full ),
+		sagefield_el_section( array( sagefield_el_widget( 'sagefield-theme-section', array( 'section' => 'cta' ) ) ), array_merge( $full, array( 'padding' => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '96', 'left' => '0', 'isLinked' => false ) ) ) ),
+	);
+}
+
+/**
  * Store Elementor data on a page.
  *
  * @param int   $id   Page ID.
@@ -483,7 +512,9 @@ function sagefield_run_starter() {
 		if ( ! $id || is_wp_error( $id ) ) {
 			continue;
 		}
-		if ( $page['template'] ) {
+		if ( $elementor && 'contact-us' === $slug ) {
+			sagefield_save_elementor( $id, sagefield_contact_elementor_data( $page['title'], $page['excerpt'] ) );
+		} elseif ( $page['template'] ) {
 			update_post_meta( $id, '_wp_page_template', $page['template'] );
 		} elseif ( $elementor ) {
 			sagefield_save_elementor( $id, sagefield_page_elementor_data( $page['title'], $page['excerpt'], $page['content'] ) );

@@ -30,7 +30,7 @@ $badge   = sagefield_mod( 'sagefield_hero_badge_t' );
 				<?php endif; ?>
 			</div>
 			<div class="sf-hero__stats sf-reveal" data-delay="3">
-				<?php for ( $n = 1; $n <= 3; $n++ ) : ?>
+				<?php for ( $n = 1; $n <= sagefield_count( 'stat', 3 ); $n++ ) : ?>
 					<?php
 					$num = sagefield_mod( "sagefield_stat{$n}_num" );
 					if ( ! $num ) {
@@ -49,7 +49,7 @@ $badge   = sagefield_mod( 'sagefield_hero_badge_t' );
 			<?php $seal = sagefield_mod( 'sagefield_hero_seal' ); ?>
 			<?php if ( $seal ) : ?>
 				<div class="sf-seal" aria-hidden="true">
-					<svg viewBox="0 0 120 120" class="sf-seal__ring"><defs><path id="sf-seal-path" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#sf-seal-path" textLength="274" lengthAdjust="spacing"><?php echo esc_html( $seal ); ?></textPath></text></svg>
+					<svg viewBox="0 0 120 120" class="sf-seal__ring"><defs><path id="sf-seal-path" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#sf-seal-path" textLength="274" lengthAdjust="spacing"><?php echo esc_html( rtrim( $seal ) . " " ); ?></textPath></text></svg>
 					<span class="sf-seal__icon"><?php sagefield_the_icon( 'leaf' ); ?></span>
 				</div>
 			<?php endif; ?>

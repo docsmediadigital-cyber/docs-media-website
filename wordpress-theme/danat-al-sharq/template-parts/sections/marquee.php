@@ -9,7 +9,7 @@ if ( ! sagefield_section_enabled( 'sagefield_marquee_show', $args ?? array() ) )
 	return;
 }
 $sagefield_items = array();
-for ( $n = 1; $n <= 6; $n++ ) {
+for ( $n = 1; $n <= sagefield_count( 'service', 6 ); $n++ ) {
 	$t = sagefield_mod( "sagefield_service{$n}_title" );
 	if ( $t ) {
 		$sagefield_items[] = $t;

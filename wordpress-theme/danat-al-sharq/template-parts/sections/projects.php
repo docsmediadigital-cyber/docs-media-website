@@ -15,7 +15,7 @@ $defaults = sagefield_defaults();
 		<?php sagefield_section_head( 'sagefield_projects', true ); ?>
 		<div class="sf-projects">
 			<?php
-			for ( $n = 1; $n <= 5; $n++ ) :
+			for ( $n = 1; $n <= sagefield_count( 'project', 5 ); $n++ ) :
 				$title = sagefield_mod( "sagefield_project{$n}_title" );
 				if ( ! $title ) {
 					continue;

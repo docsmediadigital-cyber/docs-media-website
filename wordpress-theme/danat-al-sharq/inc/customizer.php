@@ -251,8 +251,27 @@ function sagefield_defaults() {
  * @return mixed
  */
 function sagefield_mod( $key ) {
+	// Values set in an Elementor "Sagefield Section" widget win while it renders.
+	if ( isset( $GLOBALS['sagefield_override'] ) && array_key_exists( $key, $GLOBALS['sagefield_override'] ) ) {
+		return $GLOBALS['sagefield_override'][ $key ];
+	}
 	$defaults = sagefield_defaults();
 	return get_theme_mod( $key, isset( $defaults[ $key ] ) ? $defaults[ $key ] : '' );
+}
+
+/**
+ * Number of items in a repeating group (services, steps, ...). An Elementor
+ * widget can set any number; otherwise the Customizer's fixed count is used.
+ *
+ * @param string $group   Group name, e.g. "service".
+ * @param int    $default Customizer count.
+ * @return int
+ */
+function sagefield_count( $group, $default ) {
+	if ( isset( $GLOBALS['sagefield_counts'][ $group ] ) ) {
+		return (int) $GLOBALS['sagefield_counts'][ $group ];
+	}
+	return $default;
 }
 
 /* -------------------------------------------------------------------------

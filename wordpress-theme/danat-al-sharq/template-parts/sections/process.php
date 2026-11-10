@@ -15,7 +15,7 @@ if ( ! sagefield_section_enabled( 'sagefield_process_show', $args ?? array() ) )
 		<ol class="sf-grid sf-grid--4 sf-steps" style="list-style:none;padding:0;margin:0">
 			<?php
 			$i = 0;
-			for ( $n = 1; $n <= 4; $n++ ) :
+			for ( $n = 1; $n <= sagefield_count( 'step', 4 ); $n++ ) :
 				$title = sagefield_mod( "sagefield_step{$n}_title" );
 				if ( ! $title ) {
 					continue;

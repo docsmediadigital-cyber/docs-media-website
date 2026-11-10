@@ -24,7 +24,7 @@ $phone = sagefield_mod( 'sagefield_phone' );
 		<div class="sf-faq__list sf-reveal" data-delay="1">
 			<?php
 			$first = true;
-			for ( $n = 1; $n <= 5; $n++ ) :
+			for ( $n = 1; $n <= sagefield_count( 'faq', 5 ); $n++ ) :
 				$q = sagefield_mod( "sagefield_faq{$n}_q" );
 				if ( ! $q ) {
 					continue;
