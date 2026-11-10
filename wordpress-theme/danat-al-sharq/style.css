@@ -899,3 +899,7 @@ a.sf-info__value:hover { color: var(--sf-olive); }
 	.sf-menu a { padding: 10px 9px; font-size: .92rem; }
 	.sf-header__cta { padding: 13px 22px; }
 }
+
+/* Elementor editor: show theme sections immediately (no scroll animation). */
+.elementor-editor-active .sf-reveal,
+.elementor-editor-preview .sf-reveal { opacity: 1 !important; transform: none !important; }

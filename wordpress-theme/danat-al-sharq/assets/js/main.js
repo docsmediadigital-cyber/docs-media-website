@@ -95,9 +95,37 @@
 	} );
 
 	/* Reveal on scroll */
-	var items = doc.querySelectorAll( '.sf-reveal' );
-	if ( 'IntersectionObserver' in window ) {
-		var io = new IntersectionObserver( function ( entries ) {
+	var isEditor = doc.body.classList.contains( 'elementor-editor-active' ) || /[?&]elementor-preview=/.test( window.location.search );
+	var io = null;
+
+	function showAll( root ) {
+		if ( root.classList && root.classList.contains( 'sf-reveal' ) ) {
+			root.classList.add( 'is-visible' );
+		}
+		if ( root.querySelectorAll ) {
+			root.querySelectorAll( '.sf-reveal' ).forEach( function ( el ) {
+				el.classList.add( 'is-visible' );
+			} );
+		}
+	}
+
+	function watch( root ) {
+		if ( isEditor || ! io ) {
+			showAll( root );
+			return;
+		}
+		if ( root.classList && root.classList.contains( 'sf-reveal' ) ) {
+			io.observe( root );
+		}
+		if ( root.querySelectorAll ) {
+			root.querySelectorAll( '.sf-reveal:not(.is-visible)' ).forEach( function ( el ) {
+				io.observe( el );
+			} );
+		}
+	}
+
+	if ( ! isEditor && 'IntersectionObserver' in window ) {
+		io = new IntersectionObserver( function ( entries ) {
 			entries.forEach( function ( entry ) {
 				if ( entry.isIntersecting ) {
 					entry.target.classList.add( 'is-visible' );
@@ -105,13 +133,20 @@
 				}
 			} );
 		}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 } );
-		items.forEach( function ( el ) {
-			io.observe( el );
-		} );
-	} else {
-		items.forEach( function ( el ) {
-			el.classList.add( 'is-visible' );
-		} );
+	}
+	watch( doc.body );
+
+	/* Content added after load (Elementor widgets, AJAX) is revealed too. */
+	if ( 'MutationObserver' in window ) {
+		new MutationObserver( function ( mutations ) {
+			mutations.forEach( function ( m ) {
+				m.addedNodes.forEach( function ( node ) {
+					if ( 1 === node.nodeType ) {
+						watch( node );
+					}
+				} );
+			} );
+		} ).observe( doc.body, { childList: true, subtree: true } );
 	}
 
 	/* Re-reveal content injected by Customizer selective refresh */
