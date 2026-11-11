@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Danat Al Sharq Site Kit
  * Description: Shows the Elementor templates "Danat Al Sharq Header" and "Danat Al Sharq Footer" (Templates > Saved Templates) on every page, so the header and footer are edited once in Elementor and all pages update. Adds the quote form shortcode [danat_contact_form] (use it in an Elementor Shortcode widget) and the [danat_year] shortcode. On first activation it sets Elementor's Global Colors and Fonts to the Danat Al Sharq palette and builds the header, footer and the Home, Landscaping, Contracting and Contact pages from Elementor containers and standard widgets, keeping a backup of each page's previous layout. If a template is missing, logged-in admins see a message explaining why.
- * Version: 1.3.0
+ * Version: 1.3.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Danat Al Sharq
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DANAT_KIT_VERSION', '1.3.0' );
+define( 'DANAT_KIT_VERSION', '1.3.1' );
 define( 'DANAT_KIT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DANAT_KIT_URL', plugin_dir_url( __FILE__ ) );
 define( 'DANAT_KIT_HEADER', 'Danat Al Sharq Header' );
@@ -120,7 +120,8 @@ add_action(
 		?>
 		<script>
 		(function(){var h=document.querySelector('.danat-site-header');if(!h){return;}var f=function(){h.classList.toggle('is-scrolled',window.scrollY>10);};window.addEventListener('scroll',f,{passive:true});f();
-		document.addEventListener('click',function(e){var a=e.target.closest('.dk-mobile-menu .elementor-tab-content a');if(a){var t=a.closest('.dk-mobile-menu').querySelector('.elementor-tab-title.elementor-active');if(t){t.click();}}});})();
+		var m=function(){document.documentElement.style.setProperty('--dk-menu-top',Math.max(0,Math.round(h.getBoundingClientRect().bottom))+'px');};m();window.addEventListener('resize',m);window.addEventListener('scroll',m,{passive:true});
+		document.addEventListener('click',function(e){if(e.target.closest('.dk-mobile-menu .elementor-tab-title')){m();}var a=e.target.closest('.dk-mobile-menu .elementor-tab-content a');if(a){var t=a.closest('.dk-mobile-menu').querySelector('.elementor-tab-title.elementor-active');if(t){t.click();}}});})();
 		</script>
 		<?php
 	},

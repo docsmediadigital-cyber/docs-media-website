@@ -360,8 +360,15 @@ function danat_kit_services_css() {
 .dk-submenu .elementor-icon-list-item a{padding:8px 0}
 .dk-submenu .elementor-icon-list-text{white-space:nowrap}
 .elementor-editor-active .dk-dropdown>.dk-submenu,.elementor-editor-preview .dk-dropdown>.dk-submenu{opacity:1;visibility:visible;transform:none}
-.dk-mobile-menu .elementor-tab-content a.dk-sub{padding-left:18px;font-family:"Barlow",sans-serif;font-size:16px;text-transform:none;letter-spacing:0;font-weight:500}
-.dk-mobile-menu .elementor-tab-content{max-height:75vh;overflow-y:auto}
+/* Phone/tablet menu: full-width panel under the header bar. */
+.dk-mobile-menu .elementor-tab-content{position:fixed!important;left:0!important;right:0!important;top:var(--dk-menu-top,70px);width:auto!important;max-height:calc(100vh - var(--dk-menu-top,70px));max-height:calc(100dvh - var(--dk-menu-top,70px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0;padding:8px 20px 22px!important;background:#fff;border:0!important;border-top:1px solid rgba(81,72,59,.12)!important;border-bottom:3px solid #51483B!important;box-shadow:0 24px 40px -24px rgba(81,72,59,.55);z-index:1000}
+.dk-mobile-menu .elementor-tab-content a{padding:13px 0;font-size:19px;line-height:1.15;border-bottom:1px solid rgba(81,72,59,.12)}
+.dk-mobile-menu .elementor-tab-content a:has(+a.dk-sub){border-bottom:0;padding-bottom:8px}
+.dk-mobile-menu .elementor-tab-content a.dk-sub{margin:0 0 0 2px;padding:8px 0 8px 16px;border-bottom:0;border-left:2px solid #E8E1D2;font-family:"Barlow",sans-serif;font-size:15px;line-height:1.3;font-weight:500;text-transform:none;letter-spacing:0;color:#6F7258}
+.dk-mobile-menu .elementor-tab-content a.dk-sub:hover,.dk-mobile-menu .elementor-tab-content a.dk-sub:focus{color:#51483B;border-left-color:#89845F}
+.dk-mobile-menu .elementor-tab-content a.dk-sub+a:not(.dk-sub){margin-top:8px;border-top:1px solid rgba(81,72,59,.12)}
+.dk-mobile-menu .elementor-tab-content a:last-child{margin-top:18px;padding:15px 18px;border:0;background:#89845F;color:#fff;text-align:center;font-size:17px;letter-spacing:1.5px}
+.dk-mobile-menu .elementor-tab-content a:last-child:hover{background:#51483B}
 @media(min-width:1025px) and (max-width:1300px){
  .danat-site-header .e-con.e-child{--column-gap:14px!important;--gap:0px 14px!important;column-gap:14px!important}
  .danat-site-header .dk-nav-link .elementor-heading-title{font-size:15px!important;letter-spacing:.5px!important}
