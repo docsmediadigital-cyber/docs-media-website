@@ -354,7 +354,7 @@ function dk_header_data() {
 	}
 	$links .= '<a href="' . esc_url( home_url( '/contact-us/' ) ) . '">Get a Quotation →</a>';
 
-	$menu             = dk_list( $items, DK_EARTH, DK_EARTH, 34, 'inline', 18, '600' );
+	$menu             = dk_list( $items, DK_EARTH, DK_EARTH, 28, 'inline', 18, '600' );
 	$menu['settings'] = array_merge(
 		$menu['settings'],
 		dk_type( 'icon_typography', DK_HEAD, 18, '600', array( 'ls' => 1.2, 'transform' => 'uppercase' ) ),

@@ -235,6 +235,16 @@ function danat_kit_parts_css() {
 @media(min-width:1025px){.danat-site-header>.elementor>.elementor-element.elementor-hidden-desktop{display:flex!important}}
 @media(min-width:768px) and (max-width:1024px){.danat-site-header>.elementor>.elementor-element.elementor-hidden-tablet{display:flex!important}}
 @media(max-width:767px){.danat-site-header>.elementor>.elementor-element.elementor-hidden-mobile{display:flex!important}}
+/* Header layout: one line, menu then button. */
+.danat-site-header .dk-menu .elementor-icon-list-items{flex-wrap:nowrap!important}
+.danat-site-header .dk-menu .elementor-icon-list-item,.danat-site-header .elementor-button-text{white-space:nowrap}
+.danat-site-header .e-con-inner,.danat-site-header>.elementor>.e-con{flex-wrap:nowrap}
+@media(min-width:1025px) and (max-width:1300px){
+ .danat-site-header .dk-menu .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item{margin-left:9px!important;margin-right:9px!important}
+ .danat-site-header .dk-menu .elementor-icon-list-text{font-size:16px!important;letter-spacing:.6px!important}
+ .danat-site-header .elementor-widget-button .elementor-button{padding:12px 16px!important;font-size:15px!important}
+ .danat-site-header .elementor-widget-image img{max-width:190px}
+}
 .dk-fb-notice{background:#b32d2e;color:#fff;font:14px/1.5 sans-serif;padding:8px 16px;text-align:center}
 .dk-fb-notice a{color:#fff;text-decoration:underline}
 .dk-fb-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 24px;background:#fff;border-bottom:3px solid #51483B;font-family:"Barlow Condensed",sans-serif}
