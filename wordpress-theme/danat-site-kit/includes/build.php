@@ -427,13 +427,6 @@ function dk_header_data() {
 }
 
 function dk_footer_data() {
-	$links = array();
-	foreach ( dk_menu_items() as $m ) {
-		$links[] = array( $m[0], '', $m[1] );
-	}
-	$nav             = dk_list( $links, DK_EARTH, DK_EARTH, 28, 'inline', 17, '600' );
-	$nav['settings'] = array_merge( $nav['settings'], dk_type( 'icon_typography', DK_HEAD, 17, '600', array( 'ls' => 1.2, 'transform' => 'uppercase' ) ), array( 'text_color_hover' => DK_OLIVE ) );
-
 	$social = array();
 	foreach ( array( 'fab fa-facebook-f', 'fab fa-instagram', 'fab fa-linkedin-in', 'fab fa-whatsapp' ) as $ic ) {
 		$social[] = array( '_id' => dk_id(), 'social_icon' => dk_icon( $ic ), 'link' => dk_link( '#', true ) );
@@ -457,31 +450,7 @@ function dk_footer_data() {
 					array( 'flex_align_items' => 'center', 'flex_gap' => dk_gap( 0, 20 ) )
 				),
 				dk_rule( 'rgba(81,72,59,0.3)', 28 ),
-				dk_row(
-					array(
-						dk_col( 26, array( dk_w( 'image', array( 'image' => dk_media( 'logo-horizontal.png' ), 'image_size' => 'full', 'align' => 'left', 'width' => dk_px( 200 ), 'link_to' => 'custom', 'link' => dk_link( home_url( '/' ) ) ) ) ) ),
-						dk_col( 44, array( $nav ), array( 'flex_justify_content' => 'center' ) ),
-						dk_col(
-							26,
-							array(
-								dk_list(
-									array(
-										array( '+000 00 000 0000', 'fas fa-phone-alt', 'tel:+000000000000' ),
-										array( 'info@example.com', 'fas fa-envelope', 'mailto:info@example.com' ),
-										array( 'Office address, City, UAE', 'fas fa-map-marker-alt' ),
-									),
-									DK_EARTH,
-									DK_OLIVE,
-									8,
-									'traditional',
-									16,
-									'500'
-								),
-							)
-						),
-					),
-					array( 'flex_align_items' => 'center', 'flex_gap' => dk_gap( 0, 24 ) )
-				),
+				dk_footer_columns_row(),
 			),
 			array( 'background_background' => 'classic', 'background_color' => DK_SAND, 'padding' => dk_dim( 72, 24, 48, 24 ), 'padding_mobile' => dk_dim( 48, 16, 32, 16 ) )
 		),
