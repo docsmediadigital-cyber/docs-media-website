@@ -337,29 +337,17 @@ function dk_menu_items() {
 	return array(
 		array( 'Home', home_url( '/' ) ),
 		array( 'About', home_url( '/#about' ) ),
+		array( 'Services', home_url( '/services/' ) ),
 		array( 'Contracting', home_url( '/contracting-services/' ) ),
 		array( 'Landscaping', home_url( '/landscaping-services/' ) ),
 		array( 'Projects', home_url( '/#projects' ) ),
-		array( 'Process', home_url( '/#process' ) ),
 		array( 'Contact', home_url( '/contact-us/' ) ),
 	);
 }
 
 function dk_header_data() {
-	$items = array();
-	$links = '';
-	foreach ( dk_menu_items() as $m ) {
-		$items[] = array( $m[0], '', $m[1] );
-		$links  .= '<a href="' . esc_url( $m[1] ) . '">' . esc_html( $m[0] ) . '</a>';
-	}
-	$links .= '<a href="' . esc_url( home_url( '/contact-us/' ) ) . '">Get a Quotation →</a>';
+	$links = dk_mobile_menu_html();
 
-	$menu             = dk_list( $items, DK_EARTH, DK_EARTH, 28, 'inline', 18, '600' );
-	$menu['settings'] = array_merge(
-		$menu['settings'],
-		dk_type( 'icon_typography', DK_HEAD, 18, '600', array( 'ls' => 1.2, 'transform' => 'uppercase' ) ),
-		array( 'text_color_hover' => DK_OLIVE, '_css_classes' => 'dk-menu', 'hide_tablet' => 'hidden-tablet', 'hide_mobile' => 'hidden-mobile' )
-	);
 	$quote                            = dk_btn( 'Get a Quotation', home_url( '/contact-us/' ), 'accent' );
 	$quote['settings']['hide_tablet'] = 'hidden-tablet';
 	$quote['settings']['hide_mobile'] = 'hidden-mobile';
@@ -406,7 +394,7 @@ function dk_header_data() {
 					)
 				),
 				dk_box(
-					array( $menu, $quote, $mobile ),
+					array_merge( dk_menu_elements(), array( $quote, $mobile ) ),
 					array(
 						'flex_direction'       => 'row',
 						'flex_justify_content' => 'flex-end',
