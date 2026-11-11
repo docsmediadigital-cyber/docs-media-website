@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Danat Al Sharq Site Kit
  * Description: Shows the Elementor templates "Danat Al Sharq Header" and "Danat Al Sharq Footer" (Templates > Saved Templates) on every page, so the header and footer are edited once in Elementor and all pages update. Adds the quote form shortcode [danat_contact_form] (use it in an Elementor Shortcode widget) and the [danat_year] shortcode. On first activation it sets Elementor's Global Colors and Fonts to the Danat Al Sharq palette and builds the header, footer and the Home, Landscaping, Contracting and Contact pages from Elementor containers and standard widgets, keeping a backup of each page's previous layout. If a template is missing, logged-in admins see a message explaining why.
- * Version: 1.3.2
+ * Version: 1.3.3
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Danat Al Sharq
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DANAT_KIT_VERSION', '1.3.2' );
+define( 'DANAT_KIT_VERSION', '1.3.3' );
 define( 'DANAT_KIT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DANAT_KIT_URL', plugin_dir_url( __FILE__ ) );
 define( 'DANAT_KIT_HEADER', 'Danat Al Sharq Header' );
@@ -28,6 +28,7 @@ require DANAT_KIT_DIR . 'includes/parts.php';
 require DANAT_KIT_DIR . 'includes/integrity.php';
 require DANAT_KIT_DIR . 'includes/services.php';
 require DANAT_KIT_DIR . 'includes/footer.php';
+require DANAT_KIT_DIR . 'includes/editor.php';
 
 /**
  * Admin bar: Edit Header / Edit Footer.
@@ -112,7 +113,7 @@ body{background:#E8E1D2}
  .dk-btns .elementor-widget-button{width:100%}
  .dk-btns .elementor-widget-button .elementor-button{width:100%;justify-content:center}
 }
-' . danat_kit_parts_css() . danat_kit_services_css() . danat_kit_footer_css() . danat_kit_form_css();
+' . danat_kit_parts_css() . danat_kit_services_css() . danat_kit_footer_css() . danat_kit_form_css() . danat_kit_editor_css();
 }
 
 add_action(

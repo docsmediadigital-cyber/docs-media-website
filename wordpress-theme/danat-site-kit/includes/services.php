@@ -359,7 +359,6 @@ function danat_kit_services_css() {
 .dk-dropdown:hover>.dk-submenu,.dk-dropdown:focus-within>.dk-submenu,.dk-dropdown:hover>.e-con-inner>.dk-submenu,.dk-dropdown:focus-within>.e-con-inner>.dk-submenu{opacity:1;visibility:visible;transform:none}
 .dk-submenu .elementor-icon-list-item a{padding:8px 0}
 .dk-submenu .elementor-icon-list-text{white-space:nowrap}
-.elementor-editor-active .dk-dropdown>.dk-submenu,.elementor-editor-preview .dk-dropdown>.dk-submenu{opacity:1;visibility:visible;transform:none}
 /* Phone/tablet menu: full-width panel under the header bar. */
 .dk-mobile-menu .elementor-tab-content{position:fixed!important;left:0!important;right:0!important;top:var(--dk-menu-top,70px);width:auto!important;max-height:calc(100vh - var(--dk-menu-top,70px));max-height:calc(100dvh - var(--dk-menu-top,70px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0;padding:8px 20px 22px!important;background:#fff;border:0!important;border-top:1px solid rgba(81,72,59,.12)!important;border-bottom:3px solid #51483B!important;box-shadow:0 24px 40px -24px rgba(81,72,59,.55);z-index:1000}
 .dk-mobile-menu .elementor-tab-content a{padding:13px 0;font-size:19px;line-height:1.15;border-bottom:1px solid rgba(81,72,59,.12)}
