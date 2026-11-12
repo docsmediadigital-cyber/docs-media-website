@@ -336,7 +336,7 @@ function dk_media( $file ) {
 function dk_menu_items() {
 	return array(
 		array( 'Home', home_url( '/' ) ),
-		array( 'About', home_url( '/#about' ) ),
+		array( 'About', home_url( '/about-us/' ) ),
 		array( 'Services', home_url( '/services/' ) ),
 		array( 'Contracting', home_url( '/contracting-services/' ) ),
 		array( 'Landscaping', home_url( '/landscaping-services/' ) ),
