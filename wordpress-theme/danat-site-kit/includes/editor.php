@@ -87,7 +87,7 @@ function danat_kit_editor_css() {
 	$header_rules = str_replace( '.danat-site-header ', 'body.dk-header-preview ', danat_kit_parts_css() . danat_kit_services_css() );
 	return $header_rules . '
 body.dk-part-preview{background:#E8E1D2;min-height:100vh}
-body.dk-header-preview{padding-bottom:420px}
+body.dk-header-preview{padding-bottom:560px}
 /* Dropdown: hover, or while the dropdown / one of its widgets is selected. */
 .elementor-editor-active .dk-dropdown>.dk-submenu,.elementor-editor-preview .dk-dropdown>.dk-submenu{opacity:0;visibility:hidden}
 .elementor-editor-active .dk-dropdown:hover>.dk-submenu,.elementor-editor-active .dk-dropdown.elementor-element-editable>.dk-submenu,.elementor-editor-active .dk-dropdown:has(.elementor-element-editable)>.dk-submenu,.elementor-editor-active .dk-dropdown:has(.elementor-element-editable)>.e-con-inner>.dk-submenu{opacity:1;visibility:visible;transform:none}

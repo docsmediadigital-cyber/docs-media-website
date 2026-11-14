@@ -445,7 +445,7 @@ function dk_footer_data() {
 								dk_h( 'Contracting & landscaping, one accountable team.', 'div', 'left', DK_EARTH, 46, 38, 30 ),
 							)
 						),
-						dk_col( 34, array( dk_btns( array( dk_btn( 'Get a Quotation', home_url( '/contact-us/' ), 'solid' ), dk_btn( 'Call Us', 'tel:+000000000000', 'outline' ) ) ) ), array( 'flex_justify_content' => 'center' ) ),
+						dk_col( 34, array( dk_btns( array( dk_btn( 'Get a Quotation', home_url( '/contact-us/' ), 'solid' ), dk_btn( 'Call Us', dk_tel(), 'outline' ) ) ) ), array( 'flex_justify_content' => 'center' ) ),
 					),
 					array( 'flex_align_items' => 'center', 'flex_gap' => dk_gap( 0, 20 ) )
 				),
@@ -644,7 +644,7 @@ function dk_cta_band( $title, $text ) {
 			dk_row(
 				array(
 					dk_col( 60, array( dk_h( $title, 'h2', 'left', '#FFFFFF', 46, 40, 32 ), dk_text( '<p>' . $text . '</p>', 'left', 'rgba(255,255,255,0.88)', 18 ) ) ),
-					dk_col( 36, array( dk_btns( array( dk_btn( 'Get a Quotation', home_url( '/contact-us/' ), 'light' ), dk_btn( 'Call Us', 'tel:+000000000000', 'outline-light' ) ) ) ), array( 'flex_justify_content' => 'center' ) ),
+					dk_col( 36, array( dk_btns( array( dk_btn( 'Get a Quotation', home_url( '/contact-us/' ), 'light' ), dk_btn( 'Call Us', dk_tel(), 'outline-light' ) ) ) ), array( 'flex_justify_content' => 'center' ) ),
 				),
 				array( 'flex_align_items' => 'center', 'flex_gap' => dk_gap( 0, 16 ) )
 			),
@@ -955,6 +955,14 @@ function dk_home_data() {
  * Inner pages
  * ---------------------------------------------------------------------- */
 
+/**
+ * Phone link for Call Us buttons: the number from the footer, or a placeholder.
+ */
+function dk_tel() {
+	$real = function_exists( 'danat_kit_real_phone' ) ? danat_kit_real_phone() : '';
+	return $real ? $real : 'tel:+000000000000';
+}
+
 function dk_page_hero( $eyebrow, $title, $intro, $img = '' ) {
 	$copy = dk_col(
 		$img ? 55 : 100,
@@ -962,7 +970,7 @@ function dk_page_hero( $eyebrow, $title, $intro, $img = '' ) {
 			dk_eyebrow( $eyebrow, 'left', DK_SAND ),
 			dk_h( $title, 'h1', 'left', DK_CREAM, 76, 60, 44 ),
 			dk_text( '<p>' . $intro . '</p>', 'left', 'rgba(245,241,232,0.82)', 19 ),
-			dk_btns( array( dk_btn( 'Get a Quotation', home_url( '/contact-us/' ), 'light' ), dk_btn( 'Call Us', 'tel:+000000000000', 'outline-light' ) ) ),
+			dk_btns( array( dk_btn( 'Get a Quotation', home_url( '/contact-us/' ), 'light' ), dk_btn( 'Call Us', dk_tel(), 'outline-light' ) ) ),
 		),
 		array( 'flex_justify_content' => 'center' )
 	);

@@ -24,6 +24,10 @@ function dk_services() {
 		'artificial-grass-installation'   => array( 'Artificial Grass Installation', 'Quality artificial turf on a properly prepared, drained base for lawns, terraces and play areas.', 'fas fa-leaf', 'plan-site.jpg' ),
 		'outdoor-lighting-installation'   => array( 'Outdoor Lighting Installation', 'Low-voltage garden, path, facade and feature lighting with timers and safe wiring.', 'fas fa-lightbulb', 'project-pergola.jpg' ),
 		'water-feature-installation'      => array( 'Water Feature Installation', 'Fountains, reflection pools, waterfalls and wall features with pumps and filtration.', 'fas fa-water', 'project-paving.jpg' ),
+		'decking-installation'            => array( 'Decking Installation', 'Composite and timber decking for terraces, pool surrounds, roofs and garden platforms.', 'fas fa-grip-lines', 'project-paving.jpg' ),
+		'ceramic-pots'                    => array( 'Ceramic Pots', 'Glazed and terracotta ceramic pots and planters, supplied, planted and placed for you.', 'fas fa-spa', 'division-landscaping.jpg' ),
+		'outdoor-seating-areas'           => array( 'Outdoor Seating Areas', 'Majlis, lounge and dining areas with built-in seating, shade, paving and lighting.', 'fas fa-couch', 'plan-site.jpg' ),
+		'pergola-design-installation'     => array( 'Pergola Design & Installation', 'Custom pergolas in timber, aluminium or steel, with shade options and lighting.', 'fas fa-archway', 'project-pergola.jpg' ),
 	);
 }
 
@@ -111,27 +115,31 @@ function dk_mobile_menu_html() {
 /**
  * Services overview page: hero, cards for the six services, two divisions, CTA.
  */
+function dk_service_card( $slug, $s ) {
+	return dk_col(
+		31.5,
+		array(
+			dk_w(
+				'icon-box',
+				array_merge(
+					array( 'selected_icon' => dk_icon( $s[2] ), 'view' => 'default', 'title_text' => $s[0], 'description_text' => $s[1], 'link' => dk_link( home_url( '/' . $slug . '/' ) ), 'position' => 'top', 'title_size' => 'h2', 'text_align' => 'left', 'primary_color' => DK_OLIVE, 'icon_size' => dk_px( 32 ), 'icon_space' => dk_px( 18 ), 'title_color' => DK_EARTH, 'description_color' => DK_MOSS ),
+					dk_type( 'title_typography', DK_HEAD, 26, '600', array( 'lh' => 1.1, 'transform' => 'uppercase' ) ),
+					dk_type( 'description_typography', DK_BODY, 16, '400', array( 'lh' => 1.55 ) )
+				)
+			),
+			dk_btns( array( dk_btn( 'View service', home_url( '/' . $slug . '/' ), 'outline' ) ) ),
+		),
+		array( 'width_tablet' => dk_px( 48, '%' ), 'background_background' => 'classic', 'background_color' => '#FFFFFF', 'padding' => dk_dim( 30 ), 'border_border' => 'solid', 'border_width' => dk_dim( 2, 0, 0, 0 ), 'border_color' => DK_EARTH, 'css_classes' => 'dk-division' )
+	);
+}
+
 function dk_services_overview_data() {
 	$cards = array();
 	foreach ( dk_services() as $slug => $s ) {
-		$cards[] = dk_col(
-			31.5,
-			array(
-				dk_w(
-					'icon-box',
-					array_merge(
-						array( 'selected_icon' => dk_icon( $s[2] ), 'view' => 'default', 'title_text' => $s[0], 'description_text' => $s[1], 'link' => dk_link( home_url( '/' . $slug . '/' ) ), 'position' => 'top', 'title_size' => 'h2', 'text_align' => 'left', 'primary_color' => DK_OLIVE, 'icon_size' => dk_px( 32 ), 'icon_space' => dk_px( 18 ), 'title_color' => DK_EARTH, 'description_color' => DK_MOSS ),
-						dk_type( 'title_typography', DK_HEAD, 26, '600', array( 'lh' => 1.1, 'transform' => 'uppercase' ) ),
-						dk_type( 'description_typography', DK_BODY, 16, '400', array( 'lh' => 1.55 ) )
-					)
-				),
-				dk_btns( array( dk_btn( 'View service', home_url( '/' . $slug . '/' ), 'outline' ) ) ),
-			),
-			array( 'width_tablet' => dk_px( 48, '%' ), 'background_background' => 'classic', 'background_color' => '#FFFFFF', 'padding' => dk_dim( 30 ), 'border_border' => 'solid', 'border_width' => dk_dim( 2, 0, 0, 0 ), 'border_color' => DK_EARTH, 'css_classes' => 'dk-division' )
-		);
+		$cards[] = dk_service_card( $slug, $s );
 	}
 	return array(
-		dk_page_hero( '— Services', 'Our services', 'Garden maintenance, design and landscaping, plants, artificial grass, outdoor lighting and water features, plus our full contracting division. One team, one quotation.' ),
+		dk_page_hero( '— Services', 'Our services', 'Garden maintenance and design, plants and ceramic pots, artificial grass, decking, pergolas, seating areas, outdoor lighting and water features, plus our full contracting division. One team, one quotation.' ),
 		dk_box(
 			array_merge( dk_head( '— Landscaping services', 'What we can do for your outdoor space' ), array( dk_row( $cards, array( 'flex_direction_tablet' => 'row', 'flex_gap' => dk_gap( 0, 24 ), 'margin' => dk_dim( 16, 0, 0, 0 ) ) ) ) ),
 			array( 'background_background' => 'classic', 'background_color' => DK_SAND )
@@ -201,6 +209,34 @@ function dk_service_content( $slug ) {
 			'included' => array( array( 'Design', 'Size, style and placement to suit your space.' ), array( 'Structure & waterproofing', 'Concrete or block structure with a reliable waterproof finish.' ), array( 'Pumps & filtration', 'Correctly sized pumps, filters and pipework.' ), array( 'Finishes', 'Stone, tile or cladding to match your paving and walls.' ), array( 'Feature lighting', 'Underwater and surrounding lights for evening effect.' ), array( 'Servicing', 'Cleaning, water treatment and pump checks under contract.' ) ),
 			'benefits' => array( array( 'Built by our own contracting team' ), array( 'Waterproofing and filtration done properly' ), array( 'Matched to your paving and planting' ), array( 'Servicing contracts available' ) ),
 			'faqs'     => array( array( 'Do water features use a lot of water?', 'Recirculating systems lose mainly to evaporation; we design to keep top-ups low.' ), array( 'How much maintenance do they need?', 'Regular cleaning and pump checks; we offer servicing contracts.' ), array( 'Can a feature be added to an existing courtyard?', 'Yes. We check levels, power and drainage during the site visit.' ) ),
+		),
+		'decking-installation'          => array(
+			'intro'    => 'Decking installation in the UAE: composite and timber decks for terraces, pool surrounds, roof gardens and garden platforms.',
+			'lead'     => '<p>A well-built deck creates a warm, level outdoor floor for seating, dining or lounging by the pool. We design the layout, build a solid, ventilated sub-frame and fix boards with hidden or stainless fixings, using materials that cope with UAE sun and heat.</p><p>Composite decking needs very little maintenance; hardwood gives a natural look and ages to a soft grey.</p>',
+			'included' => array( array( 'Design & layout', 'Shape, levels, steps and board direction to suit your space.' ), array( 'Sub-frame', 'Treated timber or aluminium frame on a stable, level base.' ), array( 'Composite decking', 'Low-maintenance boards that resist fading, rot and splinters.' ), array( 'Timber decking', 'Hardwood options for a natural finish.' ), array( 'Steps, edges & skirting', 'Neat fascia boards, steps and edge trims.' ), array( 'Lighting & planters', 'Integrated deck lights and built-in planters on request.' ) ),
+			'benefits' => array( array( 'Materials suited to UAE heat and sun' ), array( 'Ventilated frame for a long life' ), array( 'Hidden or stainless-steel fixings' ), array( 'Combined with pergolas, lighting and planting' ) ),
+			'faqs'     => array( array( 'Composite or timber decking?', 'Composite needs almost no maintenance and keeps its colour; hardwood looks natural and needs occasional oiling. We show samples of both.' ), array( 'Does decking get hot in summer?', 'All decking warms in direct sun; lighter colours and shade from a pergola or trees keep it comfortable.' ), array( 'Can you build decking around a pool?', 'Yes, with slip-resistant boards and details suited to wet areas.' ) ),
+		),
+		'ceramic-pots'                  => array(
+			'intro'    => 'Ceramic pots and planters in the UAE: glazed and terracotta pots supplied, planted and placed for homes, terraces and offices.',
+			'lead'     => '<p>Ceramic pots add colour, texture and focus to entrances, terraces, courtyards and interiors. We help you choose sizes, glazes and shapes that suit your space, then supply, plant and place them with the right soil and drainage.</p>',
+			'included' => array( array( 'Pot selection', 'Glazed, terracotta and textured ceramic pots in many sizes and colours.' ), array( 'Planting', 'Plants chosen for each pot and position, indoors or outdoors.' ), array( 'Soil & drainage', 'Quality potting mix, drainage layers and protective feet.' ), array( 'Arrangement', 'Groupings for entrances, terraces, pool decks and lobbies.' ), array( 'Delivery & placement', 'Careful delivery and positioning of heavy pots.' ), array( 'Plant care', 'Optional watering and care visits to keep plants healthy.' ) ),
+			'benefits' => array( array( 'Wide choice of glazes and sizes' ), array( 'Supplied, planted and placed in one visit' ), array( 'Correct drainage to protect plants' ), array( 'Care visits available' ) ),
+			'faqs'     => array( array( 'Are ceramic pots suitable for outdoor use in the UAE?', 'Yes. Glazed and frost-free ceramic pots handle heat well; we add drainage and feet to protect them.' ), array( 'Can you plant pots I already own?', 'Yes. We can plant and arrange your existing pots too.' ), array( 'Which plants grow well in pots?', 'Many palms, olives, bougainvillea, succulents and foliage plants; we choose by light and position.' ) ),
+		),
+		'outdoor-seating-areas'         => array(
+			'intro'    => 'Outdoor seating areas in the UAE: majlis, lounge and dining spaces with built-in seating, shade, paving and lighting.',
+			'lead'     => '<p>An outdoor seating area turns a garden into a place to gather. We design and build complete spaces: a level paved or decked floor, built-in benches or majlis seating, shade from pergolas or planting, lighting and finishing touches, coordinated by one team.</p>',
+			'included' => array( array( 'Layout & design', 'Seating plan sized for family use and entertaining.' ), array( 'Built-in seating', 'Masonry or timber benches and outdoor majlis seating.' ), array( 'Flooring', 'Paving, stone or decking laid level with proper drainage.' ), array( 'Shade', 'Pergolas, shade sails or planting for comfort in the heat.' ), array( 'Lighting', 'Warm ambient lighting and power points where needed.' ), array( 'Fire & BBQ areas', 'Fire pits and outdoor kitchen or BBQ counters on request.' ) ),
+			'benefits' => array( array( 'Complete space designed and built by one team' ), array( 'Shade planned for UAE summers' ), array( 'Durable outdoor materials' ), array( 'Coordinated with planting and lighting' ) ),
+			'faqs'     => array( array( 'Can you build an outdoor majlis?', 'Yes. We build majlis seating with shade, lighting and durable outdoor upholstery options.' ), array( 'How long does a seating area take?', 'Most villa seating areas take one to three weeks, depending on size and finishes.' ), array( 'Can a seating area include a BBQ?', 'Yes. We can add BBQ counters, outdoor kitchens or fire pits.' ) ),
+		),
+		'pergola-design-installation'   => array(
+			'intro'    => 'Pergola design and installation in the UAE: custom timber, aluminium and steel pergolas with shade options and lighting.',
+			'lead'     => '<p>A pergola adds shade, structure and a sense of place to terraces, gardens, roofs and pool areas. We design each pergola to your space and style, calculate the structure, and build it on proper footings with the shade and lighting you choose.</p>',
+			'included' => array( array( 'Design', 'Size, style and orientation planned for shade and views.' ), array( 'Materials', 'Hardwood, aluminium or powder-coated steel options.' ), array( 'Footings & structure', 'Proper foundations and fixings for a stable, safe structure.' ), array( 'Shade options', 'Louvres, slats, fabric, polycarbonate or climbing plants.' ), array( 'Lighting & fans', 'Integrated lights, power and ceiling fans on request.' ), array( 'Finishing', 'Weather-resistant paints, stains and powder coating.' ) ),
+			'benefits' => array( array( 'Custom designed for your space' ), array( 'Built by our own contracting team' ), array( 'Shade options for UAE summers' ), array( 'Combined with decking, seating and lighting' ) ),
+			'faqs'     => array( array( 'Which pergola material is best for the UAE?', 'Aluminium and powder-coated steel need the least maintenance; hardwood gives a warm, natural look. We advise based on use and budget.' ), array( 'Do I need permission to build a pergola?', 'Some communities require approval. We prepare drawings to support your application.' ), array( 'Can you add lighting to a pergola?', 'Yes. We can integrate lights, power points and fans.' ) ),
 		),
 	);
 	return $c[ $slug ];
