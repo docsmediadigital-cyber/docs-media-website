@@ -1,0 +1,2 @@
+# Real credentials live in .env.local (ignored by the root .env* rule); keep the template.
+!.env.example

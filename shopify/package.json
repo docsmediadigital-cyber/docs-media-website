@@ -1,0 +1,16 @@
+{
+  "name": "comfo-shopify-tools",
+  "private": true,
+  "type": "module",
+  "description": "Admin API auth (client credentials grant) and setup tooling for the Comfo Shopify store.",
+  "engines": {
+    "node": ">=22.21"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "token:status": "node bin/token.mjs status",
+    "token:refresh": "node bin/token.mjs refresh",
+    "token:verify": "node bin/token.mjs verify",
+    "token:watch": "node bin/token.mjs watch"
+  }
+}
