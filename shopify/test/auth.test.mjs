@@ -4,10 +4,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { createShopifyAuth, normalizeShopDomain, ShopifyAuthError } from "../lib/auth.mjs";
+import { checkCredentialShape, createShopifyAuth, normalizeShopDomain, ShopifyAuthError } from "../lib/auth.mjs";
 
-const SECRET = "shpss_test_secret_value";
-const CLIENT_ID = "test-client-id";
+const SECRET = `shpss_${"ab".repeat(16)}`;
+const CLIENT_ID = "0123456789abcdef".repeat(2);
 
 function jsonResponse(status, body, headers = {}) {
   return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", ...headers } });
@@ -155,7 +155,21 @@ test("a cache from another app or store is ignored", async () => {
   const shopA = fakeShopify();
   await createShopifyAuth(base({ cachePath, fetchImpl: shopA.fetchImpl })).getAccessToken();
   const shopB = fakeShopify();
-  const other = createShopifyAuth(base({ cachePath, clientId: "other-app", fetchImpl: shopB.fetchImpl }));
+  const other = createShopifyAuth(base({ cachePath, clientId: "f".repeat(32), fetchImpl: shopB.fetchImpl }));
   await other.getAccessToken();
   assert.equal(shopB.calls.token.length, 1);
+});
+
+test("pasted labels around credentials are caught without echoing values", () => {
+  assert.doesNotThrow(() => checkCredentialShape(CLIENT_ID, SECRET));
+  assert.throws(
+    () => checkCredentialShape(`${CLIENT_ID}_Client_ID`, `${SECRET}_Client_Secret`),
+    (error) => {
+      assert.match(error.message, /SHOPIFY_CLIENT_ID has extra text/);
+      assert.match(error.message, /SHOPIFY_CLIENT_SECRET has extra text/);
+      assert.ok(!error.message.includes(CLIENT_ID) && !error.message.includes(SECRET));
+      return true;
+    },
+  );
+  assert.throws(() => checkCredentialShape("nope", SECRET), /does not look like/);
 });

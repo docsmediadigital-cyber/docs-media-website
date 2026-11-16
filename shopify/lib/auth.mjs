@@ -45,6 +45,28 @@ export function normalizeShopDomain(input) {
   return shop;
 }
 
+/**
+ * Dev Dashboard client IDs are 32 hex characters and secrets are "shpss_" + 32
+ * hex. Catch common paste mistakes (labels, quotes, spaces) with a clear message
+ * instead of an opaque 400 from Shopify. Never echoes the values.
+ */
+export function checkCredentialShape(clientId, clientSecret) {
+  const problems = [];
+  const describe = (value, pattern, name, expected) => {
+    const v = String(value);
+    if (pattern.test(v)) return;
+    const core = v.match(name === "SHOPIFY_CLIENT_ID" ? /[0-9a-f]{32}/ : /shpss_[0-9a-f]{32}/);
+    problems.push(
+      core && core[0] !== v
+        ? `${name} has extra text around the real value (it is ${v.length} characters; expected ${expected}). Re-paste only the value, without labels, quotes or spaces.`
+        : `${name} does not look like a Dev Dashboard value (expected ${expected}).`,
+    );
+  };
+  describe(clientId, /^[0-9a-f]{32}$/, "SHOPIFY_CLIENT_ID", "32 hex characters");
+  describe(clientSecret, /^shpss_[0-9a-f]{32}$/, "SHOPIFY_CLIENT_SECRET", '"shpss_" followed by 32 hex characters, 38 in total');
+  if (problems.length) throw new ShopifyAuthError(problems.join("\n"));
+}
+
 export function defaultCachePath() {
   const base = process.env.XDG_CACHE_HOME || join(homedir(), ".cache");
   return join(base, "comfo-shopify", "admin-token.json");
@@ -74,6 +96,7 @@ export function createShopifyAuth(options) {
   const { clientId, clientSecret } = options;
   if (!clientId) throw new ShopifyAuthError("SHOPIFY_CLIENT_ID is not set.");
   if (!clientSecret) throw new ShopifyAuthError("SHOPIFY_CLIENT_SECRET is not set.");
+  checkCredentialShape(clientId, clientSecret);
 
   const apiVersion = options.apiVersion || DEFAULT_API_VERSION;
   const cachePath = options.cachePath === undefined ? defaultCachePath() : options.cachePath;
@@ -158,8 +181,10 @@ export function createShopifyAuth(options) {
 
       const code = data.error || undefined;
       const detail = data.error_description || data.errors || data.error || text.slice(0, 200) || response.statusText;
-      const hint =
-        code === "shop_not_permitted"
+      const notInstalled = typeof detail === "string" && /not installed/i.test(detail);
+      const hint = notInstalled
+        ? " Install the app on this store from the Dev Dashboard (your app → Home → Install app → choose the store), then retry."
+        : code === "shop_not_permitted"
           ? " The app and the store must belong to the same Shopify organization, and the app must be installed on the store."
           : response.status === 400 || response.status === 401
             ? " Check the client ID/secret and that the app is installed on this store."
