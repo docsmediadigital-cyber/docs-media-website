@@ -220,6 +220,11 @@ export const blogAr: Record<string, { title: string; description: string; catego
     description: "كيف تستخدم الشركات إعلانات النقر إلى واتساب على Facebook وInstagram: متى تناسبها، وكيف تُعدّ، وكيف تقيس النتائج الحقيقية.",
     category: "إعلانات مدفوعة",
   },
+  "right-time-right-person-marketing": {
+    title: "الوقت المناسب والشخص المناسب: كيف تصل إلى العملاء الجاهزين للشراء",
+    description: "التسويق الجيد ليس الوصول إلى عدد أكبر، بل الوصول إلى الشخص المناسب في اللحظة المناسبة. دليل عملي للجمهور والتوقيت والمتابعة.",
+    category: "الاستراتيجية",
+  },
 };
 
 /**

@@ -290,6 +290,80 @@ const posts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "right-time-right-person-marketing",
+    title: "Right time, right person: how to reach the customers who are ready to buy",
+    description:
+      "Good marketing is not about reaching more people. It is about reaching the right person at the right moment. A practical guide to audience, timing and follow-up.",
+    date: "2026-12-04",
+    category: "Strategy",
+    relatedServices: ["performance-marketing", "social-media-marketing", "seo"],
+    body: [
+      {
+        type: "p",
+        text: "The same message can fail in front of one person and win in front of another. The difference is rarely the wording. It is whether the message reached the right person at a moment when they actually needed it. Getting both right is what turns marketing spend into enquiries.",
+      },
+      { type: "h2", text: "1. Define the right person, not just an audience" },
+      {
+        type: "p",
+        text: "\"Everyone in Kerala\" is not an audience. Describe one real buyer: what problem they have, what they have already tried, what worries them and what would make them say yes. Then list where that person spends time, such as Instagram, Google Search, WhatsApp groups or LinkedIn.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Who are they: role, age range, location and what they do day to day.",
+          "What do they need: the problem your service solves, in their words.",
+          "What stops them: price, trust, timing or not knowing where to start.",
+          "Who else decides: family, a partner or a manager.",
+        ],
+      },
+      { type: "h2", text: "2. Match the message to the stage" },
+      {
+        type: "p",
+        text: "People move from not knowing they have a problem, to comparing options, to being ready to act. The right content is different at each stage.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Awareness: short videos, tips and stories that show you understand the problem.",
+          "Consideration: comparisons, FAQs, case explanations and honest answers on price and process.",
+          "Decision: a clear offer, a simple next step and a fast reply on WhatsApp.",
+        ],
+      },
+      { type: "h2", text: "3. Catch the moment of intent" },
+      {
+        type: "p",
+        text: "Some timing is predictable. Someone searching on Google for a service near them is asking right now. Someone who visited your website yesterday is warmer than a stranger. Use search and SEO to be there when people ask, and retargeting to follow up with visitors who showed interest.",
+      },
+      { type: "h2", text: "4. Respect seasons and local rhythm" },
+      {
+        type: "p",
+        text: "Demand rises and falls with festivals, exam results, weddings, travel seasons and school admissions. Plan campaigns a few weeks ahead of the peak so your content and ads are live while people are still deciding, not after they have chosen.",
+      },
+      { type: "h2", text: "5. Be there when they reply" },
+      {
+        type: "p",
+        text: "The right timing is wasted if the enquiry sits unanswered. Decide who replies, how fast and what they say first. Prepared quick replies and a clear handover mean a warm lead does not go cold.",
+      },
+      { type: "h2", text: "6. Measure what matters" },
+      {
+        type: "p",
+        text: "Reach and likes show visibility, not fit. Track enquiries, qualified conversations and sales by source, then ask new customers how they found you. Double down on the channels and moments that bring people who actually buy, and trim the rest.",
+      },
+      { type: "h2", text: "A quick checklist" },
+      {
+        type: "ol",
+        items: [
+          "Write down one specific buyer and their main problem.",
+          "Map your content to awareness, consideration and decision.",
+          "Be present on search for high-intent queries.",
+          "Plan seasonal campaigns early.",
+          "Set a reply-time standard for every enquiry.",
+          "Review results monthly and adjust.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const blogPosts: BlogPost[] = [...posts].sort((a, b) =>
