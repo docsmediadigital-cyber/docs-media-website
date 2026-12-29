@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Icon, type IconKey } from "@/components/ui/Icon";
@@ -14,6 +15,7 @@ import { BlogCard } from "@/components/blog/BlogCard";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getBlogPosts, getFocusPages, getPrinciples, getServices } from "@/content/localized";
 import { featuredProjects, projects } from "@/content/projects";
+import { locationPages } from "@/content/locations";
 import { buildMetadata, serviceListJsonLd } from "@/lib/seo";
 import { getDictionary } from "@/i18n/dictionary";
 import { localePath } from "@/i18n/config";
@@ -152,6 +154,22 @@ export default async function HomePage({ params }: LangProps) {
             </li>
           ))}
         </ul>
+        <p className="reveal mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-ink-soft">
+          <span className="inline-flex items-start gap-2">
+            <Icon name="pin" className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+            <span>{h.areasLead}</span>
+          </span>
+          {locationPages.map((p) => (
+            <Link
+              key={p.slug}
+              href={p.path}
+              hrefLang="en"
+              className="font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-900"
+            >
+              {p.linkLabel[lang]}
+            </Link>
+          ))}
+        </p>
       </Section>
 
       {/* ------------------- Personal branding & creative studio ------------------- */}

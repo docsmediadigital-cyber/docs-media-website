@@ -26,6 +26,12 @@ export type LocationPage = {
   services: Array<{ slug: string; text: string }>;
   audienceTitle: string;
   audience: Array<{ title: string; text: string }>;
+  /** Optional deep-dive on the services people search for in this place. */
+  focus?: {
+    title: string;
+    intro: string;
+    items: Array<{ title: string; text: string; href: string; cta: string }>;
+  };
   areasTitle: string;
   areasText: string;
   areas: string[];
@@ -52,9 +58,9 @@ export const locationPages: LocationPage[] = [
       ar: "التسويق الرقمي في كانهانغاد",
     },
     areaServed: { type: "City", name: "Kanhangad" },
-    metaTitle: "Digital Marketing Agency in Kanhangad",
+    metaTitle: "Your Digital Marketing Team in Kanhangad",
     metaDescription:
-      "DOCS MEDIA is a digital marketing agency at CA MALL, Kanhangad: Meta Ads, social media, local SEO, websites, Shopify and creative content.",
+      "Digital marketing agency at CA MALL, Kanhangad: Meta Ads, social media, local SEO, websites and Shopify stores. Visit our office or chat on WhatsApp.",
     keywords: [
       "digital marketing agency Kanhangad",
       "digital marketing Kanhangad",
@@ -62,15 +68,16 @@ export const locationPages: LocationPage[] = [
       "website development Kanhangad",
       "Meta Ads Kanhangad",
       "SEO Kanhangad",
+      "digital marketer in Kanhangad",
     ],
-    h1: "Digital marketing agency in Kanhangad",
+    h1: "Your digital marketing team in Kanhangad",
     intro:
       "DOCS MEDIA works from CA MALL in Kanhangad South. We help Kanhangad shops, clinics, schools, restaurants and service businesses get found on Google, stand out on Instagram and Facebook, and turn that attention into WhatsApp enquiries and orders.",
     whatsappMessage:
       "Hi DOCS MEDIA, I run a business in Kanhangad and I'd like to discuss digital marketing.",
-    whyTitle: "A digital marketing team in Kanhangad",
+    whyTitle: "A team you can meet in Kanhangad",
     why: [
-      "Most conversations with us start on WhatsApp. When you are in Kanhangad, you can also sit down with us at our office in CA MALL, near Mathoth Sree Mahavishnu Temple, and talk through your goals face to face.",
+      "Looking for a digital marketer in Kanhangad? Most conversations with us start on WhatsApp. When you are in Kanhangad, you can also sit down with us at our office in CA MALL, near Mathoth Sree Mahavishnu Temple, and talk through your goals face to face.",
       "Being nearby makes content easier too. Reels, product photos and shop-floor videos for a Kanhangad business can be planned around your working day, and we confirm shoot locations and logistics with you when we scope the project.",
       "Local customers usually search on their phone, by service and by area, and often end in a WhatsApp chat or a call rather than a web form. We set up your Google presence, ads and website with that path in mind, and report on the enquiries it brings, not just likes and views.",
     ],
@@ -183,6 +190,8 @@ export const locationPages: LocationPage[] = [
       "SEO services Kasaragod",
       "social media marketing Kasaragod",
       "website design Kasaragod",
+      "branding agency Kasaragod",
+      "website designer Kasaragod",
       "Shopify developer Kerala",
     ],
     h1: "Digital marketing for businesses across Kasaragod district",
@@ -252,6 +261,25 @@ export const locationPages: LocationPage[] = [
         text: "Owners who run a business at home while living or working in the Gulf, and need marketing they can follow remotely.",
       },
     ],
+    focus: {
+      title: "Branding and website design in Kasaragod",
+      intro:
+        "Two services that new and growing businesses in Kasaragod (often spelt Kasargod) tend to start with: a clear brand, and a website that turns local searches into enquiries.",
+      items: [
+        {
+          title: "Branding for Kasaragod businesses",
+          text: "A logo, colour palette, typography and tone of voice that work on a shop sign, a WhatsApp profile and an Instagram grid alike. We start from what makes your business different, then build a brand kit your team can reuse for every post and ad.",
+          href: "/services#branding",
+          cta: "Branding & Identity",
+        },
+        {
+          title: "Website design for Kasaragod businesses",
+          text: "Fast, mobile-first websites and Shopify stores with your address, Google Maps, WhatsApp button and enquiry form in place, plus on-page SEO foundations so customers across the district can find you.",
+          href: "/services#website-and-landing-pages",
+          cta: "Website Development & Shopify",
+        },
+      ],
+    },
     areasTitle: "Across Kasaragod district",
     areasText: "We work with businesses throughout the district, including:",
     areas: [
@@ -272,6 +300,16 @@ export const locationPages: LocationPage[] = [
         question: "Do you have an office in Kasaragod district?",
         answer:
           "Yes. Our office is in Kanhangad, at CA MALL near Mathoth Sree Mahavishnu Temple, within Kasaragod district. Businesses in Kasaragod town and elsewhere in the district can start with us on WhatsApp, and we can arrange to meet when it helps.",
+      },
+      {
+        question: "Do you offer branding and logo design in Kasaragod?",
+        answer:
+          "Yes. Our Branding & Identity service covers logo and visual identity, colour and typography, brand voice guidelines and social profile kits, for new businesses and for established names ready for a refresh. We can meet at our Kanhangad office or work over WhatsApp.",
+      },
+      {
+        question: "Do you design websites for businesses in Kasaragod?",
+        answer:
+          "Yes. We design and build responsive websites, landing pages and Shopify stores with enquiry forms, WhatsApp click-to-chat, analytics and on-page SEO foundations. The price depends on the scope, so tell us what you need and we will suggest a sensible starting point.",
       },
       {
         question: "Can you run ads that target specific towns in the district?",
