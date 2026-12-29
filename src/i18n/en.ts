@@ -71,13 +71,18 @@ export const en = {
     text: "Tell us what you want to achieve. We will reply with clear next steps.",
   },
   home: {
-    metaTitle: "DOCS MEDIA | Digital Marketing & Shopify Agency",
-    keywords: ["digital marketing agency", "Shopify agency", "Meta Ads management"],
+    metaTitle: "Digital Marketing Agency in Kanhangad, Kerala | DOCS MEDIA",
+    keywords: [
+      "digital marketing agency in Kanhangad",
+      "digital marketing agency",
+      "Shopify agency",
+      "Meta Ads management",
+    ],
     heroAlt: "DOCS MEDIA studio wall with the illuminated logo on a purple backdrop",
-    heroTitleA: "Digital marketing that gets your brand",
+    heroTitleA: "Digital marketing agency in Kanhangad that gets your brand",
     heroTitleB: "noticed and remembered.",
     heroText:
-      "DOCS MEDIA is a digital marketing agency in Kanhangad, Kerala, helping businesses grow online with Meta Ads, social media marketing, SEO, creative content, website development and Shopify stores built to turn visitors into enquiries and orders.",
+      "DOCS MEDIA is a digital marketing agency in Kanhangad, Kerala, helping businesses across Kasaragod district and beyond grow online with Meta Ads, social media marketing, SEO, creative content, website development and Shopify stores built to turn visitors into enquiries and orders.",
     startWhatsApp: "Start on WhatsApp",
     exploreServices: "Explore our services",
     checks: ["Clear goals", "Honest expectations", "Regular reporting"],
@@ -108,7 +113,7 @@ export const en = {
     allArticles: "All articles",
   },
   about: {
-    metaTitle: "About Us — Digital Marketing Agency",
+    metaTitle: "About Us — Digital Marketing in Kanhangad",
     metaDescription:
       "Meet DOCS MEDIA, a digital marketing agency in Kanhangad, Kerala. Clear goals, honest expectations and measurable Meta Ads, SEO, website and Shopify work.",
     keywords: ["about DOCS MEDIA", "digital marketing company"],
@@ -137,9 +142,9 @@ export const en = {
       "The same four stages, whether you need a campaign, a content plan or a new website.",
   },
   servicesPage: {
-    metaTitle: "Digital Marketing & Shopify Services",
+    metaTitle: "Digital Marketing Services in Kanhangad",
     metaDescription:
-      "Meta Ads, social media marketing, SEO, website development, Shopify stores, content and branding for businesses. Ask us anything on WhatsApp.",
+      "Meta Ads, social media marketing, SEO, websites, Shopify stores, content and branding for businesses in Kanhangad and beyond. Ask us on WhatsApp.",
     keywords: [
       "digital marketing services",
       "Meta Ads management",
@@ -184,7 +189,7 @@ export const en = {
     ctaText: "Message us on WhatsApp or send an enquiry and we will help.",
   },
   contactPage: {
-    metaTitle: "Contact Us — Marketing & Website Enquiries",
+    metaTitle: "Contact Us — Kanhangad Office & WhatsApp",
     metaDescription:
       "Contact DOCS MEDIA on WhatsApp, visit our office at CA MALL, Kanhangad, or send an enquiry about Meta Ads, SEO, social media, websites and Shopify.",
     keywords: ["contact digital marketing agency", "get a marketing quote"],

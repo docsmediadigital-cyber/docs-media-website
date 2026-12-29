@@ -58,7 +58,7 @@ export const locationPages: LocationPage[] = [
       ar: "التسويق الرقمي في كانهانغاد",
     },
     areaServed: { type: "City", name: "Kanhangad" },
-    metaTitle: "Digital Marketing Agency in Kanhangad",
+    metaTitle: "Your Digital Marketing Team in Kanhangad",
     metaDescription:
       "Digital marketing agency at CA MALL, Kanhangad: Meta Ads, social media, local SEO, websites and Shopify stores. Visit our office or chat on WhatsApp.",
     keywords: [
@@ -70,12 +70,12 @@ export const locationPages: LocationPage[] = [
       "SEO Kanhangad",
       "digital marketer in Kanhangad",
     ],
-    h1: "Digital marketing agency in Kanhangad",
+    h1: "Your digital marketing team in Kanhangad",
     intro:
       "DOCS MEDIA works from CA MALL in Kanhangad South. We help Kanhangad shops, clinics, schools, restaurants and service businesses get found on Google, stand out on Instagram and Facebook, and turn that attention into WhatsApp enquiries and orders.",
     whatsappMessage:
       "Hi DOCS MEDIA, I run a business in Kanhangad and I'd like to discuss digital marketing.",
-    whyTitle: "A digital marketing team in Kanhangad",
+    whyTitle: "A team you can meet in Kanhangad",
     why: [
       "Looking for a digital marketer in Kanhangad? Most conversations with us start on WhatsApp. When you are in Kanhangad, you can also sit down with us at our office in CA MALL, near Mathoth Sree Mahavishnu Temple, and talk through your goals face to face.",
       "Being nearby makes content easier too. Reels, product photos and shop-floor videos for a Kanhangad business can be planned around your working day, and we confirm shoot locations and logistics with you when we scope the project.",
