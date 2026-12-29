@@ -166,4 +166,4 @@ export const staticRoutes = [
  * Update when site content changes meaningfully (kept constant so builds are
  * deterministic and prerendering never needs the clock).
  */
-export const CONTENT_LAST_UPDATED = "2026-10-30";
+export const CONTENT_LAST_UPDATED = "2026-12-29";

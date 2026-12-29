@@ -144,6 +144,37 @@ export function LocationPageView({ page }: { page: LocationPage }) {
         </ul>
       </Section>
 
+      {/* Focus services for this place (optional) */}
+      {page.focus && (
+        <Section tone="dark" labelledBy="local-focus-title">
+          <SectionHeading
+            id="local-focus-title"
+            invert
+            eyebrow={page.place}
+            title={page.focus.title}
+            description={page.focus.intro}
+          />
+          <ul className="grid gap-6 md:grid-cols-2">
+            {page.focus.items.map((item) => (
+              <li
+                key={item.title}
+                className="reveal flex flex-col rounded-3xl border border-white/10 bg-white/[0.06] p-7 backdrop-blur"
+              >
+                <h3 className="font-display text-xl font-bold">{item.title}</h3>
+                <p className="mt-3 flex-1 leading-relaxed text-brand-100">{item.text}</p>
+                <Link
+                  href={item.href}
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-fuchsia-200 hover:text-white"
+                >
+                  {item.cta}
+                  <Icon name="arrow-right" className="h-4 w-4" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
       {/* Areas + related reading */}
       <Section tone="lavender" labelledBy="local-areas-title">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">

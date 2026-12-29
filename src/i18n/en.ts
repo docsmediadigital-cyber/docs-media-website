@@ -90,6 +90,7 @@ export const en = {
     spotlightText:
       "Two specialist services for founders, creators and growing brands: a personal branding plan and an in-house creative studio for reels, photography, ads and design.",
     askWhatsApp: "Ask on WhatsApp",
+    areasLead: "Based in Kanhangad, Kerala, serving businesses across Kasaragod district:",
     howEyebrow: "How we work",
     howTitle: "A practical, no-fluff approach",
     howText:
